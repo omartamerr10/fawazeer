@@ -6,6 +6,8 @@ A game-show trivia night for friends sharing one screen, in Egyptian Arabic and 
 - **Board Battle**: a Jeopardy-style board with lifelines (Double, Hint, Sabotage), hidden Wager, Free-for-all and Mystery tiles, and an all-in final round.
 - **Rapid Fire**: one minute per team, answer as many as you can.
 - **Hot Potato**: answer right to pass the phone before the hidden bomb explodes.
+- **Shout It Out**: a party mode with puzzle clues only and no choices. Teams shout, and the phone holder taps who got it first. The clue fills in as the time runs (vowels or dots come back), so a fast answer scores 3, then 2, then 1. Play one game and one category (just countries, just Egyptian movies) or mix them all.
+- **Solo**: pick any single category and play alone, one tap to start. No Vowels and من غير نقط: type the answer (typos are forgiven). Gibberish: flip cards. Trivia packs: tap the answer. Best scores are saved for each category.
 
 Over 9,100 questions across 70 packs (English and Egyptian Arabic), each with optional multiple choice, plus True/False rounds.
 
