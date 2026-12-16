@@ -3,8 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fawazeer</title>
-<meta name="claude:search" content="Fawazeer is a party trivia game for friends sharing one screen, in English and Egyptian Arabic. Play Board Battle (a Jeopardy-style board with lifelines, wagers and mystery boxes), Rapid Fire (as many answers as possible in 60 seconds) or Hot Potato (pass the phone before a hidden bomb explodes). It has hundreds of built-in questions across packs like football, science, movies, riddles and Egyptian proverbs, optional multiple choice, and can write new packs on any topic. Styled like a royal blue TV game-show studio with gold marquee lights.">
+<title>Fawazeer · فوازير</title>
+<meta name="description" content="Fawazeer is a party trivia and puzzle game for friends on one screen, in Egyptian Arabic and English: Shout It Out, Solo, Quick Quiz, Board Battle, Rapid Fire, Hot Potato and a Daily 5.">
+<meta name="theme-color" content="#0b2266">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fawazeer">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fawazeer · فوازير">
+<meta property="og:title" content="Fawazeer · فوازير: game night, but make it a TV show">
+<meta property="og:description" content="9,000+ questions and puzzles in Egyptian Arabic and English. Party modes, solo play and a Daily 5.">
+<meta property="og:image" content="https://omartamerr10.github.io/fawazeer/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://omartamerr10.github.io/fawazeer/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://omartamerr10.github.io/fawazeer/og.png">
+<meta name="claude:search" content="Fawazeer is a party trivia and puzzle game for friends sharing one screen, in English and Egyptian Arabic. Modes: Shout It Out (big puzzle clues: No Vowels, Gibberish, dotless Arabic, shout the answer), Solo (pick any category or mix several; type, flip cards or tap), Quick Quiz, Board Battle (Jeopardy-style with lifelines), Rapid Fire and Hot Potato, plus a Daily 5 with a shareable result and streak. Over 9,000 questions and puzzles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Lilita+One&family=Readex+Pro:wght@400;500;600;700&display=swap">
 <style>
@@ -106,6 +125,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:p
   <section class="hero">
     <h1 id="h1"></h1>
     <p id="lead"></p>
+    <button class="daily" id="dailyBtn"></button>
     <div class="modes" id="modes"></div>
     <div class="stats" id="stats"></div>
   </section>
@@ -211,6 +231,15 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:p
 .shf{display:flex;gap:10px;margin-top:16px}.shf .field{flex:1;font-size:19px}
 .shf .field.bad{border-color:var(--coral);animation:shake .3s 2}
 .stabs{margin-bottom:12px}
+.daily{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:start;padding:14px;border-radius:20px;margin:0 0 14px;background:linear-gradient(100deg,rgba(46,230,160,.2),rgba(6,20,68,.6));border:2px solid var(--ok);box-shadow:0 0 24px rgba(46,230,160,.15)}
+.daily .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(46,230,160,.16);color:var(--ok)}
+.daily .ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.daily b{display:block;font-family:var(--fd);font-weight:400;font-size:24px;line-height:1.1;color:var(--ok)}
+.daily span{color:var(--dim);font-size:14px;line-height:1.35}
+.daily em{font-style:normal;font-weight:800;background:var(--ok);color:#06261b;border-radius:999px;padding:9px 16px;white-space:nowrap;box-shadow:0 3px 0 #14996a}
+.daily.done em{background:transparent;color:var(--ok);border:2px solid var(--ok);box-shadow:none}
+.dgrid{font-size:clamp(30px,8vw,44px);letter-spacing:6px;text-align:center;margin:10px 0 4px}
+.dmeta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 .igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
 .it{position:relative;display:grid;justify-items:center;align-content:start;gap:5px;padding:12px 6px 10px;border-radius:18px;background:var(--deep);border:2px solid var(--line);text-align:center;transition:transform .12s,border-color .12s}
 .it:active{transform:scale(.96)}
@@ -335,7 +364,9 @@ en:{h1:"Game night, but make it a TV show.",lead:"Over 9,000 questions on everyt
  HOW:{solo:["Pick one category. One tap and you’re playing.","No Vowels: type the answer. Gibberish: say it out loud, then flip the card. Trivia: tap the answer.","Beat your best score. It’s saved on this device."],shout:["A puzzle fills the screen: a name with its vowels missing, or gibberish to read out loud.","Shout the answer! Whoever holds the phone taps the team that said it first.","A fast answer scores 3. The clue fills in as the time runs, and each step costs a point."],quiz:["Teams take turns. Each turn is one question with choices.","Tap the answer before the timer ends. The game checks it for you.","Three right in a row earns a bonus point. Most points wins."],board:["Teams take turns picking a tile: 200, 400 or 600.","Answer out loud. The host taps Reveal, then taps who got it. Wrong? Others can steal.","Each team has three lifelines. Watch for hidden wager, free-for-all and mystery tiles."],rapid:["One team plays at a time, against the clock.","The host reads each question and taps Correct or Skip as fast as the team answers.","After every team has played, the most correct answers wins."],potato:["Pass the phone around the circle.","Whoever holds it answers. Get it right and pass it on.","The bomb blows at a random moment. If you’re holding it, you lose a life."]},
  gn:{nv:"No Vowels",gb:"Gibberish",mix:"Mix them all"},gd:{nv:"Name it from its consonants",gb:"Read it out loud until it clicks",mix:"Every puzzle, shuffled"},
  shGame:"Pick a game",shCat:"Category",shAllC:"Everything",shWho:"Who’s playing",solo:"Just me",teamsL:"Teams",shLvl:"Difficulty",lv:["Any","Easy","Medium","Hard"],shN:"Clues per game",shSec:"Seconds per clue",
- typePh:"Type your answer",go:"Go",showMore:"Show more",nope:"Not quite. Try again",ptsN:n=>n===1?"1 pt":n+" pts",clueOf:(a,b)=>`Clue ${a} of ${b}`,nClues:n=>n.toLocaleString("en")+" clues",needClues:"No clues here yet. Pick another category.",
+ typePh:"Type it. No need to press Go",go:"Go",showMore:"Show more",nope:"Not quite. Try again",ptsN:n=>n===1?"1 pt":n+" pts",clueOf:(a,b)=>`Clue ${a} of ${b}`,nClues:n=>n.toLocaleString("en")+" clues",needClues:"No clues here yet. Pick another category.",
+ dailyT:"Daily 5",dailyD:"5 puzzles, the same for everyone today. Keep your streak going.",dailyGo:"Play",dailyCont:"Continue",dailyDone:s=>`Done: ${s}/15`,nextIn:x=>"Next in "+x,dailyN:n=>"Daily #"+n,streakN:n=>`🔥 ${n}-day streak`,share:"Share",copied:"Copied. Paste it anywhere",seeRes:"See",
+ shareDaily:(n,sc,g,st)=>`Fawazeer Daily #${n} · ${sc}/15\n${g}${st>1?"\n🔥 "+st+" days":""}`,shareSolo:(sc,nm)=>`I scored ${sc} in Fawazeer${nm?" ("+nm+")":""}. Can you beat it?`,
  soPick:"Pick a category",oneT:"One topic",mixT:"Mix topics",mixAll:"Mix of everything",playN:n=>`Play ${n} topic${n===1?"":"s"}`,pickSome:"Tap the topics you want, then press play.",nSel:n=>n+" picked",oneHint:"Tap a topic to play it.",mixName:"Your mix",tabT:"Trivia",surprise:"🎲 Surprise me",bestB:n=>"★ Best "+n,flipIt:"Flip",tapFlip:"Tap to flip",itIs:"It’s",gotIt2:"✓ Got it",missed:"✗ Missed",cardOf:(a,b)=>`Card ${a} of ${b}`,
  yourScore:"Your score",solved:(a,b)=>`${a} of ${b} solved`,best:n=>"Best: "+n,newBest:"New best!",playAgain:"Play again",next:"Next",plusTo:(p,n)=>`+${p} to ${n}`,
  qn:"Questions per team",qtime:"Seconds per question",turnOf:n=>n+"’s turn",qOf:(a,b)=>`Question ${a} of ${b}`,tapAnswer:"Tap the answer",streak:n=>`${n} in a row! +1 bonus`,
@@ -366,7 +397,9 @@ ar:{h1:"سهرة الصحاب، بس على طريقة برامج المسابق
  HOW:{solo:["اختار فئة واحدة. دوسة واحدة وتبدأ.","من غير نقط: اكتب الإجابة. إنجليزي بالمصري: اقراها بصوت عالي واقلب الكارت. الأسئلة: اختار الإجابة.","اكسر أحسن نتيجة ليك. بتتحفظ على الجهاز ده."],shout:["لغز بيملا الشاشة: اسم من غير نقط، أو كلام إنجليزي لو قريته بصوت عالي هيطلع مصري.","قول الإجابة بصوت عالي! اللي ماسك الموبايل يدوس على الفريق اللي قالها الأول.","الإجابة السريعة بـ 3 نقط. اللغز بيوضح مع الوقت، وكل مرة بتقل نقطة."],quiz:["الفرق بتلعب بالدور. كل دور سؤال واحد بالاختيارات.","دوس على الإجابة قبل الوقت ما يخلص، واللعبة هتصححلك.","3 إجابات صح ورا بعض تديك نقطة زيادة. اللي يجمع أكتر يكسب."],board:["الفرق بتختار مربع بالدور: 200 أو 400 أو 600.","جاوبوا بصوت عالي. المذيع يكشف الإجابة ويدوس على اللي جاوب صح. غلط؟ أي فريق تاني يخطفها.","كل فريق معاه 3 وسايل مساعدة. خلّوا بالكم من مربعات الرهان والمفاجآت."],rapid:["فريق واحد بيلعب في المرة ضد الوقت.","المذيع يقرا السؤال ويدوس صح أو عدّي بسرعة.","بعد ما كل الفرق تلعب، اللي جاوب صح أكتر يكسب."],potato:["لفّوا الموبايل على بعض في دايرة.","اللي في إيده الموبايل يجاوب. صح؟ يعدّيه للي بعده.","القنبلة بتنفجر في وقت محدش عارفه. لو في إيدك، تخسر روح."]},
  gn:{nk:"من غير نقط",gb:"إنجليزي بالمصري",mix:"خليط"},gd:{nk:"اعرف الاسم من غير النقط",gb:"اقراها بصوت عالي وهتفهم",mix:"كل الألغاز مع بعض"},
  shGame:"اختار اللعبة",shCat:"الفئة",shAllC:"كله",shWho:"مين بيلعب",solo:"أنا لوحدي",teamsL:"فرق",shLvl:"الصعوبة",lv:["أي حاجة","سهل","متوسط","صعب"],shN:"عدد الألغاز",shSec:"ثواني لكل لغز",
- typePh:"اكتب الإجابة",go:"يلا",showMore:"وضّح أكتر",nope:"لأ، جرّب تاني",ptsN:n=>n===1?"نقطة":n+" نقط",clueOf:(a,b)=>`لغز ${a} من ${b}`,nClues:n=>n.toLocaleString("en")+" لغز",needClues:"مفيش ألغاز هنا لسه. اختار فئة تانية.",
+ typePh:"اكتبها بس، مش لازم تدوس يلا",go:"يلا",showMore:"وضّح أكتر",nope:"لأ، جرّب تاني",ptsN:n=>n===1?"نقطة":n+" نقط",clueOf:(a,b)=>`لغز ${a} من ${b}`,nClues:n=>n.toLocaleString("en")+" لغز",needClues:"مفيش ألغاز هنا لسه. اختار فئة تانية.",
+ dailyT:"فزورة اليوم",dailyD:"5 ألغاز، هي هي لكل الناس النهارده. حافظ على السلسلة.",dailyGo:"العب",dailyCont:"كمّل",dailyDone:s=>`خلصت: ${s}/15`,nextIn:x=>"الجاية بعد "+x,dailyN:n=>"فزورة اليوم #"+n,streakN:n=>`🔥 ${n} يوم ورا بعض`,share:"شارك",copied:"اتنسخت. الزقها في أي حتة",seeRes:"شوف",
+ shareDaily:(n,sc,g,st)=>`فوازير · فزورة اليوم #${n} · ${sc}/15\n${g}${st>1?"\n🔥 "+st+" يوم":""}`,shareSolo:(sc,nm)=>`جبت ${sc} في فوازير${nm?" ("+nm+")":""}. تقدر تغلبني؟`,
  soPick:"اختار فئة",oneT:"موضوع واحد",mixT:"اخلط مواضيع",mixAll:"خليط من كل حاجة",playN:n=>`العب ${n} ${n===1?"موضوع":n<=10?"مواضيع":"موضوع"}`,pickSome:"اختار المواضيع اللي عايزها وبعدين دوس العب.",nSel:n=>"اخترت "+n,oneHint:"دوس على أي موضوع وابدأ.",mixName:"خليطك",tabT:"أسئلة",surprise:"🎲 فاجئني",bestB:n=>"★ أحسن "+n,flipIt:"اقلب",tapFlip:"دوس عشان تقلب",itIs:"دي",gotIt2:"✓ عرفتها",missed:"✗ معرفتهاش",cardOf:(a,b)=>`كارت ${a} من ${b}`,
  yourScore:"نتيجتك",solved:(a,b)=>`حليت ${a} من ${b}`,best:n=>"أحسن نتيجة: "+n,newBest:"رقم قياسي جديد!",playAgain:"العب تاني",next:"اللي بعده",plusTo:(p,n)=>`+${p} لـ ${n}`,
  qn:"أسئلة لكل فريق",qtime:"ثواني لكل سؤال",turnOf:n=>"دور "+n,qOf:(a,b)=>`سؤال ${a} من ${b}`,tapAnswer:"دوس على الإجابة",streak:n=>`${n} صح ورا بعض! +1 زيادة`,
@@ -541,7 +574,7 @@ const SVG={
 const bombSVG=`<svg class="bomb" viewBox="0 0 76 76" aria-hidden="true"><circle cx="34" cy="46" r="24" fill="#061444" stroke="#ffc83d" stroke-width="3"/><circle cx="26" cy="38" r="6" fill="rgba(255,255,255,.18)"/><rect x="42" y="16" width="12" height="10" rx="2" transform="rotate(35 48 21)" fill="#2a4bb0"/><path d="M52 16 q8 -8 14 -2" stroke="#fff7e6" stroke-width="2.5" fill="none"/><g class="fuse"><circle cx="67" cy="13" r="6" fill="#ff5a5f"/><circle cx="67" cy="13" r="3" fill="#ffc83d"/></g></svg>`;
 function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr";$("#langBtn").textContent=LANG==="ar"?"English":"عربي";paintRead()}
 function renderSetup(){
-  const t=T(),list=allPacks(),total=list.reduce((s,p)=>s+pool(p.id).length,0);
+  paintDaily();const t=T(),list=allPacks(),total=list.reduce((s,p)=>s+pool(p.id).length,0);
   $("#h1").textContent=t.h1;$("#lead").textContent=t.lead;
   $("#modes").innerHTML=["shout","solo","quiz","board","rapid","potato"].map(m=>`<button class="mode" data-m="${m}" aria-pressed="${m===MODE}">${m==="shout"?shoutSVG():SVG[m]}<span><b>${esc(t.modes[m][0])}</b><span>${esc(t.modes[m][1])}</span></span></button>`).join("");
   const both=["en","ar"].reduce((n,l)=>{const k=LANG;LANG=l;const c=builtIn().reduce((a,p)=>a+p.q.length,0);LANG=k;return n+c},0);
@@ -843,6 +876,8 @@ const IC={
  gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
  columns:'<path d="M3 9.5 12 4l9 5.5M5 9.5h14M6 9.5V18M10 9.5V18M14 9.5V18M18 9.5V18M3.5 21h17M4.5 18h15"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.3 2"/>',
+ cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
+ share:'<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
  grid:'<rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/>',
  sparkle:'<path d="M12 3c.7 4.3 2 5.6 6.3 6.3-4.3.7-5.6 2-6.3 6.3-.7-4.3-2-5.6-6.3-6.3C10 8.6 11.3 7.3 12 3z"/><path d="M18.5 15c.3 1.7.8 2.2 2.5 2.5-1.7.3-2.2.8-2.5 2.5-.3-1.7-.8-2.2-2.5-2.5 1.7-.3 2.2-.8 2.5-2.5z"/>',
  plus:'<path d="M12 5v14M5 12h14"/>'};
@@ -893,12 +928,17 @@ function nkStage(a,clue,st){if(!st)return clue;const A=[...a],R=rasmA(A),D=[];A.
   const keep=new Set(D.slice(0,Math.ceil(D.length*st/3)));return A.map((c,i)=>keep.has(i)?c:R[i]).join("").replace(/\s+/g," ").trim()}
 function gbHint(a,st){if(!st)return"";return a.split(/\s+/).map(w=>{let k=0;return [...w].map(c=>/[\p{L}\p{N}]/u.test(c)?((k++===0||(st>1&&k%2===1))?c:"_"):c).join("")}).join("  ")}
 const shText=(q,st)=>q.g==="nv"?nvStage(q.a,clueOfQ(q),st):q.g==="nk"?nkStage(q.a,clueOfQ(q),st):clueOfQ(q);
-function nrm(x){return String(x).toLowerCase().normalize("NFD").replace(/[̀-ًͯ-ْـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/&/g," and ")
+function nrm(x){return String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064B-\u0655\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/&/g," and ")
   .replace(/[^a-z0-9ء-ي]+/g," ").trim().split(" ").filter(w=>w&&!["the","a","an","and","of"].includes(w)).map(w=>w.replace(/^ال(?=..)/,"")).join("")}
 function lev(a,b){if(a===b)return 0;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
-function shMatch(v,q){const g=nrm(v),a=nrm(q.a);if(!g)return false;const tol=n=>n<=3?0:n<=6?1:n<=12?2:3;if(lev(g,a)<=tol(a.length))return true;
-  if(/person|footballer|ممثل|مطرب|لعيب/.test(q.cat)){const ws=String(q.a).trim().split(/\s+/),last=nrm(ws[ws.length-1]);if(ws.length>1&&last.length>=4&&lev(g,last)<=tol(last.length))return true}
-  return false}
+/* Lenient answer check. "exact": same after folding spelling variants. "near": a few typos away. */
+const fold=x=>x.replace(/ph/g,"f").replace(/ck/g,"k").replace(/c/g,"k").replace(/q/g,"k").replace(/z/g,"s").replace(/y/g,"i").replace(/ee|ea/g,"i").replace(/oo|ou/g,"u").replace(/w/g,"u")
+  .replace(/ذ/g,"ز").replace(/ث/g,"س").replace(/ظ/g,"ز").replace(/ء/g,"").replace(/(.)\1+/g,"$1");
+function shGrade(v,q){const g=nrm(v),a=nrm(q.a);if(!g)return "";const tol=n=>n<=4?0:n<=7?1:n<=12?2:3,fg=fold(g);
+  const cands=[a];if(/person|footballer|ممثل|مطرب|لعيب/.test(q.cat)){const ws=String(q.a).trim().split(/\s+/);if(ws.length>1){const last=nrm(ws[ws.length-1]);if(last.length>=4)cands.push(last)}}
+  let best="";for(const c of cands){const fc=fold(c);if(g===c||fg===fc)return "exact";if(lev(fg,fc)<=tol(fc.length)&&g.length>=Math.ceil(c.length*.75))best="near"}
+  return best}
+const shMatch=(v,q)=>!!shGrade(v,q);
 function shStop(){shTO.forEach(clearTimeout);shTO=[];stopTimer()}
 function shStart(names,o){shStop();o=o||{...SHO};const P=shPool(o);let fresh=P.filter(q=>!shUsed.has(h32(q.q)));const n=opt.shn;
   if(fresh.length<n){P.forEach(q=>shUsed.delete(h32(q.q)));fresh=P}if(!fresh.length)return toast(T().needClues);
@@ -909,29 +949,30 @@ function shPaint(){if(!SH)return;const q=SH.q,st=SH.st,c=$("#shClue");if(!c)retu
 function shAdvance(){if(!SH||SH.done||SH.st>=2)return;SH.st++;SFX.reveal();shPaint()}
 function shQ(){shStop();const T_=T(),q=SH.list[SH.k];SH.q=q;SH.st=0;SH.done=false;shUsed.add(h32(q.q));save("fz4-shused-"+LANG,[...shUsed].slice(-6000));
   const ar=q.g==="nk"||/[؀-ۿ]/.test(clueOfQ(q));
-  openOv(`<div class="qhead"><span class="tag g">${esc(T_.clueOf(SH.k+1,SH.list.length))}</span><span class="tag">${esc(catName(q.cat))}</span>${SH.solo?`<span class="tag" style="color:var(--ok)">${esc(T_.score)} ${SH.score}</span>`:""}<button class="icon xbtn" id="shX" aria-label="${esc(T_.cancel)}">×</button></div>
+  openOv(`<div class="qhead"><span class="tag g">${esc(T_.clueOf(SH.k+1,SH.list.length))}</span><span class="tag">${esc(catName(q.cat))}</span>${SH.daily?`<span class="tag" style="color:var(--ok)">${esc(T_.dailyN(dayNo(today())))}</span>`:SH.solo?`<span class="tag" style="color:var(--ok)">${esc(T_.score)} ${SH.score}</span>`:""}<button class="icon xbtn" id="shX" aria-label="${esc(T_.cancel)}">×</button></div>
   ${SH.solo?"":`<div class="minis">${SH.teams.map(x=>`<span style="--tc:${x.c}">${esc(x.n)} · ${x.s}</span>`).join("")}</div>`}
   <p class="shp">${esc(q.q.replace(/\{\{.+?\}\}/,"").trim())}</p><div class="clue big2${ar?" ar":""}" id="shClue" dir="auto"></div><div class="hint" id="shHint" dir="auto"></div>
   <div class="qmid" style="justify-content:center"><div class="ring" id="ring"><b></b></div><span class="shpts" id="shPts"></span><button class="lb" id="shMore">💡 ${esc(T_.showMore)}</button></div>
   <div id="shAct">${SH.solo?`<form class="shf" id="shF"><input class="field" id="shI" placeholder="${esc(T_.typePh)}" autocomplete="off" autocapitalize="off" spellcheck="false" dir="auto" enterkeyhint="go"><button class="btn" id="shGo">${esc(T_.go)}</button></form><div class="acts" style="margin-top:12px"><button class="btn ghost" id="shSkip">${esc(T_.skip)}</button></div><p class="evd" id="shMsg" style="min-height:1.4em"></p>`
    :`<p class="small" style="text-align:center;margin:16px 0 0">${esc(T_.whoFirst)}</p><div class="who" id="shWhoB">${SH.teams.map((x,i)=>`<button data-w="${i}" style="--tc:${x.c}">${esc(x.n)}</button>`).join("")}<button class="none" data-w="-1">${esc(T_.nobody)}</button></div>`}</div>`);
   shPaint();$("#shX").onclick=goHome;$("#shMore").onclick=shAdvance;
-  if(SH.solo){const I=$("#shI");$("#shF").onsubmit=e=>{e.preventDefault();if(SH.done)return;const v=I.value;if(!v.trim())return I.focus();
+  if(SH.solo){const I=$("#shI");let nearT=0;I.oninput=()=>{clearTimeout(nearT);if(SH.done)return;$("#shMsg").textContent="";const gr=shGrade(I.value,q);if(gr==="exact")return shEnd(true);if(gr==="near")nearT=setTimeout(()=>{if(!SH.done&&shGrade(I.value,q))shEnd(true)},650)};shTO.push(0);
+    $("#shF").onsubmit=e=>{e.preventDefault();clearTimeout(nearT);if(SH.done)return;const v=I.value;if(!v.trim())return I.focus();
       if(shMatch(v,q))shEnd(true);else{SFX.no();I.classList.remove("bad");I.offsetWidth;I.classList.add("bad");$("#shMsg").textContent=T_.nope;I.select()}};
     $("#shSkip").onclick=()=>shEnd(null);setTimeout(()=>{try{I.focus({preventScroll:true})}catch(e){}},350)}
   else $("#shWhoB").onclick=e=>{const b=e.target.closest("[data-w]");if(b)shEnd(+b.dataset.w)};
   const ms=SH.sec*1000;shTO.push(setTimeout(shAdvance,ms/3),setTimeout(shAdvance,ms*2/3));startTimer(SH.sec,()=>shEnd(null));speak(say(q.q))}
 function shEnd(w){if(!SH||SH.done)return;SH.done=true;shStop();const q=SH.q,T_=T(),pts=3-SH.st,last=SH.k+1>=SH.list.length;let line="";
-  if(SH.solo){if(w===true){SH.score+=pts;SH.got++;SFX.ok();confetti(60);line=`+${pts}`}else SFX.no()}
+  if(SH.solo){if(w===true){SH.score+=pts;SH.got++;SFX.ok();confetti(60);line=`+${pts}`}else SFX.no();if(SH.daily)dailyRecord(w===true?pts:0)}
   else if(w!=null&&w>=0){const t=SH.teams[w];t.s+=pts;SFX.ok();confetti(70,[t.c,"#ffc83d"]);line=T_.plusTo(pts,t.n)}else SFX.no();
   if(!line)shakeCard();
   $("#shMore").disabled=true;$("#shAct").innerHTML=`<div class="ans"><small>${esc(T_.answerIs)}</small><div class="a" dir="auto">${esc(q.a)}</div>${line?`<div class="plus">${esc(line)}</div>`:""}</div><div class="acts"><button class="btn" id="shNext">${esc(last?T_.results:T_.next)}</button></div>`;
   $("#shNext").onclick=shNext;speak(q.a);
   if(SH.solo&&w===true)shTO.push(setTimeout(()=>{if(SH&&SH.done&&$("#shNext"))shNext()},1600))}
-function shNext(){if(!SH)return;shStop();SH.k++;if(SH.k<SH.list.length)return shQ();
+function shNext(){if(!SH)return;shStop();SH.k++;if(SH.k<SH.list.length)return shQ();if(SH.daily)return dailyFinish();
   const T_=T(),names=SH.names;
   const o=SH.o;if(!SH.solo){const teams=SH.teams;SH=null;return endScreen(teams,()=>shStart(names,o),T_.pts)}
-  const r={key:o.key||"t|"+o.game+"|"+o.cat,score:SH.score,got:SH.got,n:SH.list.length,again:()=>shStart([],o)};SH=null;soloEnd(r)}
+  const r={name:o.name||(o.cat==="all"?T_.gn[o.game]:catName(o.cat)),key:o.key||"t|"+o.game+"|"+o.cat,score:SH.score,got:SH.got,n:SH.list.length,again:()=>shStart([],o)};SH=null;soloEnd(r)}
 
 /* ================= SOLO ================= */
 /* One category, one player. Each kind of category plays its own way: typed clues, flip cards, or tap-the-answer trivia. */
@@ -961,11 +1002,11 @@ function soloMix(){const t=T(),sel=solSel(),tiles=soloTiles().filter(x=>sel.incl
   const k0=tiles[0],key=k0.kind+"|mix:"+h32(sel.slice().sort().join(","));
   if(k0.kind==="q")return soloGo({kind:"q",id:"mix",ids:tiles.flatMap(x=>x.ids),n:t.mixName,key});
   soloGo({kind:k0.kind,game:k0.game,cat:"all",cats:tiles.map(x=>x.cat),n:t.mixName,key})}
-function soloGo(x){if(!x)return;SFX.open();howThen(()=>x.kind==="t"?shStart([],{game:x.game,cat:x.cat,cats:x.cats,key:x.key,lvl:0,solo:true}):x.kind==="f"?fcStart(x):sqStart(x))}
+function soloGo(x){if(!x)return;SFX.open();howThen(()=>x.kind==="t"?shStart([],{game:x.game,cat:x.cat,cats:x.cats,key:x.key,name:x.n,lvl:0,solo:true}):x.kind==="f"?fcStart(x):sqStart(x))}
 function soloEnd(r){const T_=T(),prev=bestOf(r.key),nb=r.score>prev;if(nb){const B=load("fz4-best-"+LANG)||{};B[r.key]=r.score;save("fz4-best-"+LANG,B)}
   openOv(`<div class="big" style="margin-top:12px">${esc(T_.yourScore)}</div><div class="win" style="--tw:var(--gold)">${r.score} ${esc(r.unit||T_.pts)}</div><p class="evd">${esc(T_.solved(r.got,r.n))}</p><p class="evd" style="color:${nb&&prev?"var(--ok)":"var(--dim)"};font-weight:700">${esc(nb&&prev?T_.newBest:T_.best(Math.max(r.score,prev)))}</p>
-  <div class="acts"><button class="btn" id="again">${esc(T_.playAgain)}</button><button class="btn ghost" id="newg">${esc(T_.newSetup)}</button></div>`);
-  SFX.fan();if(r.got)confetti(nb?260:120);$("#again").onclick=r.again;$("#newg").onclick=goHome}
+  <div class="acts"><button class="btn" id="again">${esc(T_.playAgain)}</button><button class="btn ok" id="soShare">${esc(T_.share)}</button><button class="btn ghost" id="newg">${esc(T_.newSetup)}</button></div>`);
+  SFX.fan();if(r.got)confetti(nb?260:120);$("#again").onclick=r.again;$("#newg").onclick=goHome;$("#soShare").onclick=()=>shareText(T_.shareSolo(r.score,r.name||""))}
 /* Flip cards (gibberish): say it out loud, flip, be honest. */
 function fcStart(x){const P=shPool({game:x.game,cat:x.cat,cats:x.cats,lvl:0});let fresh=P.filter(q=>!shUsed.has(h32(q.q)));const n=opt.shn;
   if(fresh.length<n){P.forEach(q=>shUsed.delete(h32(q.q)));fresh=P}if(!fresh.length)return toast(T().needClues);
@@ -979,7 +1020,7 @@ function fcQ(){const T_=T(),q=FC.list[FC.k];FC.q=q;FC.flipped=false;shUsed.add(h
 function fcFlip(){if(!FC||FC.flipped)return;FC.flipped=true;const T_=T();$("#fc").classList.add("on");SFX.reveal();speak(FC.q.a);
   $("#fcAct").innerHTML=`<button class="btn ok" data-r="1">${esc(T_.gotIt2)}</button><button class="btn coral" data-r="0">${esc(T_.missed)}</button>`;
   $("#fcAct").onclick=e=>{const b=e.target.closest("[data-r]");if(!b||!FC)return;if(b.dataset.r==="1"){FC.got++;SFX.ok();confetti(40)}else SFX.no();
-    FC.k++;if(FC.k<FC.list.length)return fcQ();const x=FC.x,r={key:x.key||"f|"+x.game+"|"+x.cat,score:FC.got,got:FC.got,n:FC.list.length,again:()=>fcStart(x)};FC=null;soloEnd(r)}}
+    FC.k++;if(FC.k<FC.list.length)return fcQ();const x=FC.x,r={name:x.n,key:x.key||"f|"+x.game+"|"+x.cat,score:FC.got,got:FC.got,n:FC.list.length,again:()=>fcStart(x)};FC=null;soloEnd(r)}}
 /* Solo trivia: tap the answer, streaks earn a bonus. */
 function sqStart(x){SQ={x,n:opt.shn,k:0,score:0,got:0,st:0};inGame();sqQ()}
 function sqQ(){const T_=T(),q=SQ.x.ids&&SQ.x.ids.length>1?drawAny(SQ.x.ids):draw(SQ.x.id);if(!q){SQ=null;return goHome()}SQ.q=q;SQ.done=false;
@@ -988,7 +1029,51 @@ function sqQ(){const T_=T(),q=SQ.x.ids&&SQ.x.ids.length>1?drawAny(SQ.x.ids):draw
   $("#sqX").onclick=goHome;$("#chs").onclick=e=>{const c=e.target.closest("[data-c]");if(c&&!c.disabled)sqAns(c.dataset.c)};startTimer(opt.qtime,()=>sqAns(null));speak(say(q.q))}
 function sqAns(p){if(!SQ||SQ.done)return;SQ.done=true;stopTimer();const T_=T(),q=SQ.q,ok=markChoices(p,q.a);
   if(ok){SQ.score++;SQ.got++;SQ.st++;SFX.ok();confetti(40);if(SQ.st%3===0){SQ.score++;$("#sqMsg").textContent=T_.streak(SQ.st)}}else{SQ.st=0;SFX.no();$("#sqMsg").textContent=T_.answerIs+": "+q.a;shakeCard()}
-  setTimeout(()=>{if(!SQ)return;SQ.k++;if(SQ.k<SQ.n)return sqQ();const x=SQ.x,r={key:x.key||"q|"+x.id,score:SQ.score,got:SQ.got,n:SQ.n,again:()=>sqStart(x)};SQ=null;soloEnd(r)},ok?1100:2000)}
+  setTimeout(()=>{if(!SQ)return;SQ.k++;if(SQ.k<SQ.n)return sqQ();const x=SQ.x,r={name:x.n,key:x.key||"q|"+x.id,score:SQ.score,got:SQ.got,n:SQ.n,again:()=>sqStart(x)};SQ=null;soloEnd(r)},ok?1100:2000)}
+
+/* ================= DAILY 5 ================= */
+/* Same 5 puzzles for everyone on a given day (by the player's local date), built only from the shipped packs so it never differs between players. */
+const DAY0=Date.UTC(2026,11,16);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dayNo=ds=>{const [y,m,d]=ds.split("-").map(Number);return Math.max(1,Math.round((Date.UTC(y,m-1,d)-DAY0)/864e5)+1)};
+const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function dailyList(ds){const rng=mulberry(parseInt(h32(LANG+"|"+ds),36)),G=(SHG[LANG]||[]).filter(g=>g.packs.some(id=>packOf(id))),B=builtIn(),byG={};
+  for(const g of G){byG[g.id]=[];for(const id of g.packs){const p=B.find(x=>x.id===id);if(p)for(const line of p.q){const q=parse(line,id);if(q.w.length===3&&/\{\{.+?\}\}/.test(q.q)){q.g=g.id;q.cat=catOf(q);byG[g.id].push(q)}}}}
+  const main=G[0]&&G[0].id,alt=(G[1]||G[0]||{}).id,plan=[[main,1],[alt,1],[main,2],[alt,2],[main,3]],out=[],cats=new Set();
+  for(const [g,l] of plan){let c=(byG[g]||[]).filter(q=>q.lvl===l&&!out.includes(q));const fresh=c.filter(q=>!cats.has(q.cat));if(fresh.length)c=fresh;if(!c.length)c=(byG[g]||[]).filter(q=>!out.includes(q));if(!c.length)continue;const q=c[Math.floor(rng()*c.length)];out.push(q);cats.add(q.cat)}
+  return out}
+const dState=()=>{const ds=today(),D=load("fz4-daily-"+LANG);return D&&D.date===ds?D:{date:ds,res:[],done:false}};
+const dStats=()=>Object.assign({streak:0,max:0,last:"",played:0},load("fz4-dstats-"+LANG)||{});
+const dGrid=res=>res.map(p=>["⬛","🟧","🟨","🟩"][p]||"⬛").join("");
+function untilMidnight(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=Math.max(0,Math.floor((m-n)/1000));return [s/3600|0,(s/60|0)%60,s%60].map(x=>String(x).padStart(2,"0")).join(":")}
+function paintDaily(){const b=$("#dailyBtn");if(!b)return;const t=T(),D=dState(),sc=D.res.reduce((a,x)=>a+x,0),n=dayNo(D.date);b.classList.toggle("done",D.done);
+  b.innerHTML=`<span class="ic">${ICON("cal")}</span><span><b>${esc(t.dailyT)} · #${n}</b><span>${esc(D.done?t.dailyDone(sc)+" "+dGrid(D.res)+" · "+t.nextIn(untilMidnight()):t.dailyD)}</span></span><em>${esc(D.done?t.seeRes:D.res.length?t.dailyCont:t.dailyGo)}</em>`}
+setInterval(()=>{if(!$("#setup").hidden&&dState().done)paintDaily()},1000);
+$("#dailyBtn").onclick=()=>{const D=dState();SFX.open();if(D.done)return dailyResult();dailyStart()};
+function dailyStart(){shStop();const D=dState(),list=dailyList(D.date);if(!list.length)return toast(T().needClues);
+  SH={o:{game:"daily",cat:"all",solo:true},daily:true,solo:true,names:[],teams:[],list,k:Math.min(D.res.length,list.length-1),score:D.res.reduce((a,x)=>a+x,0),got:D.res.filter(Boolean).length,sec:45};inGame();shQ()}
+function dailyRecord(pts){const D=dState();D.res[SH.k]=pts;D.res=D.res.slice(0,SH.k+1);save("fz4-daily-"+LANG,D)}
+function dailyFinish(){const D=dState();if(!D.done){D.done=true;save("fz4-daily-"+LANG,D);const S_=dStats(),y=new Date();y.setDate(y.getDate()-1);
+    const yd=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");
+    S_.streak=S_.last===yd?S_.streak+1:S_.last===D.date?S_.streak:1;S_.max=Math.max(S_.max,S_.streak);S_.last=D.date;S_.played++;save("fz4-dstats-"+LANG,S_)}
+  SH=null;dailyResult(true)}
+let dTick=0;
+function dailyResult(fresh){const t=T(),D=dState(),S_=dStats(),sc=D.res.reduce((a,x)=>a+x,0),n=dayNo(D.date),g=dGrid(D.res),list=dailyList(D.date);
+  openOv(`<div class="qhead"><span class="tag g">${esc(t.dailyN(n))}</span><button class="icon xbtn" id="drX" aria-label="${esc(t.cancel)}">×</button></div>
+  <div class="win" style="--tw:var(--ok)">${sc}/15</div><div class="dgrid">${g}</div>
+  <div class="dmeta"><span class="tag" style="color:var(--gold)">${esc(t.streakN(S_.streak||1))}</span><span class="tag" id="dNext">${esc(t.nextIn(untilMidnight()))}</span></div>
+  <div class="rows" style="margin-top:14px">${list.map((q,i)=>`<div class="row" style="--tc:var(--line)"><span>${["⬛","🟧","🟨","🟩"][D.res[i]||0]} <b dir="auto">${esc(q.a)}</b><br><span class="small" dir="auto">${esc(clueOfQ(q))}</span></span></div>`).join("")}</div>
+  <div class="acts"><button class="btn ok" id="dShare">${ICON("share").replace("<svg",'<svg style="width:20px;height:20px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:2"')} ${esc(t.share)}</button><button class="btn ghost" id="dHome">${esc(t.newSetup)}</button></div>`);
+  if(fresh){SFX.fan();confetti(sc>=12?260:sc>=7?140:60)}
+  clearInterval(dTick);dTick=setInterval(()=>{const e=$("#dNext");if(!e)return clearInterval(dTick);e.textContent=t.nextIn(untilMidnight())},1000);
+  $("#drX").onclick=goHome;$("#dHome").onclick=goHome;$("#dShare").onclick=()=>shareText(t.shareDaily(n,sc,g,S_.streak))}
+const siteURL=()=>/^https?:/.test(location.protocol)&&!/claude|localhost/.test(location.host)?location.origin+location.pathname:"https://omartamerr10.github.io/fawazeer/";
+async function shareText(txt){const full=txt+"\n"+siteURL();try{if(navigator.share){await navigator.share({text:full});return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(full);toast(T().copied)}catch(e){toast(full)}}
+
+/* ================= HAPTICS ================= */
+const buzz=pat=>{try{if(!muted&&navigator.vibrate)navigator.vibrate(pat)}catch(e){}};
+{const ok=SFX.ok,no=SFX.no,bl=SFX.blast;SFX.ok=()=>{ok();buzz(28)};SFX.no=()=>{no();buzz([45,40,45])};SFX.blast=()=>{bl();buzz([220,70,320])}}
 
 /* ================= HOT POTATO ================= */
 let HP=null,hpTimer=null;
@@ -1028,6 +1113,7 @@ function hpBoom(q){potatoStop();hush();const T_=T(),p=HP.pl[HP.cur];p.l--;
 
 document.addEventListener("keydown",e=>{if(ov.hidden||e.target.tagName==="INPUT")return;if(e.key===" "||e.key==="Enter"){const r=$("#revBtn")||$("#fRevBtn")||$("#shNext")||$("#fcFlip");if(r&&r.offsetParent){e.preventDefault();r.click()}}});
 applyLang();paintMute();resetForLang();renderSetup();
+try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|anthropic/.test(location.host))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 }
 </script>
 </body>

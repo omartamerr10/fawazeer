@@ -9,6 +9,8 @@ A game-show trivia night for friends sharing one screen, in Egyptian Arabic and 
 - **Shout It Out**: a party mode with puzzle clues only and no choices. Teams shout, and the phone holder taps who got it first. The clue fills in as the time runs (vowels or dots come back), so a fast answer scores 3, then 2, then 1. Play one game and one category (just countries, just Egyptian movies) or mix them all.
 - **Solo**: pick any single category and play alone, one tap to start. No Vowels and من غير نقط: type the answer (typos are forgiven). Gibberish: flip cards. Trivia packs: tap the answer. Best scores are saved for each category.
 
+**Daily 5**: five puzzles a day, the same for everyone, with a shareable 🟩🟨🟧⬛ result and a streak.
+
 Over 9,100 questions across 70 packs (English and Egyptian Arabic), each with optional multiple choice, plus True/False rounds.
 
 Clue packs show the puzzle big on screen, so the whole room can shout:
@@ -21,3 +23,5 @@ Clue packs show the puzzle big on screen, so the whole room can shout:
 In a pack file, wrap a clue in `{{ }}` to show it on the clue card. Vowels and dots are removed in code (`nv` and `rasm` in index.html), never by hand.
 
 Play: https://omartamerr10.github.io/fawazeer/
+
+Install it from the browser menu (Add to Home Screen) to play offline.
