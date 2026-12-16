@@ -956,7 +956,11 @@ function shQ(){shStop();const T_=T(),q=SH.list[SH.k];SH.q=q;SH.st=0;SH.done=fals
   <div id="shAct">${SH.solo?`<form class="shf" id="shF"><input class="field" id="shI" placeholder="${esc(T_.typePh)}" autocomplete="off" autocapitalize="off" spellcheck="false" dir="auto" enterkeyhint="go"><button class="btn" id="shGo">${esc(T_.go)}</button></form><div class="acts" style="margin-top:12px"><button class="btn ghost" id="shSkip">${esc(T_.skip)}</button></div><p class="evd" id="shMsg" style="min-height:1.4em"></p>`
    :`<p class="small" style="text-align:center;margin:16px 0 0">${esc(T_.whoFirst)}</p><div class="who" id="shWhoB">${SH.teams.map((x,i)=>`<button data-w="${i}" style="--tc:${x.c}">${esc(x.n)}</button>`).join("")}<button class="none" data-w="-1">${esc(T_.nobody)}</button></div>`}</div>`);
   shPaint();$("#shX").onclick=goHome;$("#shMore").onclick=shAdvance;
-  if(SH.solo){const I=$("#shI");let nearT=0;I.oninput=()=>{clearTimeout(nearT);if(SH.done)return;$("#shMsg").textContent="";if(shGrade(I.value,q)){SH.had=true;nearT=setTimeout(()=>{if(!SH.done&&shGrade(I.value,q))shEnd(true)},1200)}};shTO.push(0);
+  if(SH.solo){const I=$("#shI");let nearT=0;I.oninput=()=>{clearTimeout(nearT);if(SH.done)return;$("#shMsg").textContent="";const now=performance.now();
+      /* Lock in once the player goes quiet for ~2.5x their own gap between keys (0.45s to 0.9s), so doubt still costs you. */
+      if(SH.lastKey){const gap=now-SH.lastKey;if(gap<1500){SH.gaps=(SH.gaps||[]).concat(gap).slice(-8)}}SH.lastKey=now;
+      if(shGrade(I.value,q)){SH.had=true;const g=SH.gaps&&SH.gaps.length>=3?SH.gaps.slice().sort((x,y)=>x-y)[SH.gaps.length>>1]:260;
+        nearT=setTimeout(()=>{if(!SH.done&&shGrade(I.value,q))shEnd(true)},Math.round(Math.min(900,Math.max(450,g*2.5))))}};shTO.push(0);
     $("#shF").onsubmit=e=>{e.preventDefault();clearTimeout(nearT);if(SH.done)return;const v=I.value;if(!v.trim())return I.focus();
       if(shMatch(v,q))shEnd(true);else{SFX.no();I.classList.remove("bad");I.offsetWidth;I.classList.add("bad");$("#shMsg").textContent=T_.nope;I.select()}};
     $("#shSkip").onclick=()=>shEnd(null);setTimeout(()=>{try{I.focus({preventScroll:true})}catch(e){}},350)}
