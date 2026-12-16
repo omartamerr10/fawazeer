@@ -274,7 +274,7 @@ input[type=range]{width:min(420px,100%);accent-color:var(--gold);height:30px}
 {
 /* ================= TEXT ================= */
 const TX={
-en:{h1:"Game night, but make it a TV show.",lead:"Over 5,000 questions on everything from football to riddles, in English or Egyptian Arabic. Pick a game, type your names, press start.",
+en:{h1:"Game night, but make it a TV show.",lead:"Over 9,000 questions on everything from football to riddles, in English or Egyptian Arabic. Pick a game, type your names, press start.",
  modes:{quiz:["Quick Quiz","No host needed. Tap the answer, the game keeps score."],board:["Board Battle","Teams pick tiles, use lifelines and dodge traps."],rapid:["Rapid Fire","One minute per team. Answer as many as you can."],potato:["Hot Potato","Answer to pass the phone before the bomb blows."]},
  stQ:"questions, English + Arabic",stP:"packs",stE:"more, written on demand",
  teams:"Teams",players:"Players",addTeam:"+ Add team",addPlayer:"+ Add player",of4:n=>n+" of 4",nP:n=>n+" players",
@@ -300,7 +300,7 @@ qs:n=>n+" questions",ai:"✦ fresh",
  makeT:"Make a pack about anything",makeD:"Type a topic. Claude writes 15 fresh questions (easy, medium and hard) with choices, in the language you’re playing.",topicPh:"e.g. Premier League 2010s, Marvel, 90s cartoons",gen:"Write my pack",writing:t=>`Writing questions about “${t}”`,failed:"Couldn’t write that pack. Try again in a moment.",
  ideas:["Premier League","Marvel","Harry Potter","Disney","Anime","Inventions","Olympics","Logos","Capital cities","90s & 2000s","Champions League","Human body","Famous paintings","K-pop"],
  fresh:n=>"New questions added to "+n,delPack:"Remove",readOn:"Reading questions aloud",readOff:"Read-aloud off",cancel:"Cancel"},
-ar:{h1:"سهرة الصحاب، بس على طريقة برامج المسابقات.",lead:"أكتر من 5000 سؤال في كل حاجة، من الكورة للفوازير، بالمصري أو بالإنجليزي. اختاروا لعبة، اكتبوا أساميكم، ودوسوا ابدأ.",
+ar:{h1:"سهرة الصحاب، بس على طريقة برامج المسابقات.",lead:"أكتر من 9000 سؤال في كل حاجة، من الكورة للفوازير، بالمصري أو بالإنجليزي. اختاروا لعبة، اكتبوا أساميكم، ودوسوا ابدأ.",
  modes:{quiz:["مسابقة سريعة","من غير مذيع. دوس على الإجابة واللعبة بتحسب النقط."],board:["لوحة التحدي","الفرق تختار مربعات، تستخدم وسايل مساعدة، وتهرب من الفخاخ."],rapid:["أسئلة نار","دقيقة لكل فريق. جاوبوا على أكتر عدد تقدروا عليه."],potato:["القنبلة","جاوب صح عشان تعدي الموبايل قبل ما القنبلة تنفجر."]},
  stQ:"سؤال، مصري وإنجليزي",stP:"باكات",stE:"زيادة وقت ما تحبوا",
  teams:"الفرق",players:"اللعيبة",addTeam:"+ زوّد فريق",addPlayer:"+ زوّد لعيب",of4:n=>n+" من 4",nP:n=>n+" لعيبة",
@@ -381,10 +381,10 @@ let sample=null,tts=null,endless=load("fz2-endless")??true,readAloud=!!load("fz2
 const inflight=new Set();
 /* Packs whose questions follow a fixed format. When Claude refills them, the clue is rebuilt in code where it can be (vowels, dots). */
 const SPEC={
- "en:novowels":{rule:`This pack is "No Vowels". Every answer "a" is the exact title of a famous movie. Set "q" to "x": the game writes the clue itself. Wrong choices are 3 other real, famous movie titles with the same number of words.`,
-  fix:o=>{o.wrong=o.wrong.filter(w=>nv(w,1)!==nv(o.a,1));o.q=(+o.lvl===3?"🎬 Name the movie, vowels and spaces removed: ":"🎬 Name the movie, vowels removed: ")+`{{${nv(o.a,+o.lvl===3)}}}`}},
- "ar:nokat":{rule:`This pack is "من غير نقط". Every answer "a" is the exact Arabic title of a famous Egyptian movie. Set "q" to "x": the game writes the clue itself. Wrong choices are 3 other real Egyptian movie titles.`,
-  fix:o=>{o.wrong=o.wrong.filter(w=>rasm(w)!==rasm(o.a));o.q=`🎬 اسم فيلم مصري من غير نقط: {{${rasm(o.a)}}}`}},
+ ...Object.fromEntries([["novowels","a movie, TV series, cartoon or video game"],["novowels2","a country, city, footballer, famous person or sport"],["novowels3","a food, drink, brand or animal"]].map(([id,k])=>["en:"+id,{rule:`This pack is "No Vowels". Every answer "a" is the exact, correctly spelled name of ${k} that most people know. Set "q" to the kind of thing it is, written like "a movie" or "a country": the game writes the clue itself. Wrong choices are 3 other real names of the same kind with the same number of words.`,
+  fix:o=>{const sq=+o.lvl===3&&/[\s-]/.test(o.a),kind=/^an? [a-z ]{2,20}$/i.test(o.q)?o.q.toLowerCase():"";o.wrong=o.wrong.filter(w=>nv(w,1)!==nv(o.a,1));o.q=(kind==="a movie"?(sq?"🎬 Name the movie, vowels and spaces removed: ":"🎬 Name the movie, vowels removed: "):`🔤 No vowels${sq?", no spaces":""}!${kind?" It’s "+kind+":":""} `)+`{{${nv(o.a,sq)}}}`}}])),
+ ...Object.fromEntries([["nokat","فيلم مصري أو مسلسل مصري"],["nokat2","ممثل أو مطرب أو لعيب كورة"],["nokat3","بلد، مكان في مصر، أكلة، حيوان أو ماركة"]].map(([id,k])=>["ar:"+id,{rule:`This pack is "من غير نقط". Every answer "a" is the exact, correctly spelled Arabic name of a well-known ${k}. Set "q" to the kind of thing it is in Egyptian Arabic, like "فيلم مصري" or "حيوان": the game writes the clue itself. Wrong choices are 3 other real names of the same kind.`,
+  fix:o=>{const kind=String(o.q||"").length<25?String(o.q||"").trim():"";o.wrong=o.wrong.filter(w=>rasm(w)!==rasm(o.a));o.q=`🔍 من غير نقط!${kind&&kind!=="x"?" "+kind+":":""} {{${rasm(o.a)}}}`}}])),
  "en:gibberish":{rule:`This pack is "Gibberish". "q" must be exactly: "🗣️ Say it out loud. It’s a [movie / famous person / saying / food / brand / place]: {{CLUE}}" where CLUE is 2 to 7 real, unrelated English words that, read aloud quickly, sound like the answer. Examples: {{Hairy Pot Purr}} = Harry Potter, {{Eye Told Ewe Sew}} = I told you so. Wrong choices are 3 other answers of the same kind.`},
  "ar:gibberish":{rule:`This pack is "إنجليزي بالمصري". "q" must be exactly: "🗣️ اقراها بصوت عالي، بتقول إيه بالمصري؟ {{CLUE}}" where CLUE is 2 to 6 real English words in Latin letters that, read aloud, sound like a common Egyptian Arabic word or phrase. Examples: {{Yell Lab Bee Nah}} = يلا بينا, {{Sob Bah Hill Fool}} = صباح الفل. The answer is that phrase in Arabic script; wrong choices are 3 other common Egyptian phrases.`}
 };
