@@ -113,13 +113,14 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:p
     <div id="resumeBox" hidden><button class="btn coral" id="resumeBtn" style="width:100%"></button></div>
     <div id="shoutBox" hidden style="display:grid;gap:18px">
       <div><h2 id="shGH" style="margin-bottom:10px"></h2><div class="sgames" id="shGames"></div></div>
-      <div id="shCatBox"><div class="rowsb"><h2 id="shCH"></h2><span class="small" id="shCount"></span></div><div class="pgrid" id="shCats"></div></div>
+      <div id="shCatBox"><div class="rowsb"><h2 id="shCH"></h2><span class="small" id="shCount"></span></div><div class="igrid" id="shCats"></div></div>
       <div class="opts"><div><h2 id="shLH" style="margin-bottom:8px"></h2><div class="seg" id="shLvl"></div></div></div>
     </div>
     <div id="soloBox" hidden>
       <h2 id="soH" style="margin-bottom:10px"></h2>
       <div class="seg wide stabs" id="soTabs"></div>
-      <div class="sgrid" id="soGrid"></div>
+      <div class="rowsb somode"><div class="seg" id="soMode"></div><span class="small" id="soHint"></span></div>
+      <div class="igrid" id="soGrid"></div>
     </div>
     <div id="whoSec">
       <div class="rowsb"><h2 id="whoH"></h2><span class="small" id="whoCount"></span></div>
@@ -131,7 +132,7 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:p
       <div class="seg wide" id="topicSeg"></div>
       <div id="pickBox" hidden style="margin-top:12px">
         <div class="rowsb"><p class="small" style="margin:0" id="packHint"></p><span><button class="chip" id="shufBtn"></button> <button class="chip" id="allBtn"></button></span></div>
-        <div class="pgrid" id="packs"></div>
+        <div class="igrid" id="packs"></div>
       </div>
     </div>
     <details class="more"><summary id="moreSum"></summary><div class="opts" id="opts"></div></details>
@@ -210,6 +211,20 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:p
 .shf{display:flex;gap:10px;margin-top:16px}.shf .field{flex:1;font-size:19px}
 .shf .field.bad{border-color:var(--coral);animation:shake .3s 2}
 .stabs{margin-bottom:12px}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.it{position:relative;display:grid;justify-items:center;align-content:start;gap:5px;padding:12px 6px 10px;border-radius:18px;background:var(--deep);border:2px solid var(--line);text-align:center;transition:transform .12s,border-color .12s}
+.it:active{transform:scale(.96)}
+.it .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--pc) 18%,transparent);color:var(--pc);border:1.5px solid color-mix(in srgb,var(--pc) 45%,transparent)}
+.it .ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.it .ic svg .f{fill:currentColor;stroke:none}
+.it b{font-weight:600;font-size:14px;line-height:1.2}
+.it small{font-size:11.5px;color:var(--dim);line-height:1.2}
+.it i{font-style:normal;font-size:11px;font-weight:700;color:var(--ok)}
+.it[aria-pressed=true]{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 20%,var(--deep))}
+.it[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;inset-inline-end:9px;width:20px;height:20px;border-radius:50%;background:var(--pc);color:#08143a;font-weight:800;font-size:12px;display:grid;place-items:center}
+.it .del{font-size:11px;color:var(--dim);padding:2px 6px;border-radius:8px;border:1px solid var(--line)}
+.it.make{border-style:dashed;border-color:var(--gold);--pc:var(--gold)}
+.somode{margin-bottom:12px}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .sgrid .pk{min-height:74px;padding-block:10px}
 .sgrid .pk i{font-style:normal;font-size:12px;font-weight:700;color:var(--ok)}
@@ -321,7 +336,7 @@ en:{h1:"Game night, but make it a TV show.",lead:"Over 9,000 questions on everyt
  gn:{nv:"No Vowels",gb:"Gibberish",mix:"Mix them all"},gd:{nv:"Name it from its consonants",gb:"Read it out loud until it clicks",mix:"Every puzzle, shuffled"},
  shGame:"Pick a game",shCat:"Category",shAllC:"Everything",shWho:"Who’s playing",solo:"Just me",teamsL:"Teams",shLvl:"Difficulty",lv:["Any","Easy","Medium","Hard"],shN:"Clues per game",shSec:"Seconds per clue",
  typePh:"Type your answer",go:"Go",showMore:"Show more",nope:"Not quite. Try again",ptsN:n=>n===1?"1 pt":n+" pts",clueOf:(a,b)=>`Clue ${a} of ${b}`,nClues:n=>n.toLocaleString("en")+" clues",needClues:"No clues here yet. Pick another category.",
- soPick:"Pick a category",tabT:"Trivia",surprise:"🎲 Surprise me",bestB:n=>"★ Best "+n,flipIt:"Flip",tapFlip:"Tap to flip",itIs:"It’s",gotIt2:"✓ Got it",missed:"✗ Missed",cardOf:(a,b)=>`Card ${a} of ${b}`,
+ soPick:"Pick a category",oneT:"One topic",mixT:"Mix topics",mixAll:"Mix of everything",playN:n=>`Play ${n} topic${n===1?"":"s"}`,pickSome:"Tap the topics you want, then press play.",nSel:n=>n+" picked",oneHint:"Tap a topic to play it.",mixName:"Your mix",tabT:"Trivia",surprise:"🎲 Surprise me",bestB:n=>"★ Best "+n,flipIt:"Flip",tapFlip:"Tap to flip",itIs:"It’s",gotIt2:"✓ Got it",missed:"✗ Missed",cardOf:(a,b)=>`Card ${a} of ${b}`,
  yourScore:"Your score",solved:(a,b)=>`${a} of ${b} solved`,best:n=>"Best: "+n,newBest:"New best!",playAgain:"Play again",next:"Next",plusTo:(p,n)=>`+${p} to ${n}`,
  qn:"Questions per team",qtime:"Seconds per question",turnOf:n=>n+"’s turn",qOf:(a,b)=>`Question ${a} of ${b}`,tapAnswer:"Tap the answer",streak:n=>`${n} in a row! +1 bonus`,
 qs:n=>n+" questions",ai:"✦ fresh",
@@ -352,7 +367,7 @@ ar:{h1:"سهرة الصحاب، بس على طريقة برامج المسابق
  gn:{nk:"من غير نقط",gb:"إنجليزي بالمصري",mix:"خليط"},gd:{nk:"اعرف الاسم من غير النقط",gb:"اقراها بصوت عالي وهتفهم",mix:"كل الألغاز مع بعض"},
  shGame:"اختار اللعبة",shCat:"الفئة",shAllC:"كله",shWho:"مين بيلعب",solo:"أنا لوحدي",teamsL:"فرق",shLvl:"الصعوبة",lv:["أي حاجة","سهل","متوسط","صعب"],shN:"عدد الألغاز",shSec:"ثواني لكل لغز",
  typePh:"اكتب الإجابة",go:"يلا",showMore:"وضّح أكتر",nope:"لأ، جرّب تاني",ptsN:n=>n===1?"نقطة":n+" نقط",clueOf:(a,b)=>`لغز ${a} من ${b}`,nClues:n=>n.toLocaleString("en")+" لغز",needClues:"مفيش ألغاز هنا لسه. اختار فئة تانية.",
- soPick:"اختار فئة",tabT:"أسئلة",surprise:"🎲 فاجئني",bestB:n=>"★ أحسن "+n,flipIt:"اقلب",tapFlip:"دوس عشان تقلب",itIs:"دي",gotIt2:"✓ عرفتها",missed:"✗ معرفتهاش",cardOf:(a,b)=>`كارت ${a} من ${b}`,
+ soPick:"اختار فئة",oneT:"موضوع واحد",mixT:"اخلط مواضيع",mixAll:"خليط من كل حاجة",playN:n=>`العب ${n} ${n===1?"موضوع":n<=10?"مواضيع":"موضوع"}`,pickSome:"اختار المواضيع اللي عايزها وبعدين دوس العب.",nSel:n=>"اخترت "+n,oneHint:"دوس على أي موضوع وابدأ.",mixName:"خليطك",tabT:"أسئلة",surprise:"🎲 فاجئني",bestB:n=>"★ أحسن "+n,flipIt:"اقلب",tapFlip:"دوس عشان تقلب",itIs:"دي",gotIt2:"✓ عرفتها",missed:"✗ معرفتهاش",cardOf:(a,b)=>`كارت ${a} من ${b}`,
  yourScore:"نتيجتك",solved:(a,b)=>`حليت ${a} من ${b}`,best:n=>"أحسن نتيجة: "+n,newBest:"رقم قياسي جديد!",playAgain:"العب تاني",next:"اللي بعده",plusTo:(p,n)=>`+${p} لـ ${n}`,
  qn:"أسئلة لكل فريق",qtime:"ثواني لكل سؤال",turnOf:n=>"دور "+n,qOf:(a,b)=>`سؤال ${a} من ${b}`,tapAnswer:"دوس على الإجابة",streak:n=>`${n} صح ورا بعض! +1 زيادة`,
 qs:n=>n+" سؤال",ai:"✦ جديد",
@@ -538,7 +553,7 @@ function renderSetup(){
   $("#packsH").textContent=t.packs;$("#shufBtn").textContent=t.shuffle;$("#allBtn").textContent=t.all;$("#allBtn").hidden=MODE==="board";
   const tm=topicMode[MODE];$("#topicSeg").innerHTML=`<button data-tm="all" aria-pressed="${tm==="all"}">${esc(t.topicsAll)}</button><button data-tm="pick" aria-pressed="${tm==="pick"}">${esc(t.topicsPick)}</button>`;$("#pickBox").hidden=tm!=="pick";$("#moreSum").textContent=t.more;
   const P=picked[MODE];$("#packHint").textContent=MODE==="board"?t.hintBoard(P.length):t.hintAny(P.length);
-  $("#packs").innerHTML=list.map(p=>`<button class="pk" data-p="${esc(p.id)}" aria-pressed="${P.includes(p.id)}" style="--pc:${packColor(p.id)}"><b>${esc(p.n)}</b><small>${esc(t.qs(pool(p.id).length))}${p.custom?" · "+esc(t.ai):""}</small>${p.custom?`<span class="del" data-del="${esc(p.id)}">${esc(t.delPack)}</span>`:""}</button>`).join("")+(sample?`<button class="pk make" id="makeBtn"><b>+ ${esc(t.make)}</b><small>${esc(t.makeSub)}</small></button>`:"");
+  $("#packs").innerHTML=list.map(p=>tileHTML({attrs:`data-p="${esc(p.id)}"`,pressed:P.includes(p.id),color:packColor(p.id),icon:packIcon(p),name:p.n,sub:t.qs(pool(p.id).length)+(p.custom?" · "+t.ai:""),extra:p.custom?`<span class="del" data-del="${esc(p.id)}">${esc(t.delPack)}</span>`:""})).join("")+(sample?tileHTML({cls:"make",attrs:'id="makeBtn"',color:"var(--gold)",icon:"plus",name:t.make,sub:t.makeSub}):"");
   const seg=(k,vals)=>`<div class="seg" data-o="${k}">${vals.map(([v,l])=>`<button data-v="${v}" aria-pressed="${opt[k]===v}">${l}</button>`).join("")}</div>`;
   let o="";
   if(MODE==="board")o+=`<div><h2 style="margin-bottom:8px">${esc(t.timer)}</h2>${seg("timer",[[20,"20"],[30,"30"],[45,"45"],[60,"60"],[0,t.off]])}</div>`;
@@ -548,8 +563,8 @@ function renderSetup(){
   if(sample)o+=`<label class="toggle" style="flex-basis:100%"><input type="checkbox" id="endlessCb" ${endless?"checked":""}>${esc(t.endless)}</label>`;
   if(MODE==="shout"||MODE==="solo")o+=`<div><h2 style="margin-bottom:8px">${esc(t.shN)}</h2>${seg("shn",[[10,"10"],[20,"20"],[30,"30"]])}</div><div><h2 style="margin-bottom:8px">${esc(t.shSec)}</h2>${seg("shsec",[[20,"20"],[30,"30"],[45,"45"]])}</div>`;
   $("#opts").innerHTML=o;
-  const isS=MODE==="shout",isO=MODE==="solo";$("#packsSec").hidden=isS||isO;$("#shoutBox").hidden=!isS;$("#soloBox").hidden=!isO;$("#whoSec").hidden=isO;if(isS)renderShoutSetup();if(isO)renderSoloSetup();
-  $("#startBtn").textContent=isO?t.surprise:t.startM(t.modes[MODE][0]);
+  const isS=MODE==="shout",isO=MODE==="solo";$("#packsSec").hidden=isS||isO;$("#shoutBox").hidden=!isS;$("#soloBox").hidden=!isO;$("#whoSec").hidden=isO;
+  $("#startBtn").disabled=false;$("#startBtn").textContent=isO?t.surprise:t.startM(t.modes[MODE][0]);if(isS)renderShoutSetup();if(isO)renderSoloSetup();
   $("#skipFinal").textContent=t.skipFinal;
   const g=load("fz2-board-"+LANG);$("#resumeBox").hidden=!(MODE==="board"&&g);$("#resumeBtn").textContent=t.resume;
 }
@@ -577,7 +592,7 @@ function howThen(fn){const t=T();if(load("fz3-how-"+MODE))return fn();
 $("#startBtn").onclick=()=>{
   const t=T(),R=roster[MODE].map((n,i)=>(n||"").trim()||((MODE==="potato"?t.players:t.teams)+" "+(i+1))),all=allPacks().map(p=>p.id);
   let P=topicMode[MODE]==="all"?(MODE==="board"?shuf(builtIn().map(p=>p.id)).slice(0,6):all):picked[MODE].filter(id=>packOf(id));
-  if(MODE==="solo"){const tiles=soloTiles();return tiles.length&&soloGo(rnd(tiles))}
+  if(MODE==="solo"){if(SOL.multi)return soloMix();const tiles=soloTiles();return tiles.length&&soloGo(rnd(tiles))}
   if(MODE==="shout"){const o={...SHO,solo:false};if(!shPool(o).length)return toast(t.needClues);save("fz2-teams-"+LANG,R);return howThen(()=>shStart(R,o))}
   if(MODE==="quiz"){if(!P.length)return toast(t.needPack);save("fz2-teams-"+LANG,R);return howThen(()=>qzStart(R,P))}
   if(MODE==="board"){if(P.length<3)return toast(t.needPacks3);save("fz2-teams-"+LANG,R);howThen(()=>boardNew(R,P))}
@@ -789,6 +804,56 @@ function qzAnswer(p){if(!QZ||QZ.done)return;QZ.done=true;stopTimer();const t=QZ.
   setTimeout(()=>{if(!QZ)return;QZ.i++;if(QZ.i>=QZ.teams.length){QZ.i=0;QZ.k++}
     if(QZ.k>=QZ.n){const names=QZ.teams.map(x=>x.n),packs=QZ.packs;endScreen(QZ.teams,()=>qzStart(names,packs),T_.pts);QZ=null}else qzQ()},ok?1300:2200)}
 
+/* ================= ICONS ================= */
+const IC={
+ movie:'<path d="M4 10h16v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 10 5.5 5 20 7.5 19 10"/><path d="m9.3 5.7 1.7 4.3M14.5 6.6l1.6 3.4"/>',
+ tv:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 21h8M9 2l3 4 3-4"/>',
+ smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/><circle class="f" cx="9" cy="9.5" r="1.2"/><circle class="f" cx="15" cy="9.5" r="1.2"/>',
+ wink:'<circle cx="12" cy="12" r="9"/><path d="M8 14.5a5 5 0 0 0 8 0M7.8 10h2.6"/><circle class="f" cx="15" cy="9.8" r="1.2"/>',
+ game:'<path d="M6.5 8h11a4 4 0 0 1 3.9 4.8l-.8 4a2.4 2.4 0 0 1-4.2 1L15 16H9l-1.4 1.8a2.4 2.4 0 0 1-4.2-1l-.8-4A4 4 0 0 1 6.5 8z"/><path d="M7.5 10.8v3.4M5.8 12.5h3.4"/><circle class="f" cx="15.5" cy="11.5" r="1.1"/><circle class="f" cx="17.8" cy="13.5" r="1.1"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.8 5.5 3.8 9s-1.2 6.5-3.8 9M12 3c-2.6 2.5-3.8 5.5-3.8 9s1.2 6.5 3.8 9"/>',
+ city:'<path d="M3 21h18M5 21V10l5-3v14M10 21V4l8 3v14"/><path d="M13 9.5h2M13 13h2M13 16.5h2M7 13h1M7 16.5h1"/>',
+ ball:'<circle cx="12" cy="12" r="9"/><path d="m12 7.5 3.4 2.5-1.3 4H9.9L8.6 10z"/><path d="M12 3v4.5M15.4 10l4.5-1.5M14.1 14l2.7 4M9.9 14l-2.7 4M8.6 10 4.1 8.5"/>',
+ star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+ masks:'<path d="M3.5 4h10v5.5a5 5 0 0 1-10 0z"/><path d="M13.5 8.5h7V14a5 5 0 0 1-8.7 3.4"/><path d="M6.5 8h1.5M9.5 8H11M6.7 11.4a2.6 2.6 0 0 0 4 0"/>',
+ trophy:'<path d="M8 21h8M12 16.5V21M7 3.5h10V9a5 5 0 0 1-10 0z"/><path d="M17 5.5h3V7a3.5 3.5 0 0 1-3.2 3.5M7 5.5H4V7a3.5 3.5 0 0 0 3.2 3.5"/>',
+ burger:'<path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3 14.5h18M5 17.5h14a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 17.5z"/><circle class="f" cx="9" cy="8" r=".8"/><circle class="f" cx="13" cy="7" r=".8"/><circle class="f" cx="15" cy="9" r=".8"/>',
+ tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.6"/>',
+ paw:'<circle cx="6.5" cy="10" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><circle cx="17.5" cy="10" r="2"/><path d="M12 11.5c-3 0-6 3.7-6 6.2 0 1.6 1.4 2.5 3 2l3-.9 3 .9c1.6.5 3-.4 3-2 0-2.5-3-6.2-6-6.2z"/>',
+ speech:'<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/>',
+ quote:'<path d="M4 18c0-5 1.2-8.5 5.5-11M13.5 18c0-5 1.2-8.5 5.5-11"/><circle cx="6.5" cy="15.5" r="2.5"/><circle cx="16" cy="15.5" r="2.5"/>',
+ pin:'<path d="M12 21s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+ flag:'<path d="M5 21V3.5M5 4h13l-2.5 4.5L18 13H5"/>',
+ flask:'<path d="M9 3h6M10 3v6l-5.2 9.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9V3"/><path d="M7.4 15h9.2"/>',
+ atom:'<circle class="f" cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(120 12 12)"/>',
+ calc:'<rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 7.5h8M8 12h2M14 12h2M8 16.5h2M14 16.5h2"/>',
+ book:'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 0 2 1h12v-3"/><path d="M9 7.5h6"/>',
+ music:'<path d="M9 18V5.5l11-2.5v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+ pyramid:'<path d="M2 20h20L12 4z"/><path d="m12 4 2.5 16M7 12.5h3.2"/>',
+ bulb:'<path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/>',
+ planet:'<circle cx="12" cy="12" r="5.5"/><path d="M5.4 14.6C2.6 16.3 1.5 17.8 2 18.7c.9 1.6 6.4-.1 12.3-3.9S23.4 6.9 22.5 5.3C22 4.4 20.2 4.5 17.6 5.5"/>',
+ laptop:'<rect x="4.5" y="5" width="15" height="10.5" rx="1.5"/><path d="M2 19h20"/>',
+ dice:'<rect x="4" y="4" width="16" height="16" rx="3.5"/><circle class="f" cx="8.8" cy="8.8" r="1.3"/><circle class="f" cx="15.2" cy="8.8" r="1.3"/><circle class="f" cx="12" cy="12" r="1.3"/><circle class="f" cx="8.8" cy="15.2" r="1.3"/><circle class="f" cx="15.2" cy="15.2" r="1.3"/>',
+ heart:'<path d="M12 20s-8.5-5-8.5-11A4.5 4.5 0 0 1 12 6.5 4.5 4.5 0 0 1 20.5 9C20.5 15 12 20 12 20z"/><path d="M3.8 12.5h4.4l1.8-2.7 2.8 5.2 1.8-2.5h5.6"/>',
+ tf:'<path d="m3.5 12.5 3.5 3.5 6-7"/><path d="m15 14 5.5 5.5M20.5 14 15 19.5"/>',
+ letters:'<path d="m3.5 18 4-12 4 12M5 14h5"/><path d="M13.5 8h7M17 8v10"/>',
+ crescent:'<path d="M15.5 3.2A9 9 0 1 0 20.8 16 7.2 7.2 0 0 1 15.5 3.2z"/><path d="m18 6 .6 1.5 1.6.1-1.2 1 .4 1.6-1.4-.9-1.4.9.4-1.6-1.2-1 1.6-.1z"/>',
+ palette:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-.9-1.5-.9-2.5S14 15 15.5 15H18a3 3 0 0 0 3-3 9 9 0 0 0-9-9z"/><circle class="f" cx="7.5" cy="11" r="1.2"/><circle class="f" cx="10" cy="7" r="1.2"/><circle class="f" cx="15" cy="7.5" r="1.2"/>',
+ gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+ columns:'<path d="M3 9.5 12 4l9 5.5M5 9.5h14M6 9.5V18M10 9.5V18M14 9.5V18M18 9.5V18M3.5 21h17M4.5 18h15"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.3 2"/>',
+ grid:'<rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/>',
+ sparkle:'<path d="M12 3c.7 4.3 2 5.6 6.3 6.3-4.3.7-5.6 2-6.3 6.3-.7-4.3-2-5.6-6.3-6.3C10 8.6 11.3 7.3 12 3z"/><path d="M18.5 15c.3 1.7.8 2.2 2.5 2.5-1.7.3-2.2.8-2.5 2.5-.3-1.7-.8-2.2-2.5-2.5 1.7-.3 2.2-.8 2.5-2.5z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>'};
+const ICON=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]||IC.bulb}</svg>`;
+const PICON={football:"ball",kora:"ball",science:"flask",oloom:"flask",chem:"flask",kimya:"flask",physics:"atom",fizya:"atom",math:"calc",riyada:"calc",flags:"flag",geo:"globe",history:"book",tarikh:"book",art:"palette",kotob:"book",capitals:"columns",inventions:"gear",ikhtiraat:"gear",tf:"tf",cartoons:"smile",cartoon:"smile",gaming:"game",games:"game",movies:"movie",aflam:"movie",series:"tv",mosalsalat:"tv",songs:"music",aghani:"music",animals:"paw",hayawan:"paw",brands:"tag",egypt:"pyramid",masr:"pyramid",emoji:"wink",food:"burger",akl:"burger",riddles:"bulb",fawazeer:"bulb",space:"planet",fada:"planet",tech:"laptop",wild:"dice",ghareeb:"dice",arab:"crescent",body:"heart",gism:"heart",sports:"trophy",riyadat:"trophy",words:"letters",engl:"letters",amthal:"quote",masrah:"masks",zaman:"clock",
+ novowels:"movie",novowels2:"globe",novowels3:"burger",nokat:"movie",nokat2:"star",nokat3:"dice",gibberish:"speech"};
+const CICON={"a movie":"movie","a TV series":"tv","a cartoon or anime":"smile","a video game":"game","a country":"globe","a city":"city","a footballer":"ball","a famous person":"star","a sport":"trophy","a food or drink":"burger","a food":"burger","a brand":"tag","an animal":"paw","a saying":"quote","a place":"pin",
+ "فيلم مصري":"movie","مسلسل":"tv","ممثل أو ممثلة":"masks","مطرب أو مطربة":"mic","لعيب كورة":"ball","بلد":"globe","مكان في مصر":"pin","أكلة أو مشروب":"burger","حيوان":"paw","ماركة":"tag","كلام مصري":"speech",all:"grid",mix:"dice"};
+const packIcon=p=>PICON[p.id]||(p.custom?"sparkle":"bulb");
+function tileHTML(o){return `<button class="it${o.cls?" "+o.cls:""}" ${o.attrs||""}${o.pressed!=null?` aria-pressed="${o.pressed}"`:""} style="--pc:${o.color}"><span class="ic">${ICON(o.icon)}</span><b>${esc(o.name)}</b>${o.sub?`<small>${esc(o.sub)}</small>`:""}${o.badge?`<i>${esc(o.badge)}</i>`:""}${o.extra||""}</button>`}
+
 /* ================= SHOUT IT OUT ================= */
 /* Clue-only mode. The clue fills in over time (vowels or dots come back), so it is worth 3, then 2, then 1. */
 const SHG={en:[{id:"nv",packs:["novowels","novowels2","novowels3"],ex:"TTNC"},{id:"gb",packs:["gibberish"],ex:"Hairy Pot Purr"}],
@@ -806,7 +871,7 @@ function shLoad(){SHO=Object.assign({game:"",cat:"all",lvl:0,solo:false},load("f
 function shSave(){save("fz4-shout-"+LANG,SHO)}
 function shPool(o){o=o||SHO;const out=[];
   for(const g of shGames())if(o.game==="mix"||g.id===o.game)for(const id of g.packs)for(const line of pool(id)){const q=parse(line,id);if(q.w.length!==3||!/\{\{.+?\}\}/.test(q.q))continue;q.g=g.id;q.cat=catOf(q);
-    if(o.game!=="mix"&&o.cat!=="all"&&q.cat!==o.cat)continue;if(o.lvl&&q.lvl!==o.lvl)continue;out.push(q)}
+    if(o.game!=="mix"&&o.cat!=="all"&&q.cat!==o.cat)continue;if(o.cats&&o.cats.length&&!o.cats.includes(q.cat))continue;if(o.lvl&&q.lvl!==o.lvl)continue;out.push(q)}
   return out}
 function shoutSVG(){const g=(SHG[LANG]||[])[0]||{ex:"?"},ar=LANG==="ar";
   return `<svg viewBox="0 0 76 76"><path d="M10 12h56a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H44l-10 11-3-11H10a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" fill="#061444" stroke="#ffc83d" stroke-width="2.5"/><text x="38" y="${ar?42:40}" font-size="${ar?18:16}" fill="#ffc83d" text-anchor="middle" font-family="${ar?"Lalezar":"Lilita One"},sans-serif" ${ar?'direction="rtl"':'letter-spacing="1"'}>${esc(g.ex)}</text></svg>`}
@@ -816,7 +881,7 @@ function renderShoutSetup(){const t=T(),G=shGames();
   $("#shGames").innerHTML=G.map(g=>card_(g.id,g.ex,shPool({game:g.id,cat:"all",lvl:0}).length)).join("")+(G.length>1?card_("mix","",shPool({game:"mix",cat:"all",lvl:0}).length):"");
   const cats=new Map();if(SHO.game!=="mix")for(const q of shPool({game:SHO.game,cat:"all",lvl:0}))cats.set(q.cat,(cats.get(q.cat)||0)+1);
   $("#shCatBox").hidden=cats.size<2;
-  $("#shCats").innerHTML=[["all",[...cats.values()].reduce((a,b)=>a+b,0)],...[...cats].sort((a,b)=>b[1]-a[1])].map(([k,n],i)=>`<button class="pk" data-sc="${esc(k)}" aria-pressed="${SHO.cat===k}" style="--pc:${PC[i%PC.length]}"><b>${esc(k==="all"?t.shAllC:catName(k))}</b><small>${esc(t.nClues(n))}</small></button>`).join("");
+  $("#shCats").innerHTML=[["all",[...cats.values()].reduce((a,b)=>a+b,0)],...[...cats].sort((a,b)=>b[1]-a[1])].map(([k,n],i)=>tileHTML({attrs:`data-sc="${esc(k)}"`,pressed:SHO.cat===k,color:PC[i%PC.length],icon:CICON[k]||"bulb",name:k==="all"?t.shAllC:catName(k),sub:t.nClues(n)})).join("");
   $("#shLvl").innerHTML=t.lv.map((l,i)=>`<button data-sl="${i}" aria-pressed="${SHO.lvl===i}">${esc(l)}</button>`).join("");
   $("#shCount").textContent=t.nClues(shPool().length)}
 $("#shoutBox").addEventListener("click",e=>{const b=e.target.closest("[data-sg],[data-sc],[data-ss],[data-sl]");if(!b)return;
@@ -866,7 +931,7 @@ function shEnd(w){if(!SH||SH.done)return;SH.done=true;shStop();const q=SH.q,T_=T
 function shNext(){if(!SH)return;shStop();SH.k++;if(SH.k<SH.list.length)return shQ();
   const T_=T(),names=SH.names;
   const o=SH.o;if(!SH.solo){const teams=SH.teams;SH=null;return endScreen(teams,()=>shStart(names,o),T_.pts)}
-  const r={key:"t|"+o.game+"|"+o.cat,score:SH.score,got:SH.got,n:SH.list.length,again:()=>shStart([],o)};SH=null;soloEnd(r)}
+  const r={key:o.key||"t|"+o.game+"|"+o.cat,score:SH.score,got:SH.got,n:SH.list.length,again:()=>shStart([],o)};SH=null;soloEnd(r)}
 
 /* ================= SOLO ================= */
 /* One category, one player. Each kind of category plays its own way: typed clues, flip cards, or tap-the-answer trivia. */
@@ -876,22 +941,33 @@ function solLoad(){SOL=Object.assign({tab:""},load("fz4-solo-"+LANG)||{});const 
 function soloTabs(){return shGames().map(g=>g.id).concat("trivia")}
 const bestOf=k=>(load("fz4-best-"+LANG)||{})[k]||0;
 function soloTiles(tab){tab=tab||SOL.tab;const t=T();
-  if(tab==="trivia")return allPacks().filter(p=>!CLUEPACKS.has(p.id)).map(p=>({kind:"q",id:p.id,n:p.n,c:pool(p.id).length,key:"q|"+p.id}));
+  if(tab==="trivia"){const L=allPacks().filter(p=>!CLUEPACKS.has(p.id)).map(p=>({kind:"q",id:p.id,ids:[p.id],n:p.n,c:pool(p.id).length,key:"q|"+p.id,icon:packIcon(p),color:packColor(p.id)}));
+    if(L.length>1)L.unshift({kind:"q",id:"mix",ids:L.map(x=>x.id),n:t.mixAll,c:L.reduce((a,x)=>a+x.c,0),key:"q|mix",icon:"dice",color:"#ffc83d",all:true});return L}
   const kind=tab==="gb"?"f":"t",cats=new Map();for(const q of shPool({game:tab,cat:"all",lvl:0}))cats.set(q.cat,(cats.get(q.cat)||0)+1);
-  const L=[...cats].sort((a,b)=>b[1]-a[1]).map(([k,n])=>({kind,game:tab,cat:k,n:catName(k),c:n,key:kind+"|"+tab+"|"+k}));
-  if(L.length>1)L.unshift({kind,game:tab,cat:"all",n:t.shAllC,c:L.reduce((a,x)=>a+x.c,0),key:kind+"|"+tab+"|all"});return L}
+  const L=[...cats].sort((a,b)=>b[1]-a[1]).map(([k,n],i)=>({kind,game:tab,cat:k,n:catName(k),c:n,key:kind+"|"+tab+"|"+k,icon:CICON[k]||"bulb",color:PC[(i+1)%PC.length]}));
+  if(L.length>1)L.unshift({kind,game:tab,cat:"all",n:t.shAllC,c:L.reduce((a,x)=>a+x.c,0),key:kind+"|"+tab+"|all",icon:"grid",color:"#ffc83d",all:true});return L}
+const solSel=()=>{SOL.sel=SOL.sel||{};return SOL.sel[SOL.tab]=(SOL.sel[SOL.tab]||[]).filter(k=>soloTiles().some(x=>x.key===k&&!x.all))};
 function renderSoloSetup(){const t=T();if(!SOL)solLoad();$("#soH").textContent=t.soPick;
   $("#soTabs").innerHTML=soloTabs().map(id=>`<button data-st="${id}" aria-pressed="${SOL.tab===id}">${esc(id==="trivia"?t.tabT:t.gn[id]||id)}</button>`).join("");
-  const tiles=soloTiles();$("#soGrid").innerHTML=tiles.map((x,i)=>{const b=bestOf(x.key);return `<button class="pk" data-ti="${i}" style="--pc:${x.kind==="q"?packColor(x.id):PC[i%PC.length]}"><b>${esc(x.n)}</b><small>${esc(t.nClues(x.c))}</small>${b?`<i>${esc(t.bestB(b))}</i>`:""}</button>`}).join("")}
+  $("#soMode").innerHTML=`<button data-sm="0" aria-pressed="${!SOL.multi}">${esc(t.oneT)}</button><button data-sm="1" aria-pressed="${!!SOL.multi}">${esc(t.mixT)}</button>`;
+  const sel=solSel(),tiles=soloTiles().filter(x=>!(SOL.multi&&x.all));$("#soHint").textContent=SOL.multi?(sel.length?t.nSel(sel.length):t.pickSome):t.oneHint;
+  $("#soGrid").innerHTML=tiles.map(x=>{const b=bestOf(x.key);return tileHTML({attrs:`data-tk="${esc(x.key)}"`,pressed:SOL.multi?sel.includes(x.key):null,color:x.color,icon:x.icon,name:x.n,sub:x.kind==="q"?t.qs(x.c):t.nClues(x.c),badge:b&&!SOL.multi?t.bestB(b):""})}).join("");
+  $("#startBtn").textContent=SOL.multi?(sel.length?t.playN(sel.length):t.pickSome):t.surprise;$("#startBtn").disabled=!!SOL.multi&&!sel.length}
 $("#soloBox").addEventListener("click",e=>{const tb=e.target.closest("[data-st]");if(tb){SOL.tab=tb.dataset.st;save("fz4-solo-"+LANG,SOL);SFX.tick();return renderSetup()}
-  const b=e.target.closest("[data-ti]");if(b)soloGo(soloTiles()[+b.dataset.ti])});
-function soloGo(x){if(!x)return;SFX.open();howThen(()=>x.kind==="t"?shStart([],{game:x.game,cat:x.cat,lvl:0,solo:true}):x.kind==="f"?fcStart(x):sqStart(x))}
+  const m=e.target.closest("[data-sm]");if(m){SOL.multi=m.dataset.sm==="1";save("fz4-solo-"+LANG,SOL);SFX.tick();return renderSetup()}
+  const b=e.target.closest("[data-tk]");if(!b)return;const x=soloTiles().find(y=>y.key===b.dataset.tk);if(!x)return;
+  if(!SOL.multi)return soloGo(x);const sel=solSel(),k=x.key;SOL.sel[SOL.tab]=sel.includes(k)?sel.filter(y=>y!==k):sel.concat(k);save("fz4-solo-"+LANG,SOL);SFX.tick();renderSetup()});
+function soloMix(){const t=T(),sel=solSel(),tiles=soloTiles().filter(x=>sel.includes(x.key));if(!tiles.length)return;if(tiles.length===1)return soloGo(tiles[0]);
+  const k0=tiles[0],key=k0.kind+"|mix:"+h32(sel.slice().sort().join(","));
+  if(k0.kind==="q")return soloGo({kind:"q",id:"mix",ids:tiles.flatMap(x=>x.ids),n:t.mixName,key});
+  soloGo({kind:k0.kind,game:k0.game,cat:"all",cats:tiles.map(x=>x.cat),n:t.mixName,key})}
+function soloGo(x){if(!x)return;SFX.open();howThen(()=>x.kind==="t"?shStart([],{game:x.game,cat:x.cat,cats:x.cats,key:x.key,lvl:0,solo:true}):x.kind==="f"?fcStart(x):sqStart(x))}
 function soloEnd(r){const T_=T(),prev=bestOf(r.key),nb=r.score>prev;if(nb){const B=load("fz4-best-"+LANG)||{};B[r.key]=r.score;save("fz4-best-"+LANG,B)}
   openOv(`<div class="big" style="margin-top:12px">${esc(T_.yourScore)}</div><div class="win" style="--tw:var(--gold)">${r.score} ${esc(r.unit||T_.pts)}</div><p class="evd">${esc(T_.solved(r.got,r.n))}</p><p class="evd" style="color:${nb&&prev?"var(--ok)":"var(--dim)"};font-weight:700">${esc(nb&&prev?T_.newBest:T_.best(Math.max(r.score,prev)))}</p>
   <div class="acts"><button class="btn" id="again">${esc(T_.playAgain)}</button><button class="btn ghost" id="newg">${esc(T_.newSetup)}</button></div>`);
   SFX.fan();if(r.got)confetti(nb?260:120);$("#again").onclick=r.again;$("#newg").onclick=goHome}
 /* Flip cards (gibberish): say it out loud, flip, be honest. */
-function fcStart(x){const P=shPool({game:x.game,cat:x.cat,lvl:0});let fresh=P.filter(q=>!shUsed.has(h32(q.q)));const n=opt.shn;
+function fcStart(x){const P=shPool({game:x.game,cat:x.cat,cats:x.cats,lvl:0});let fresh=P.filter(q=>!shUsed.has(h32(q.q)));const n=opt.shn;
   if(fresh.length<n){P.forEach(q=>shUsed.delete(h32(q.q)));fresh=P}if(!fresh.length)return toast(T().needClues);
   FC={x,list:shuf(fresh).slice(0,n).sort((a,b)=>a.lvl-b.lvl),k:0,got:0};inGame();fcQ()}
 function fcQ(){const T_=T(),q=FC.list[FC.k];FC.q=q;FC.flipped=false;shUsed.add(h32(q.q));save("fz4-shused-"+LANG,[...shUsed].slice(-6000));
@@ -903,16 +979,16 @@ function fcQ(){const T_=T(),q=FC.list[FC.k];FC.q=q;FC.flipped=false;shUsed.add(h
 function fcFlip(){if(!FC||FC.flipped)return;FC.flipped=true;const T_=T();$("#fc").classList.add("on");SFX.reveal();speak(FC.q.a);
   $("#fcAct").innerHTML=`<button class="btn ok" data-r="1">${esc(T_.gotIt2)}</button><button class="btn coral" data-r="0">${esc(T_.missed)}</button>`;
   $("#fcAct").onclick=e=>{const b=e.target.closest("[data-r]");if(!b||!FC)return;if(b.dataset.r==="1"){FC.got++;SFX.ok();confetti(40)}else SFX.no();
-    FC.k++;if(FC.k<FC.list.length)return fcQ();const x=FC.x,r={key:"f|"+x.game+"|"+x.cat,score:FC.got,got:FC.got,n:FC.list.length,again:()=>fcStart(x)};FC=null;soloEnd(r)}}
+    FC.k++;if(FC.k<FC.list.length)return fcQ();const x=FC.x,r={key:x.key||"f|"+x.game+"|"+x.cat,score:FC.got,got:FC.got,n:FC.list.length,again:()=>fcStart(x)};FC=null;soloEnd(r)}}
 /* Solo trivia: tap the answer, streaks earn a bonus. */
 function sqStart(x){SQ={x,n:opt.shn,k:0,score:0,got:0,st:0};inGame();sqQ()}
-function sqQ(){const T_=T(),q=draw(SQ.x.id);if(!q){SQ=null;return goHome()}SQ.q=q;SQ.done=false;
-  openOv(`<div class="qhead"><span class="tag g">${esc(T_.qOf(SQ.k+1,SQ.n))}</span><span class="tag">${esc(SQ.x.n)}</span><span class="tag" style="color:var(--ok)">${esc(T_.score)} ${SQ.score}</span><button class="icon xbtn" id="sqX" aria-label="${esc(T_.cancel)}">×</button></div>
+function sqQ(){const T_=T(),q=SQ.x.ids&&SQ.x.ids.length>1?drawAny(SQ.x.ids):draw(SQ.x.id);if(!q){SQ=null;return goHome()}SQ.q=q;SQ.done=false;
+  openOv(`<div class="qhead"><span class="tag g">${esc(T_.qOf(SQ.k+1,SQ.n))}</span><span class="tag">${esc(SQ.x.ids&&SQ.x.ids.length>1&&packOf(q.pack)?packOf(q.pack).n:SQ.x.n)}</span><span class="tag" style="color:var(--ok)">${esc(T_.score)} ${SQ.score}</span><button class="icon xbtn" id="sqX" aria-label="${esc(T_.cancel)}">×</button></div>
   <h2 class="qtext">${qHTML(q.q)}</h2><div class="qmid"><div class="ring" id="ring"><b></b></div><span class="small">${esc(T_.tapAnswer)}</span></div>${choiceHTML(q)}<p class="evd" id="sqMsg" style="margin-top:14px;min-height:1.5em"></p>`);
   $("#sqX").onclick=goHome;$("#chs").onclick=e=>{const c=e.target.closest("[data-c]");if(c&&!c.disabled)sqAns(c.dataset.c)};startTimer(opt.qtime,()=>sqAns(null));speak(say(q.q))}
 function sqAns(p){if(!SQ||SQ.done)return;SQ.done=true;stopTimer();const T_=T(),q=SQ.q,ok=markChoices(p,q.a);
   if(ok){SQ.score++;SQ.got++;SQ.st++;SFX.ok();confetti(40);if(SQ.st%3===0){SQ.score++;$("#sqMsg").textContent=T_.streak(SQ.st)}}else{SQ.st=0;SFX.no();$("#sqMsg").textContent=T_.answerIs+": "+q.a;shakeCard()}
-  setTimeout(()=>{if(!SQ)return;SQ.k++;if(SQ.k<SQ.n)return sqQ();const x=SQ.x,r={key:"q|"+x.id,score:SQ.score,got:SQ.got,n:SQ.n,again:()=>sqStart(x)};SQ=null;soloEnd(r)},ok?1100:2000)}
+  setTimeout(()=>{if(!SQ)return;SQ.k++;if(SQ.k<SQ.n)return sqQ();const x=SQ.x,r={key:x.key||"q|"+x.id,score:SQ.score,got:SQ.got,n:SQ.n,again:()=>sqStart(x)};SQ=null;soloEnd(r)},ok?1100:2000)}
 
 /* ================= HOT POTATO ================= */
 let HP=null,hpTimer=null;
