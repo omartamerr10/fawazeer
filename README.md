@@ -7,6 +7,15 @@ A game-show trivia night for friends sharing one screen, in Egyptian Arabic and 
 - **Rapid Fire**: one minute per team, answer as many as you can.
 - **Hot Potato**: answer right to pass the phone before the hidden bomb explodes.
 
-Over 5,100 questions across 62 packs (English and Egyptian Arabic), each with optional multiple choice, plus True/False rounds.
+Over 5,400 questions across 66 packs (English and Egyptian Arabic), each with optional multiple choice, plus True/False rounds.
+
+Clue packs show the puzzle big on screen, so the whole room can shout:
+
+- **No Vowels**: name the movie from its consonants (`TTNC` → Titanic). Hard ones lose the spaces too.
+- **Gibberish**: read it out loud until it clicks (`Hairy Pot Purr` → Harry Potter).
+- **من غير نقط**: an Egyptian movie title with every dot removed.
+- **إنجليزي بالمصري**: English words that sound Egyptian when you say them (`Yell Lab Bee Nah` → يلا بينا).
+
+In a pack file, wrap a clue in `{{ }}` to show it on the clue card. Vowels and dots are removed in code (`nv` and `rasm` in index.html), never by hand.
 
 Play: https://omartamerr10.github.io/fawazeer/

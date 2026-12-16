@@ -183,6 +183,8 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:p
 .tag.c{background:var(--coral);color:#fff;border-color:var(--coral)}
 .xbtn{margin-inline-start:auto}
 .qtext{font-family:var(--fd);font-weight:400;font-size:clamp(26px,4.6vw,46px);line-height:1.15;margin:6px 0 18px;text-wrap:balance}
+.clue{display:block;width:fit-content;max-width:100%;margin:14px auto 0;padding:12px 22px;border-radius:18px;background:var(--deep);border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(255,200,61,.12),0 0 28px rgba(255,200,61,.25);color:var(--gold);font-family:"Lilita One","Lalezar",sans-serif;font-size:clamp(30px,6.4vw,64px);line-height:1.2;letter-spacing:.08em;word-spacing:.25em;text-align:center;overflow-wrap:anywhere;animation:zoom .4s}
+.clue.ar{font-family:"Lalezar",sans-serif;letter-spacing:0;word-spacing:.15em;font-size:clamp(36px,7.4vw,74px)}
 .hint{font-family:ui-monospace,Menlo,monospace;font-size:clamp(18px,3vw,26px);letter-spacing:.12em;color:var(--gold);margin:-6px 0 16px;word-spacing:.4em}
 .qmid{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .ring{--p:1;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--rc,var(--gold)) calc(var(--p)*360deg),rgba(255,255,255,.08) 0)}
@@ -266,8 +268,8 @@ input[type=range]{width:min(420px,100%);accent-color:var(--gold);height:30px}
 <script>window.FZX={en:{},ar:{}};function FZ(l,id,n,t){const o=FZX[l][id]=FZX[l][id]||{n:"",q:[]};if(n&&!o.n)o.n=n;o.q.push(...t.trim().split("\n").map(x=>x.trim()).filter(Boolean))}</script>
 <script src="packs-en.js"></script>
 <script src="packs-ar.js"></script>
-<script src="q-en-1.js"></script><script src="q-en-2.js"></script><script src="q-en-3.js"></script><script src="q-en-4.js"></script><script src="q-en-5.js"></script><script src="q-gen-en.js"></script>
-<script src="q-ar-1.js"></script><script src="q-ar-2.js"></script><script src="q-ar-3.js"></script><script src="q-gen-ar.js"></script>
+<script src="q-en-1.js"></script><script src="q-en-2.js"></script><script src="q-en-3.js"></script><script src="q-en-4.js"></script><script src="q-en-5.js"></script><script src="q-gen-en.js"></script><script src="q-fun-en.js"></script>
+<script src="q-ar-1.js"></script><script src="q-ar-2.js"></script><script src="q-ar-3.js"></script><script src="q-gen-ar.js"></script><script src="q-fun-ar.js"></script>
 <script>
 {
 /* ================= TEXT ================= */
@@ -330,6 +332,14 @@ const TC=["#ff5a5f","#2ee6c5","#b6ff4a","#ff7ad9"];
 const PTS=[200,400,600];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* Clue questions: the part between {{ }} shows big on a clue card, and is never read aloud (that would give it away). */
+const qHTML=s=>esc(s).replace(/\{\{(.+?)\}\}/g,(_,c)=>`<span class="clue${/[\u0600-\u06FF]/.test(c)?" ar":""}" dir="auto">${c}</span>`);
+const say=s=>s.replace(/\{\{.+?\}\}/g,"").trim();
+const nv=(t,squash)=>{let s=t.toUpperCase().replace(/[’']/g,"").replace(/[AEIOU]/g,"").replace(/[^A-Z0-9\- ]/g," ").replace(/\s*-\s*/g,"-").replace(/\s+/g," ").trim();return squash?s.replace(/[\s-]/g,""):s};
+const rasm=t=>{const isL=c=>/[\u0620-\u064A]/.test(c)&&c!=="ء",dual=c=>isL(c)&&!"اأإآدذرزوؤةى".includes(c);let o="";const A=[...t.replace(/ء/g,"")];
+  A.forEach((c,i)=>{const join=dual(c)&&isL(A[i+1]||"");
+    o+="بتثنيئ".includes(c)?(join?"ٮ":c==="ن"?"ں":"يئ".includes(c)?"ى":"ٮ"):c==="ق"?(join?"ڡ":"ٯ"):c==="ف"?"ڡ":({ج:"ح",خ:"ح",ذ:"د",ز:"ر",ش:"س",ض:"ص",ظ:"ط",غ:"ع",ة:"ه",أ:"ا",إ:"ا",آ:"ا",ؤ:"و"})[c]||c});
+  return o.replace(/\s+/g," ").trim()};
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -369,7 +379,16 @@ function drawAny(ids,lvls){for(let k=0;k<6;k++){const q=draw(rnd(ids),lvls?rnd(l
 /* ================= CLAUDE (endless) ================= */
 let sample=null,tts=null,endless=load("fz2-endless")??true,readAloud=!!load("fz2-read");
 const inflight=new Set();
-async function gen(topic,n,avoid){
+/* Packs whose questions follow a fixed format. When Claude refills them, the clue is rebuilt in code where it can be (vowels, dots). */
+const SPEC={
+ "en:novowels":{rule:`This pack is "No Vowels". Every answer "a" is the exact title of a famous movie. Set "q" to "x": the game writes the clue itself. Wrong choices are 3 other real, famous movie titles with the same number of words.`,
+  fix:o=>{o.wrong=o.wrong.filter(w=>nv(w,1)!==nv(o.a,1));o.q=(+o.lvl===3?"🎬 Name the movie, vowels and spaces removed: ":"🎬 Name the movie, vowels removed: ")+`{{${nv(o.a,+o.lvl===3)}}}`}},
+ "ar:nokat":{rule:`This pack is "من غير نقط". Every answer "a" is the exact Arabic title of a famous Egyptian movie. Set "q" to "x": the game writes the clue itself. Wrong choices are 3 other real Egyptian movie titles.`,
+  fix:o=>{o.wrong=o.wrong.filter(w=>rasm(w)!==rasm(o.a));o.q=`🎬 اسم فيلم مصري من غير نقط: {{${rasm(o.a)}}}`}},
+ "en:gibberish":{rule:`This pack is "Gibberish". "q" must be exactly: "🗣️ Say it out loud. It’s a [movie / famous person / saying / food / brand / place]: {{CLUE}}" where CLUE is 2 to 7 real, unrelated English words that, read aloud quickly, sound like the answer. Examples: {{Hairy Pot Purr}} = Harry Potter, {{Eye Told Ewe Sew}} = I told you so. Wrong choices are 3 other answers of the same kind.`},
+ "ar:gibberish":{rule:`This pack is "إنجليزي بالمصري". "q" must be exactly: "🗣️ اقراها بصوت عالي، بتقول إيه بالمصري؟ {{CLUE}}" where CLUE is 2 to 6 real English words in Latin letters that, read aloud, sound like a common Egyptian Arabic word or phrase. Examples: {{Yell Lab Bee Nah}} = يلا بينا, {{Sob Bah Hill Fool}} = صباح الفل. The answer is that phrase in Arabic script; wrong choices are 3 other common Egyptian phrases.`}
+};
+async function gen(topic,n,avoid,spec){
   const L=LANG==="ar"?"Egyptian Arabic dialect (عامية مصرية) in Arabic script, the way friends in Cairo talk":"English";
   const per=Math.round(n/3);
   const prompt=`You write questions for a party trivia game that friends in Egypt play together on one screen.
@@ -381,18 +400,18 @@ Rules:
 - Each answer is short (1 to 6 words) and clearly the only right one.
 - Give exactly 3 wrong choices of the same type, plausible but definitely wrong.
 - Fun, varied, punchy; mix famous and surprising facts. No "|" characters.
-- Do not repeat or closely copy any of these existing questions: ${JSON.stringify(avoid.slice(0,40))}
+${spec?"- "+spec.rule+"\n":""}- Do not repeat or closely copy any of these existing ${spec?"answers":"questions"}: ${JSON.stringify(avoid.slice(0,40))}
 Return only JSON: {"questions":[{"lvl":1,"q":"...","a":"...","wrong":["...","...","..."]}]}`;
   let v;
   if(typeof sample.json==="function")v=await sample.json(prompt,{modelTier:"default"});
   else{const r=await sample(prompt,{modelTier:"default"});const m=(r.text||"").match(/\{[\s\S]*\}/);v=JSON.parse(m?m[0]:"{}")}
   const qs=(v&&v.questions)||[];const clean=s=>String(s||"").replace(/\|/g,"/").replace(/\s+/g," ").trim();
-  return qs.filter(o=>o&&o.q&&o.a&&Array.isArray(o.wrong)&&o.wrong.length>=3).map(o=>`${[1,2,3].includes(+o.lvl)?+o.lvl:2}|${clean(o.q)}|${clean(o.a)}|${clean(o.wrong[0])}|${clean(o.wrong[1])}|${clean(o.wrong[2])}`).filter(s=>new Set(s.split("|").slice(2)).size===4);
+  return qs.filter(o=>o&&o.q&&o.a&&Array.isArray(o.wrong)&&o.wrong.length>=3).map(o=>{if(spec&&spec.fix)spec.fix(o);return o}).filter(o=>o.wrong.length>=3&&(!spec||/\{\{.+\}\}/.test(o.q))).map(o=>`${[1,2,3].includes(+o.lvl)?+o.lvl:2}|${clean(o.q)}|${clean(o.a)}|${clean(o.wrong[0])}|${clean(o.wrong[1])}|${clean(o.wrong[2])}`).filter(s=>new Set(s.split("|").slice(2)).size===4);
 }
 async function refill(id){
   if(!sample||!endless||inflight.has(LANG+id))return;const p=packOf(id);if(!p)return;
   inflight.add(LANG+id);const lang=LANG;
-  try{const add=await gen(p.n,9,pool(id).map(s=>s.split("|")[1]));if(add.length&&lang===LANG){const ex=extras();ex[id]=(ex[id]||[]).concat(add);save("fz2-extra-"+LANG,ex);toast(T().fresh(p.n))}}
+  try{const spec=SPEC[LANG+":"+id],add=await gen(p.n,9,pool(id).map(s=>s.split("|")[spec?2:1]),spec);if(add.length&&lang===LANG){const ex=extras();ex[id]=(ex[id]||[]).concat(add);save("fz2-extra-"+LANG,ex);toast(T().fresh(p.n))}}
   catch(e){}finally{inflight.delete(lang+id)}
 }
 (async()=>{try{if(!window.claude||!window.claude.use)return;
@@ -577,7 +596,7 @@ function wagerScreen(){const t=S.teams[S.turn],max=Math.max(t.s,600),T_=T();cur.
 function openIntro(){const T_=T();openOv(`<div class="big">${esc(T_.ffa)}</div><p class="evd">${esc(T_.ffaD(cur.pts))}</p><div class="acts"><button class="btn" id="ogo">${esc(T_.showQ)}</button></div>`);SFX.boom();$("#ogo").onclick=qScreen}
 function qScreen(){
   const t=S.teams[S.turn],T_=T(),noLife=cur.sp==="open"||cur.sp==="wager",others=S.teams.map((_,i)=>i).filter(i=>i!==S.turn);
-  openOv(`${head()}<h2 class="qtext">${esc(cur.q.q)}</h2><div class="hint" id="hint" hidden>${esc(hintOf(cur.q.a))}</div>
+  openOv(`${head()}<h2 class="qtext">${qHTML(cur.q.q)}</h2><div class="hint" id="hint" hidden>${esc(hintOf(cur.q.a))}</div>
   <div class="qmid"><div class="ring" id="ring"><b></b></div><div class="life" id="life">${noLife?`<span class="small">${esc(cur.sp==="open"?T_.shout:T_.lifeOff)}</span>`:`
     <button class="lb" data-l="x2" ${t.l.x2?"":"disabled"}>${esc(T_.x2)}</button>${isTF(cur.q)?"":`<button class="lb" data-l="hint" ${t.l.hint?"":"disabled"}>${esc(T_.hint)}</button>`}<button class="lb" data-l="sab" ${t.l.sab?"":"disabled"}>${esc(T_.sab)}</button><button class="lb" data-l="time">${esc(T_.plus)}</button>`}
     ${cur.sp==="open"||isTF(cur.q)?"":`<button class="lb" data-l="ch">${esc(T_.choices)}</button>`}</div></div>
@@ -586,7 +605,7 @@ function qScreen(){
   $("#cancelQ").onclick=cancelTile;$("#revBtn").onclick=reveal;$("#life").addEventListener("click",lifeline);
   $("#sabPick").onclick=e=>{const b=e.target.closest("[data-sab]");if(!b)return;cur.sab=+b.dataset.sab;S.teams[S.turn].l.sab=0;$("#sabPick").hidden=true;SFX.boom();shakeCard();refreshLife()};
   if(isTF(cur.q)){$("#chBox").innerHTML=choiceHTML(cur.q);bindBoardChoices()}
-  startTimer(S.t,()=>{if(!cur.revealed)toast(T_.timesUp)});speak(cur.q.q);
+  startTimer(S.t,()=>{if(!cur.revealed)toast(T_.timesUp)});speak(say(cur.q.q));
 }
 function refreshLife(){const t=S.teams[S.turn],L=$("#life");if(!L)return;
   L.querySelectorAll("[data-l]").forEach(b=>{const k=b.dataset.l;if(k==="time"||k==="ch")return;const on=k==="x2"?cur.x2:k==="hint"?cur.hint:cur.sab!=null;b.classList.toggle("on",on);b.disabled=!on&&!t.l[k];if(k==="sab"&&on)b.textContent=T().sabbing(S.teams[cur.sab].n)});
@@ -646,8 +665,8 @@ function finalIntro(){
   $("#fBack").onclick=()=>{F=null;closeOv()};$("#fGo").onclick=finalQ;
 }
 function finalQ(){const T_=T();
-  openOv(`<div class="qhead"><span class="tag c">${esc(T_.finalQ)}</span><span class="tag g">${esc(T_.allIn)}</span></div><h2 class="qtext">${esc(F.q.q)}</h2><div class="qmid"><div class="ring" id="ring"><b></b></div><span class="small">${esc(T_.writeDown)}</span><button class="lb" id="fCh">${esc(T_.choicesFree)}</button></div><div id="chBox"></div><div id="fAns"></div><div class="acts" id="fRev"><button class="btn" id="fRevBtn">${esc(T_.reveal)}</button></div>`);
-  startTimer(S.t?Math.max(S.t,45):0,()=>toast(T_.pensDown));speak(F.q.q);
+  openOv(`<div class="qhead"><span class="tag c">${esc(T_.finalQ)}</span><span class="tag g">${esc(T_.allIn)}</span></div><h2 class="qtext">${qHTML(F.q.q)}</h2><div class="qmid"><div class="ring" id="ring"><b></b></div><span class="small">${esc(T_.writeDown)}</span><button class="lb" id="fCh">${esc(T_.choicesFree)}</button></div><div id="chBox"></div><div id="fAns"></div><div class="acts" id="fRev"><button class="btn" id="fRevBtn">${esc(T_.reveal)}</button></div>`);
+  startTimer(S.t?Math.max(S.t,45):0,()=>toast(T_.pensDown));speak(say(F.q.q));
   $("#fCh").onclick=()=>{$("#fCh").disabled=true;$("#chBox").innerHTML=choiceHTML(F.q);SFX.reveal()};
   $("#fRevBtn").onclick=()=>{stopTimer();SFX.reveal();$("#fRev").hidden=true;$("#fCh").disabled=true;
     document.querySelectorAll("#chs button").forEach(b=>{b.disabled=true;if(b.dataset.c===F.q.a)b.classList.add("right")});
@@ -685,7 +704,7 @@ function rfRun(){const t=RF.teams[RF.i],T_=T();let got=0,q=null,end=Date.now()+R
   <div class="rfbtns"><button class="btn ghost" id="rfSkip">${esc(T_.skip)}</button><button class="btn ok" id="rfOk">${esc(T_.correct)} ✓</button></div><div class="acts" style="margin-top:10px"><button class="lb" id="rfCh">${esc(T_.choicesFree)}</button></div>`);
   SFX.fan();
   const showCh=()=>{$("#rfCh").disabled=true;$("#chBox").innerHTML=choiceHTML(q);$("#chs").onclick=e=>{const c=e.target.closest("[data-c]");if(!c||c.disabled)return;const ok=markChoices(c.dataset.c,q.a);setTimeout(()=>ok?$("#rfOk").click():$("#rfSkip").click(),550)}};
-  const next=()=>{q=drawAny(RF.packs);$("#rfQ").textContent=q?q.q:"…";const pk=$("#rfPeek");pk.textContent=T_.peek;pk.classList.remove("show");$("#chBox").innerHTML="";$("#rfCh").disabled=false;if(isTF(q))showCh();if(q)speak(q.q)};
+  const next=()=>{q=drawAny(RF.packs);$("#rfQ").innerHTML=q?qHTML(q.q):"…";const pk=$("#rfPeek");pk.textContent=T_.peek;pk.classList.remove("show");$("#chBox").innerHTML="";$("#rfCh").disabled=false;if(isTF(q))showCh();if(q)speak(say(q.q))};
   $("#rfPeek").onclick=()=>{const pk=$("#rfPeek");pk.classList.toggle("show");pk.textContent=pk.classList.contains("show")?q.a:T_.peek};
   $("#rfOk").onclick=()=>{got++;$("#rfN").textContent=got;$("#rfN").classList.remove("bump");$("#rfN").offsetWidth;$("#rfN").classList.add("bump");SFX.ok();next()};
   $("#rfSkip").onclick=()=>{SFX.no();next()};
@@ -707,10 +726,10 @@ function qzStart(names,packs){QZ={teams:names.map((n,i)=>({n,c:TC[i],s:0,st:0}))
 function qzQ(){if(!QZ)return;const t=QZ.teams[QZ.i],T_=T(),q=drawAny(QZ.packs);QZ.cur=q;QZ.done=false;
   openOv(`<div class="qhead"><span class="tag" style="background:${t.c};color:#08143a;border-color:transparent">${esc(T_.turnOf(t.n))}</span><span class="tag g">${esc(T_.qOf(QZ.k+1,QZ.n))}</span><span class="tag">${esc(packOf(q.pack)?packOf(q.pack).n:"")}</span><button class="icon xbtn" id="qzX" aria-label="${esc(T_.cancel)}">×</button></div>
   <div class="minis">${QZ.teams.map((x,j)=>`<span class="${j===QZ.i?"on":""}" style="--tc:${x.c}">${esc(x.n)} · ${x.s}</span>`).join("")}</div>
-  <h2 class="qtext">${esc(q.q)}</h2><div class="qmid"><div class="ring" id="ring"><b></b></div><span class="small">${esc(T_.tapAnswer)}</span></div>${choiceHTML(q)}<p class="evd" id="qzMsg" style="margin-top:14px;min-height:1.5em"></p>`);
+  <h2 class="qtext">${qHTML(q.q)}</h2><div class="qmid"><div class="ring" id="ring"><b></b></div><span class="small">${esc(T_.tapAnswer)}</span></div>${choiceHTML(q)}<p class="evd" id="qzMsg" style="margin-top:14px;min-height:1.5em"></p>`);
   $("#qzX").onclick=goHome;
   $("#chs").onclick=e=>{const c=e.target.closest("[data-c]");if(!c||c.disabled)return;qzAnswer(c.dataset.c)};
-  startTimer(QZ.sec,()=>qzAnswer(null));speak(q.q)}
+  startTimer(QZ.sec,()=>qzAnswer(null));speak(say(q.q))}
 function qzAnswer(p){if(!QZ||QZ.done)return;QZ.done=true;stopTimer();const t=QZ.teams[QZ.i],q=QZ.cur,ok=markChoices(p,q.a),T_=T();
   if(ok){t.s++;t.st++;SFX.ok();confetti(50,[t.c,"#ffc83d"]);if(t.st%3===0){t.s++;$("#qzMsg").textContent=T_.streak(t.st);confetti(120)}}
   else{t.st=0;SFX.no();$("#qzMsg").textContent=T_.answerIs+": "+q.a;shakeCard()}
@@ -730,13 +749,13 @@ function hpIntro(){const T_=T(),p=HP.pl[HP.cur];
 }
 function hpRound(){const T_=T();let q=null;const fuse=(20+Math.random()*40)*1000,start=performance.now();
   const paint=()=>{const p=HP.pl[HP.cur];
-    openOv(`${bombSVG}<div class="holder" style="--tc:${p.c}"><b>${esc(p.n)}</b><span class="small">${esc(T_.holding)}</span></div><h2 class="qtext" style="text-align:center">${esc(q.q)}</h2><div id="chBox"></div>
+    openOv(`${bombSVG}<div class="holder" style="--tc:${p.c}"><b>${esc(p.n)}</b><span class="small">${esc(T_.holding)}</span></div><h2 class="qtext" style="text-align:center">${qHTML(q.q)}</h2><div id="chBox"></div>
     <div class="rfbtns"><button class="btn ghost" id="hpNew">${esc(T_.newQ)}</button><button class="btn ok" id="hpPass">${esc(T_.passIt)}</button></div><div class="acts" style="margin-top:10px"><button class="lb" id="hpCh">${esc(T_.choicesFree)}</button></div>${livesHTML()}`,true);
     $("#hpPass").onclick=()=>{SFX.ok();HP.cur=nextAlive(HP.cur);q=drawAny(HP.packs,[1,2]);paint()};
     $("#hpNew").onclick=()=>{SFX.spin();q=drawAny(HP.packs,[1,2]);paint()};
     const hpShow=()=>{$("#hpCh").disabled=true;$("#chBox").innerHTML=choiceHTML(q);$("#chs").onclick=e=>{const c=e.target.closest("[data-c]");if(!c||c.disabled)return;if(c.dataset.c===q.a){c.classList.add("right");setTimeout(()=>$("#hpPass")&&$("#hpPass").click(),350)}else{c.classList.add("bad");c.disabled=true;SFX.no()}}};
     $("#hpCh").onclick=hpShow;if(isTF(q))hpShow();
-    speak(q.q);
+    speak(say(q.q));
   };
   q=drawAny(HP.packs,[1,2]);paint();SFX.boom();
   const loop=()=>{const prog=(performance.now()-start)/fuse;if(prog>=1)return hpBoom(q);
