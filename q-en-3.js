@@ -83,7 +83,7 @@ FZ("en","series","Series",`
 2|In Stranger Things, what is the dark parallel world called?|The Upside Down|The Nether|The Shadow Realm|The Void
 2|Which royal is at the centre of The Crown?|Queen Elizabeth II|Queen Victoria|Princess Diana|King Charles III
 2|Which cartoon series follows a mad scientist and his grandson?|Rick and Morty|Family Guy|Futurama|South Park
-2|Which Netflix series is set in a Spanish elite school called Las Encinas?|Elite|Money Heist|Cable Girls|Dark
+2|Which Netflix series is set in a posh Spanish private school called Las Encinas?|Elite|Money Heist|Cable Girls|Dark
 2|Which drug lord is the main villain in the first seasons of Narcos?|Pablo Escobar|El Chapo|Gustavo Gaviria|Frank Lucas
 2|True or false: The Witcher’s hero is Geralt of Rivia.|True|False
 2|True or false: Friends ran for 10 seasons.|True|False

@@ -324,7 +324,6 @@ window.PACKS_EN=[
 "3|Which programming language is named after a comedy group?|Python|Ruby|Java|Swift",
 "3|What does GPU stand for?|Graphics processing unit|General processing unit|Graphic power unit|Game processing unit"]},
 {id:"egypt",n:"Egypt",q:[
-"1|What is Egypt’s currency?|The Egyptian pound|The dinar|The riyal|The dirham",
 "1|Which monument has a lion’s body and a human head?|The Great Sphinx|Abu Simbel|Karnak|The Colossi of Memnon",
 "1|Which canal links the Mediterranean and the Red Sea?|Suez Canal|Panama Canal|Nile Canal|Mahmoudiya Canal",
 "1|Which city is called the “Bride of the Mediterranean”?|Alexandria|Port Said|Marsa Matrouh|Damietta",

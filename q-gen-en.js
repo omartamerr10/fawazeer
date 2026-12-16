@@ -1,36 +1,23 @@
 FZ("en","flags","",`
 1|🇪🇬 Whose flag is this?|Egypt|Iran|Oman|Tunisia
-2|What is the currency of Egypt?|The Egyptian pound|The Omani rial|The riyal|The UAE dirham
 1|🇸🇦 Whose flag is this?|Saudi Arabia|Morocco|Egypt|Syria
 2|What is the currency of Saudi Arabia?|The riyal|The Iraqi dinar|The Algerian dinar|The rial
 1|🇦🇪 Whose flag is this?|The UAE|Qatar|Morocco|Oman
 2|What is the currency of the UAE?|The UAE dirham|The Omani rial|The rial|The Libyan dinar
 1|🇶🇦 Whose flag is this?|Qatar|The UAE|Kuwait|Lebanon
-2|What is the currency of Qatar?|The Qatari riyal|The Bahraini dinar|The Kuwaiti dinar|The Omani rial
 2|🇰🇼 Whose flag is this?|Kuwait|Qatar|Tunisia|Jordan
-3|What is the currency of Kuwait?|The Kuwaiti dinar|The Qatari riyal|The Moroccan dirham|The Sudanese pound
 2|🇧🇭 Whose flag is this?|Bahrain|The UAE|Tunisia|Algeria
-3|What is the currency of Bahrain?|The Bahraini dinar|The Jordanian dinar|The UAE dirham|The Egyptian pound
 2|🇴🇲 Whose flag is this?|Oman|Sudan|Turkey|Palestine
-3|What is the currency of Oman?|The Omani rial|The Bahraini dinar|The Jordanian dinar|The Sudanese pound
 2|🇾🇪 Whose flag is this?|Yemen|Bahrain|Tunisia|Libya
 1|🇯🇴 Whose flag is this?|Jordan|Libya|Iraq|Kuwait
-2|What is the currency of Jordan?|The Jordanian dinar|The Sudanese pound|The Lebanese pound|The Bahraini dinar
 1|🇱🇧 Whose flag is this?|Lebanon|The UAE|Kuwait|Libya
-2|What is the currency of Lebanon?|The Lebanese pound|The Omani rial|The Tunisian dinar|The lira
 1|🇮🇶 Whose flag is this?|Iraq|Oman|Lebanon|Egypt
-2|What is the currency of Iraq?|The Iraqi dinar|The Egyptian pound|The Bahraini dinar|The Moroccan dirham
 1|🇵🇸 Whose flag is this?|Palestine|Qatar|Egypt|Jordan
 1|🇲🇦 Whose flag is this?|Morocco|Iraq|Libya|Algeria
-2|What is the currency of Morocco?|The Moroccan dirham|The Omani rial|The rial|The Qatari riyal
 1|🇩🇿 Whose flag is this?|Algeria|Saudi Arabia|Palestine|Bahrain
-2|What is the currency of Algeria?|The Algerian dinar|The rial|The Libyan dinar|The ouguiya
 1|🇹🇳 Whose flag is this?|Tunisia|Palestine|Iraq|Egypt
-2|What is the currency of Tunisia?|The Tunisian dinar|The Lebanese pound|The riyal|The Jordanian dinar
 2|🇱🇾 Whose flag is this?|Libya|Oman|Sudan|Saudi Arabia
-3|What is the currency of Libya?|The Libyan dinar|The Iraqi dinar|The lira|The rial
 1|🇸🇩 Whose flag is this?|Sudan|Bahrain|Kuwait|The UAE
-2|What is the currency of Sudan?|The Sudanese pound|The Iraqi dinar|The Algerian dinar|The Moroccan dirham
 3|🇲🇷 Whose flag is this?|Mauritania|Yemen|Iraq|Algeria
 3|What is the currency of Mauritania?|The ouguiya|The UAE dirham|The Bahraini dinar|The Moroccan dirham
 2|🇸🇴 Whose flag is this?|Somalia|Angola|Zimbabwe|Tanzania
@@ -46,7 +33,6 @@ FZ("en","flags","",`
 2|🇿🇦 Whose flag is this?|South Africa|Djibouti|Senegal|Somalia
 3|What is the currency of South Africa?|The rand|The cedi|The naira|The Kenyan shilling
 2|🇰🇪 Whose flag is this?|Kenya|Uganda|Guinea|Namibia
-3|What is the currency of Kenya?|The Kenyan shilling|The rand|The naira|The cedi
 2|🇪🇹 Whose flag is this?|Ethiopia|South Sudan|Mozambique|Rwanda
 3|What is the currency of Ethiopia?|The birr|The rand|The cedi|The Kenyan shilling
 2|🇬🇭 Whose flag is this?|Ghana|Nigeria|Mali|Botswana
@@ -120,7 +106,6 @@ FZ("en","flags","",`
 1|🇮🇳 Whose flag is this?|India|Malaysia|Mongolia|The Philippines
 2|What is the currency of India?|The rupee|The taka|The dong|The Pakistani rupee
 2|🇵🇰 Whose flag is this?|Pakistan|Azerbaijan|Indonesia|China
-3|What is the currency of Pakistan?|The Pakistani rupee|The won|The yuan|The rupee
 3|🇧🇩 Whose flag is this?|Bangladesh|Malaysia|North Korea|Sri Lanka
 3|What is the currency of Bangladesh?|The taka|The dong|The ringgit|The Pakistani rupee
 3|🇱🇰 Whose flag is this?|Sri Lanka|Singapore|Japan|Myanmar
@@ -146,13 +131,10 @@ FZ("en","flags","",`
 1|🇺🇸 Whose flag is this?|The USA|Brazil|Mexico|Colombia
 2|What is the currency of the USA?|The US dollar|The sol|The Canadian dollar|The Mexican peso
 1|🇨🇦 Whose flag is this?|Canada|Guatemala|The USA|Colombia
-2|What is the currency of Canada?|The Canadian dollar|The sol|The real|The Mexican peso
 1|🇲🇽 Whose flag is this?|Mexico|Argentina|Costa Rica|Brazil
-2|What is the currency of Mexico?|The Mexican peso|The US dollar|The real|The Canadian dollar
 1|🇧🇷 Whose flag is this?|Brazil|Paraguay|Cuba|Argentina
 2|What is the currency of Brazil?|The real|The US dollar|The Canadian dollar|The sol
 1|🇦🇷 Whose flag is this?|Argentina|Jamaica|Venezuela|Panama
-2|What is the currency of Argentina?|The Argentine peso|The Mexican peso|The US dollar|The real
 2|🇨🇱 Whose flag is this?|Chile|Peru|The Dominican Republic|Jamaica
 2|🇨🇴 Whose flag is this?|Colombia|Jamaica|Costa Rica|Haiti
 2|🇵🇪 Whose flag is this?|Peru|Costa Rica|The Dominican Republic|Chile
@@ -172,33 +154,17 @@ FZ("en","flags","",`
 2|🇳🇿 Whose flag is this?|New Zealand|Australia|Fiji|Papua New Guinea
 3|🇫🇯 Whose flag is this?|Fiji|Papua New Guinea|Australia|New Zealand
 3|🇵🇬 Whose flag is this?|Papua New Guinea|New Zealand|Fiji|Australia
-2|Which country uses the Egyptian pound?|Egypt|South Africa|Lebanon|Norway
 2|Which country uses the riyal?|Saudi Arabia|Argentina|Hungary|Nigeria
 2|Which country uses the UAE dirham?|The UAE|Malaysia|New Zealand|Bahrain
-2|Which country uses the Qatari riyal?|Qatar|Russia|Sweden|The Czech Republic
-3|Which country uses the Kuwaiti dinar?|Kuwait|The United Kingdom|Norway|The USA
-3|Which country uses the Bahraini dinar?|Bahrain|Mauritania|Hungary|Morocco
-3|Which country uses the Omani rial?|Oman|Brazil|Indonesia|Morocco
-2|Which country uses the Jordanian dinar?|Jordan|Kenya|Tunisia|Libya
-2|Which country uses the Lebanese pound?|Lebanon|Poland|New Zealand|Brazil
-2|Which country uses the Iraqi dinar?|Iraq|Sudan|Libya|Mexico
-2|Which country uses the Moroccan dirham?|Morocco|Vietnam|The UAE|Mexico
-2|Which country uses the Algerian dinar?|Algeria|Malaysia|Japan|Iran
-2|Which country uses the Tunisian dinar?|Tunisia|Saudi Arabia|Romania|Oman
-3|Which country uses the Libyan dinar?|Libya|Poland|South Korea|Saudi Arabia
-2|Which country uses the Sudanese pound?|Sudan|Hungary|Bangladesh|Nigeria
 3|Which country uses the ouguiya?|Mauritania|Kenya|Australia|Brazil
 2|Which country uses the lira?|Turkey|Bangladesh|Thailand|Mexico
 3|Which country uses the rial?|Iran|Sweden|Algeria|Indonesia
 3|Which country uses the naira?|Nigeria|South Korea|Jordan|Malaysia
 3|Which country uses the rand?|South Africa|Mauritania|China|Poland
-3|Which country uses the Kenyan shilling?|Kenya|The UAE|The United Kingdom|Iran
 3|Which country uses the birr?|Ethiopia|Mexico|Jordan|Bahrain
 3|Which country uses the cedi?|Ghana|The UAE|Russia|Australia
 2|Which country uses the pound sterling?|The United Kingdom|Jordan|Indonesia|Russia
 3|Which country uses the Swiss franc?|Switzerland|Iran|South Korea|India
-3|Which country uses the Swedish krona?|Sweden|Thailand|Jordan|Japan
-3|Which country uses the Norwegian krone?|Norway|Brazil|Russia|Sweden
 3|Which country uses the Danish krone?|Denmark|Poland|Saudi Arabia|Canada
 3|Which country uses the złoty?|Poland|Mexico|The Czech Republic|Qatar
 3|Which country uses the koruna?|The Czech Republic|Mexico|Denmark|Lebanon
@@ -210,20 +176,14 @@ FZ("en","flags","",`
 2|Which country uses the yen?|Japan|Tunisia|Mexico|Brazil
 2|Which country uses the won?|South Korea|Hungary|Saudi Arabia|Ukraine
 2|Which country uses the rupee?|India|Australia|Norway|Saudi Arabia
-3|Which country uses the Pakistani rupee?|Pakistan|Hungary|Romania|New Zealand
 3|Which country uses the taka?|Bangladesh|Australia|Iraq|Brazil
 3|Which country uses the baht?|Thailand|The USA|Brazil|Pakistan
 3|Which country uses the dong?|Vietnam|Hungary|Indonesia|Saudi Arabia
 3|Which country uses the ringgit?|Malaysia|Saudi Arabia|Ukraine|The USA
 2|Which country uses the rupiah?|Indonesia|Sweden|Kenya|South Africa
 2|Which country uses the US dollar?|The USA|Kenya|China|Morocco
-2|Which country uses the Canadian dollar?|Canada|Egypt|Ethiopia|Lebanon
-2|Which country uses the Mexican peso?|Mexico|Iraq|Ghana|Poland
 2|Which country uses the real?|Brazil|Ukraine|South Korea|Thailand
-2|Which country uses the Argentine peso?|Argentina|Norway|Pakistan|Kenya
 3|Which country uses the sol?|Peru|Lebanon|Sweden|Iran
-2|Which country uses the Australian dollar?|Australia|Vietnam|Sudan|Indonesia
-3|Which country uses the New Zealand dollar?|New Zealand|Oman|Indonesia|Ukraine
 `);
 FZ("en","capitals","",`
 1|What is the capital of Egypt?|Cairo|Tunis|Doha|Amman
@@ -234,8 +194,6 @@ FZ("en","capitals","",`
 2|Abu Dhabi is the capital of which country?|The UAE|Tunisia|Algeria|Egypt
 1|What is the capital of Qatar?|Doha|Beirut|Ankara|Cairo
 2|Doha is the capital of which country?|Qatar|Bahrain|Egypt|Yemen
-2|What is the capital of Kuwait?|Kuwait City|Damascus|Khartoum|Manama
-3|Kuwait City is the capital of which country?|Kuwait|Turkey|The UAE|Iraq
 2|What is the capital of Bahrain?|Manama|Cairo|Muscat|Rabat
 3|Manama is the capital of which country?|Bahrain|Iran|Mauritania|Morocco
 2|What is the capital of Oman?|Muscat|Kuwait City|Amman|Baghdad
@@ -264,8 +222,6 @@ FZ("en","capitals","",`
 3|Nouakchott is the capital of which country?|Mauritania|Palestine|Morocco|Algeria
 2|What is the capital of Somalia?|Mogadishu|Accra|Conakry|Pretoria
 3|Mogadishu is the capital of which country?|Somalia|Uganda|Comoros|DR Congo
-3|What is the capital of Djibouti?|Djibouti City|Harare|Luanda|Lusaka
-3|Djibouti City is the capital of which country?|Djibouti|Eritrea|Ethiopia|DR Congo
 3|What is the capital of Comoros?|Moroni|Bamako|Windhoek|Lusaka
 3|Moroni is the capital of which country?|Comoros|Niger|Namibia|Senegal
 1|What is the capital of Turkey?|Ankara|Baghdad|Tunis|Kuwait City
@@ -392,8 +348,6 @@ FZ("en","capitals","",`
 3|Tirana is the capital of which country?|Albania|Croatia|Bulgaria|Denmark
 3|What is the capital of Malta?|Valletta|Nicosia|Bucharest|Zagreb
 3|Valletta is the capital of which country?|Malta|Bulgaria|Switzerland|Spain
-3|What is the capital of Luxembourg?|Luxembourg City|Brussels|Oslo|Stockholm
-3|Luxembourg City is the capital of which country?|Luxembourg|Germany|Romania|Russia
 3|What is the capital of Bosnia and Herzegovina?|Sarajevo|Lisbon|Warsaw|Luxembourg City
 3|Sarajevo is the capital of which country?|Bosnia and Herzegovina|The Czech Republic|Finland|Belarus
 3|What is the capital of Georgia?|Tbilisi|Malé|Dhaka|Hanoi
@@ -448,8 +402,6 @@ FZ("en","capitals","",`
 2|Washington, D.C. is the capital of which country?|The USA|Paraguay|Jamaica|The Dominican Republic
 1|What is the capital of Canada?|Ottawa|Havana|Panama City|Asunción
 2|Ottawa is the capital of which country?|Canada|The Dominican Republic|Cuba|Mexico
-1|What is the capital of Mexico?|Mexico City|Santiago|Kingston|Washington, D.C.
-2|Mexico City is the capital of which country?|Mexico|Uruguay|Ecuador|Colombia
 1|What is the capital of Brazil?|Brasília|Quito|Asunción|Guatemala City
 2|Brasília is the capital of which country?|Brazil|Uruguay|Mexico|Canada
 1|What is the capital of Argentina?|Buenos Aires|Kingston|Asunción|Santiago
@@ -472,12 +424,8 @@ FZ("en","capitals","",`
 3|Havana is the capital of which country?|Cuba|Uruguay|Guatemala|Jamaica
 3|What is the capital of Jamaica?|Kingston|Buenos Aires|Santiago|Havana
 3|Kingston is the capital of which country?|Jamaica|Paraguay|Brazil|Guatemala
-3|What is the capital of Panama?|Panama City|Buenos Aires|Washington, D.C.|Port-au-Prince
-3|Panama City is the capital of which country?|Panama|Guatemala|Haiti|Canada
 3|What is the capital of Costa Rica?|San José|Panama City|Washington, D.C.|Bogotá
 3|San José is the capital of which country?|Costa Rica|Ecuador|Brazil|Jamaica
-3|What is the capital of Guatemala?|Guatemala City|Lima|Asunción|Havana
-3|Guatemala City is the capital of which country?|Guatemala|Canada|Panama|Ecuador
 3|What is the capital of Haiti?|Port-au-Prince|Santiago|Brasília|Asunción
 3|Port-au-Prince is the capital of which country?|Haiti|Uruguay|The USA|Argentina
 3|What is the capital of the Dominican Republic?|Santo Domingo|Mexico City|Havana|Santiago
@@ -688,14 +636,14 @@ FZ("en","tf","",`
 2|True or false: The Blue Mosque is in the UAE.|False|True
 3|True or false: The Atomium is in Belgium.|True|False
 3|True or false: The Little Mermaid statue is in Greece.|False|True
-2|True or false: The Petronas Towers is in France.|False|True
+2|True or false: The Petronas Towers are in France.|False|True
 2|True or false: Marina Bay Sands is in Singapore.|True|False
 2|True or false: The Golden Gate Bridge is in the USA.|True|False
-3|True or false: The Moai statues of Easter Island is in Chile.|True|False
+3|True or false: The Moai statues of Easter Island are in Chile.|True|False
 1|True or false: The Burj Al Arab is in the UAE.|True|False
-1|True or false: The Pyramids of Giza is in Egypt.|True|False
+1|True or false: The Pyramids of Giza are in Egypt.|True|False
 2|True or false: Baalbek is in Russia.|False|True
-2|True or false: The ruins of Carthage is in Tunisia.|True|False
+2|True or false: The ruins of Carthage are in Tunisia.|True|False
 3|True or false: Leptis Magna is in Greece.|False|True
 2|True or false: The Forbidden City is in China.|True|False
 3|True or false: The Terracotta Army is in China.|True|False
@@ -704,7 +652,7 @@ FZ("en","tf","",`
 3|True or false: Mont-Saint-Michel is in the USA.|False|True
 3|True or false: The CN Tower is in Canada.|True|False
 3|True or false: The Neuschwanstein Castle is in the UAE.|False|True
-3|True or false: The Meroë pyramids is in Saudi Arabia.|False|True
+3|True or false: The Meroë pyramids are in Saudi Arabia.|False|True
 1|True or false: The Kaaba is in Tunisia.|False|True
 3|True or false: The Shwedagon Pagoda is in Myanmar.|True|False
 `);
@@ -732,7 +680,6 @@ FZ("en","geo","",`
 3|Which continent is Comoros in?|Africa|North America|Asia|South America
 2|Which continent is Iran in?|Asia|South America|North America|Africa
 2|Which continent is Nigeria in?|Africa|South America|Asia|Oceania
-2|Which continent is South Africa in?|Africa|Europe|Oceania|South America
 2|Which continent is Kenya in?|Africa|South America|North America|Europe
 2|Which continent is Ethiopia in?|Africa|South America|North America|Asia
 2|Which continent is Ghana in?|Africa|North America|Europe|Asia
@@ -865,14 +812,14 @@ FZ("en","geo","",`
 2|In which country is the Blue Mosque?|Turkey|Greece|Australia|Japan
 3|In which country is the Atomium?|Belgium|China|Libya|Italy
 3|In which country is the Little Mermaid statue?|Denmark|Saudi Arabia|Germany|Mexico
-2|In which country is the Petronas Towers?|Malaysia|Tunisia|South Africa|Cambodia
+2|In which country are the Petronas Towers?|Malaysia|Tunisia|South Africa|Cambodia
 2|In which country is Marina Bay Sands?|Singapore|Australia|Spain|Sudan
 2|In which country is the Golden Gate Bridge?|The USA|Canada|Germany|Belgium
-3|In which country is the Moai statues of Easter Island?|Chile|Mexico|Saudi Arabia|Spain
+3|In which country are the Moai statues of Easter Island?|Chile|Mexico|Saudi Arabia|Spain
 1|In which country is the Burj Al Arab?|The UAE|Tunisia|Morocco|Mexico
-1|In which country is the Pyramids of Giza?|Egypt|Spain|Italy|Peru
+1|In which country are the Pyramids of Giza?|Egypt|Spain|Italy|Peru
 2|In which country is Baalbek?|Lebanon|Turkey|Peru|Libya
-2|In which country is the ruins of Carthage?|Tunisia|South Africa|Sudan|Chile
+2|In which country are the ruins of Carthage?|Tunisia|South Africa|Sudan|Chile
 3|In which country is Leptis Magna?|Libya|Spain|Peru|Malaysia
 2|In which country is the Forbidden City?|China|The USA|Denmark|Morocco
 3|In which country is the Terracotta Army?|China|Egypt|Morocco|The United Kingdom
@@ -881,7 +828,7 @@ FZ("en","geo","",`
 3|In which country is Mont-Saint-Michel?|France|Sudan|China|Mexico
 3|In which country is the CN Tower?|Canada|Saudi Arabia|Myanmar|Germany
 3|In which country is the Neuschwanstein Castle?|Germany|Denmark|Russia|Myanmar
-3|In which country is the Meroë pyramids?|Sudan|Brazil|Egypt|Spain
+3|In which country are the Meroë pyramids?|Sudan|Brazil|Egypt|Spain
 1|In which country is the Kaaba?|Saudi Arabia|Morocco|China|Spain
 3|In which country is the Shwedagon Pagoda?|Myanmar|Saudi Arabia|Spain|France
 2|Which of these is in France?|The Eiffel Tower|The Shwedagon Pagoda|The Petronas Towers|The Kaaba
@@ -1093,19 +1040,15 @@ FZ("en","football","",`
 1|Who won the 2022 World Cup?|Argentina|Germany|The Netherlands|Brazil
 2|Which country hosted the 2022 World Cup?|Qatar|England|Russia|Sweden
 1|Which country is Real Madrid from?|Spain|Egypt|Argentina|Germany
-2|Which city is Real Madrid based in?|Madrid|Lisbon|Cairo|Jeddah
 2|What is Real Madrid’s home stadium?|The Santiago Bernabéu|The San Siro|Stamford Bridge|The Stadio Olimpico
 1|Which country is Barcelona from?|Spain|Scotland|Tunisia|England
 2|What is Barcelona’s home stadium?|The Camp Nou|Old Trafford|The Etihad Stadium|The Santiago Bernabéu
 2|Which country is Atlético Madrid from?|Spain|Portugal|Scotland|The USA
-3|Which city is Atlético Madrid based in?|Madrid|Milan|Paris|Manchester
 3|What is Atlético Madrid’s home stadium?|The Metropolitano|The Emirates Stadium|Anfield|The Parc des Princes
 3|Which country is Sevilla from?|Spain|Germany|Italy|The USA
 1|Which country is Manchester United from?|England|Saudi Arabia|Scotland|Italy
-2|Which city is Manchester United based in?|Manchester|Turin|Istanbul|Amsterdam
 2|What is Manchester United’s home stadium?|Old Trafford|Stamford Bridge|The Emirates Stadium|La Bombonera
 1|Which country is Manchester City from?|England|Scotland|The Netherlands|Saudi Arabia
-2|Which city is Manchester City based in?|Manchester|London|Riyadh|Rio de Janeiro
 2|What is Manchester City’s home stadium?|The Etihad Stadium|The Allianz Arena|The Emirates Stadium|Old Trafford
 1|Which country is Liverpool from?|England|Turkey|Saudi Arabia|The USA
 2|What is Liverpool’s home stadium?|Anfield|The Metropolitano|The Stadio Olimpico|The Emirates Stadium
@@ -1118,14 +1061,12 @@ FZ("en","football","",`
 2|Which country is Tottenham Hotspur from?|England|France|Argentina|Egypt
 3|Which city is Tottenham Hotspur based in?|London|Munich|Tunis|Casablanca
 1|Which country is Bayern Munich from?|Germany|Egypt|Scotland|Italy
-2|Which city is Bayern Munich based in?|Munich|Manchester|Turin|London
 2|What is Bayern Munich’s home stadium?|The Allianz Arena|The Maracanã|The Emirates Stadium|The Etihad Stadium
 2|Which country is Borussia Dortmund from?|Germany|Italy|Scotland|Turkey
 3|What is Borussia Dortmund’s home stadium?|Signal Iduna Park|The Stadio Olimpico|The Vélodrome|The Metropolitano
 2|Which country is Juventus from?|Italy|England|Saudi Arabia|Spain
 3|Which city is Juventus based in?|Turin|Istanbul|Buenos Aires|Riyadh
 1|Which country is AC Milan from?|Italy|The Netherlands|Brazil|Germany
-2|Which city is AC Milan based in?|Milan|Amsterdam|Rio de Janeiro|Istanbul
 2|What is AC Milan’s home stadium?|The San Siro|The Camp Nou|The Emirates Stadium|Anfield
 2|Which country is Inter from?|Italy|The Netherlands|Spain|Scotland
 3|Which city is Inter based in?|Milan|Miami|Jeddah|Lisbon
@@ -1134,7 +1075,6 @@ FZ("en","football","",`
 3|What is Roma’s home stadium?|The Stadio Olimpico|The Parc des Princes|Anfield|Old Trafford
 2|Which country is Napoli from?|Italy|Spain|Scotland|Portugal
 1|Which country is Paris Saint-Germain from?|France|Tunisia|Brazil|Scotland
-2|Which city is Paris Saint-Germain based in?|Paris|Tunis|Buenos Aires|Casablanca
 2|What is Paris Saint-Germain’s home stadium?|The Parc des Princes|La Bombonera|The San Siro|The Allianz Arena
 3|Which country is Marseille from?|France|The Netherlands|Turkey|Spain
 3|What is Marseille’s home stadium?|The Vélodrome|The Parc des Princes|The Maracanã|The Emirates Stadium
@@ -1164,13 +1104,12 @@ FZ("en","football","",`
 3|Which city is Espérance based in?|Tunis|Manchester|Istanbul|Miami
 2|Which country is Boca Juniors from?|Argentina|Italy|Brazil|Morocco
 3|Which city is Boca Juniors based in?|Buenos Aires|Lisbon|Madrid|Paris
-3|What is Boca Juniors’s home stadium?|La Bombonera|The Vélodrome|The Parc des Princes|The Maracanã
+3|What is Boca Juniors’ home stadium?|La Bombonera|The Vélodrome|The Parc des Princes|The Maracanã
 2|Which country is Flamengo from?|Brazil|Germany|Spain|The USA
 3|Which city is Flamengo based in?|Rio de Janeiro|Madrid|London|Milan
 3|What is Flamengo’s home stadium?|The Maracanã|The Metropolitano|The Parc des Princes|The Camp Nou
 3|Which country is Santos from?|Brazil|Morocco|Saudi Arabia|Italy
 2|Which country is Inter Miami from?|The USA|The Netherlands|Tunisia|Brazil
-3|Which city is Inter Miami based in?|Miami|Amsterdam|Buenos Aires|Munich
 `);
 FZ("en","art","",`
 1|Who wrote Romeo and Juliet?|William Shakespeare|Youssef Ziedan|Alaa Al Aswany|Agatha Christie

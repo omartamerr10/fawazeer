@@ -46,7 +46,6 @@ FZ("en","sports","Sports",`
 1|In which sport do you score a touchdown?|American football|Basketball|Ice hockey|Volleyball
 1|True or false: Squash is played with a racket.|True|False
 2|How many players does a handball team have on court?|7|6|11|5
-2|In which country is the Tour de France cycling race?|France|Italy|Spain|Belgium
 2|In tennis, what does “love” mean?|Zero|A tie|The winning point|A serve
 2|Which tennis Grand Slam is played on clay?|The French Open|Wimbledon|The US Open|The Australian Open
 2|Which tennis Grand Slam is played on grass?|Wimbledon|The French Open|The US Open|The Australian Open
