@@ -2106,15 +2106,15 @@ FZ("en","gibberish","Gibberish",`
 3|🗣️ Say it out loud. It’s a movie: {{Glad He Ate Her}}|Gladiator|Coco|Hotel Transylvania|Forrest Gump
 3|🗣️ Say it out loud. It’s a movie: {{Inn Tur Stel Ler}}|Interstellar|Godzilla|Tarzan|Coco
 3|🗣️ Say it out loud. It’s a movie: {{Diss Pick Ah Bull Me}}|Despicable Me|Jurassic Park|Jumanji|Aladdin
-3|🗣️ Say it out loud. It’s a movie: {{The Dar Kanite}}|The Dark Knight|Toy Story|Inception|How to Train Your Dragon
+3|🗣️ Say it out loud. It’s a movie: {{Thud Ark Nite}}|The Dark Knight|Toy Story|Inception|How to Train Your Dragon
 3|🗣️ Say it out loud. It’s a movie: {{Oh Pen High Murr}}|Oppenheimer|Frozen|The Dark Knight|Paddington
-3|🗣️ Say it out loud. It’s a movie: {{Mitch Shun Im Pause Uh Bull}}|Mission Impossible|The Dark Knight|Interstellar|Top Gun
+3|🗣️ Say it out loud. It’s a movie: {{Miss Shun Im Posse Bull}}|Mission Impossible|The Dark Knight|Interstellar|Top Gun
 3|🗣️ Say it out loud. It’s a movie: {{Back Tooth Uh Few Chur}}|Back to the Future|Gladiator|Matilda|The Avengers
 3|🗣️ Say it out loud. It’s a movie: {{The God Fodder}}|The Godfather|Titanic|Inception|Interstellar
 3|🗣️ Say it out loud. It’s a movie: {{The May Tricks}}|The Matrix|Sandwich|Jurassic Park|The Lion King
 3|🗣️ Say it out loud. It’s a movie: {{Shut Her Eye Land}}|Shutter Island|Moana|Spider-Man|Back to the Future
-3|🗣️ Say it out loud. It’s a movie: {{Spear Rid Dead Away}}|Spirited Away|Star Wars|Pinocchio|Inside Out
-3|🗣️ Say it out loud. It’s a movie: {{Lie Fuh Pie}}|Life of Pi|Mission Impossible|Spirited Away|Wicked
+3|🗣️ Say it out loud. It’s a movie: {{Spear It Head Away}}|Spirited Away|Star Wars|Pinocchio|Inside Out
+3|🗣️ Say it out loud. It’s a movie: {{Lie Fove Pie}}|Life of Pi|Mission Impossible|Spirited Away|Wicked
 3|🗣️ Say it out loud. It’s a movie: {{Slum Dog Mill Yen Air}}|Slumdog Millionaire|Matilda|Spider-Man|Cinderella
 3|🗣️ Say it out loud. It’s a movie: {{Kass Ah Blank Ah}}|Casablanca|Despicable Me|Sandwich|Catch Me If You Can
 3|🗣️ Say it out loud. It’s a movie: {{Cat Chime If Ewe Can}}|Catch Me If You Can|Deadpool|Kung Fu Panda|Aquaman
@@ -2135,7 +2135,7 @@ FZ("en","gibberish","Gibberish",`
 2|🗣️ Say it out loud. It’s a TV series: {{Bridge Urt Tun}}|Bridgerton|Modern Family|Ozark|Vikings
 2|🗣️ Say it out loud. It’s a TV series: {{The Walk King Dead}}|The Walking Dead|The Big Bang Theory|Seinfeld|Modern Family
 2|🗣️ Say it out loud. It’s a TV series: {{Bet Her Call Sole}}|Better Call Saul|Stranger Things|Friends|Prison Break
-2|🗣️ Say it out loud. It’s a TV series: {{Ooze Ark}}|Ozark|Prison Break|The Big Bang Theory|Better Call Saul
+2|🗣️ Say it out loud. It’s a TV series: {{Oh Sark}}|Ozark|Prison Break|The Big Bang Theory|Better Call Saul
 2|🗣️ Say it out loud. It’s a TV series: {{Arc Cane}}|Arcane|Narcos|Modern Family|Lupin
 3|🗣️ Say it out loud. It’s a TV series: {{How Eye Met Ewer Mother}}|How I Met Your Mother|Narcos|The Big Bang Theory|Arcane
 3|🗣️ Say it out loud. It’s a TV series: {{Mod Urn Fam Lee}}|Modern Family|Money Heist|Narcos|Ozark
@@ -2144,7 +2144,7 @@ FZ("en","gibberish","Gibberish",`
 3|🗣️ Say it out loud. It’s a TV series: {{Chair No Bill}}|Chernobyl|The Simpsons|Ozark|Two and a Half Men
 3|🗣️ Say it out loud. It’s a TV series: {{The Man Doll Oar Eon}}|The Mandalorian|The Office|Better Call Saul|Narcos
 3|🗣️ Say it out loud. It’s a TV series: {{Two Wand Ah Half Men}}|Two and a Half Men|Black Mirror|Bridgerton|The Big Bang Theory
-3|🗣️ Say it out loud. It’s a TV series: {{Seine Felled}}|Seinfeld|Friends|Ozark|Chernobyl
+3|🗣️ Say it out loud. It’s a TV series: {{Sign Felled}}|Seinfeld|Friends|Ozark|Chernobyl
 1|🗣️ Say it out loud. It’s a famous person: {{Tay Lore Swift}}|Taylor Swift|Ed Sheeran|Martin Luther King|José Mourinho
 1|🗣️ Say it out loud. It’s a famous person: {{Moe Ham Head Sah Lah}}|Mohamed Salah|Neymar|Elvis Presley|Bruno Mars
 1|🗣️ Say it out loud. It’s a famous person: {{Lie Null Mess See}}|Lionel Messi|Isaac Newton|Charlie Chaplin|Picasso
@@ -2183,7 +2183,7 @@ FZ("en","gibberish","Gibberish",`
 2|🗣️ Say it out loud. It’s a famous person: {{Kneel Arm Strong}}|Neil Armstrong|Keanu Reeves|Mohamed Salah|Erling Haaland
 2|🗣️ Say it out loud. It’s a famous person: {{You Sane Bolt}}|Usain Bolt|Isaac Newton|Cristiano Ronaldo|Mark Zuckerberg
 2|🗣️ Say it out loud. It’s a famous person: {{Moe Ham Mad Ah Lee}}|Muhammad Ali|Adel Imam|Elvis Presley|Ramses
-3|🗣️ Say it out loud. It’s a famous person: {{Owl Burt Eye Inn Stine}}|Albert Einstein|Umm Kulthum|Angelina Jolie|Rihanna
+3|🗣️ Say it out loud. It’s a famous person: {{Al Bird Ein Stain}}|Albert Einstein|Umm Kulthum|Angelina Jolie|Rihanna
 3|🗣️ Say it out loud. It’s a famous person: {{Lee Oh Nar Doe Dee Cap Pre Oh}}|Leonardo DiCaprio|Shakira|Muhammad Ali|Dwayne Johnson
 3|🗣️ Say it out loud. It’s a famous person: {{Ear Ling Hall Ann}}|Erling Haaland|Barack Obama|Angelina Jolie|Mohamed Salah
 3|🗣️ Say it out loud. It’s a famous person: {{Kill Ian Em Bap Pay}}|Kylian Mbappé|Justin Bieber|Steve Jobs|Usain Bolt
@@ -2203,7 +2203,7 @@ FZ("en","gibberish","Gibberish",`
 3|🗣️ Say it out loud. It’s a famous person: {{Your Gun Clop}}|Jürgen Klopp|Pep Guardiola|Shakira|Beyoncé
 3|🗣️ Say it out loud. It’s a famous person: {{Hose Ay More Rean Yo}}|José Mourinho|Picasso|Billie Eilish|Selena Gomez
 3|🗣️ Say it out loud. It’s a famous person: {{My Cull Jaw Den}}|Michael Jordan|Tom Cruise|Justin Bieber|Martin Luther King
-3|🗣️ Say it out loud. It’s a famous person: {{Raw Jur Fed Durr Err}}|Roger Federer|Will Smith|Neil Armstrong|Cristiano Ronaldo
+3|🗣️ Say it out loud. It’s a famous person: {{Rod Jer Fed Her Her}}|Roger Federer|Will Smith|Neil Armstrong|Cristiano Ronaldo
 1|🗣️ Say it out loud. It’s a saying: {{Hap Pee Bert Day}}|Happy birthday|Actions speak louder than words|Bon appétit|Speak of the devil
 1|🗣️ Say it out loud. It’s a saying: {{Know Pain Know Gain}}|No pain, no gain|Hide and seek|See you later|Summer vacation
 1|🗣️ Say it out loud. It’s a saying: {{Peace Off Cake}}|Piece of cake|Thursday|Break a leg|Thank you very much
@@ -2256,7 +2256,7 @@ FZ("en","gibberish","Gibberish",`
 3|🗣️ Say it out loud. It’s a saying: {{Hold Ewer Horse Says}}|Hold your horses|An apple a day|Bon appétit|Break a leg
 3|🗣️ Say it out loud. It’s a saying: {{Spee Cove The Devil}}|Speak of the devil|See you later|Halloween|Santa Claus
 3|🗣️ Say it out loud. It’s a saying: {{Under Thuh Wet Her}}|Under the weather|Piece of cake|Long time no see|What’s up
-3|🗣️ Say it out loud. It’s a saying: {{Coolest Ah Cue Come Burr}}|Cool as a cucumber|Piece of cake|I love you|Easy peasy
+3|🗣️ Say it out loud. It’s a saying: {{Cool Lass Ah Cue Come Burr}}|Cool as a cucumber|Piece of cake|I love you|Easy peasy
 3|🗣️ Say it out loud. It’s a saying: {{Tue Peace In Ah Pod}}|Two peas in a pod|Under the weather|Better safe than sorry|Open sesame
 1|🗣️ Say it out loud. It’s a food: {{Eye Scream}}|Ice cream|Donut|Lasagna|Lemonade
 1|🗣️ Say it out loud. It’s a food: {{Pea Nut Butt Her}}|Peanut butter|Coconut|Lasagna|Macarons
@@ -2298,11 +2298,11 @@ FZ("en","gibberish","Gibberish",`
 2|🗣️ Say it out loud. It’s a food: {{Or Range Juice}}|Orange juice|Cappuccino|Hot dog|Popcorn
 2|🗣️ Say it out loud. It’s a food: {{May Oh Knees}}|Mayonnaise|Spaghetti bolognese|Donut|Hummus
 2|🗣️ Say it out loud. It’s a food: {{Bar Bee Cue}}|Barbecue|Spaghetti bolognese|Koshari|Hot dog
-3|🗣️ Say it out loud. It’s a food: {{Spa Get Tea Bowl Own Ace}}|Spaghetti bolognese|Popcorn|Barbecue|Watermelon
+3|🗣️ Say it out loud. It’s a food: {{Spa Get Tea Bowl Own Nays}}|Spaghetti bolognese|Popcorn|Barbecue|Watermelon
 3|🗣️ Say it out loud. It’s a food: {{Cap Pooch Chee No}}|Cappuccino|Avocado|Mayonnaise|Spaghetti bolognese
 3|🗣️ Say it out loud. It’s a food: {{Tea Ram Ee Sue}}|Tiramisu|Macaroni|Falafel|Mayonnaise
 3|🗣️ Say it out loud. It’s a food: {{Guac Ah Mow Lee}}|Guacamole|Hot dog|Macarons|Avocado
-3|🗣️ Say it out loud. It’s a food: {{Mock Ah Rooms}}|Macarons|Cucumber|Hamburger|Shawarma
+3|🗣️ Say it out loud. It’s a food: {{Mack Ah Runs}}|Macarons|Cucumber|Hamburger|Shawarma
 1|🗣️ Say it out loud. It’s a brand: {{Mack Don Alls}}|McDonald’s|Google|Louis Vuitton|YouTube
 1|🗣️ Say it out loud. It’s a brand: {{Net Flicks}}|Netflix|TikTok|Toyota|Pringles
 1|🗣️ Say it out loud. It’s a brand: {{Eye Fawn}}|iPhone|Nintendo|Uber|Toyota
