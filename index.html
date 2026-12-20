@@ -377,14 +377,14 @@ input[type=range]{width:min(420px,100%);accent-color:var(--gold);height:30px}
 <script>window.FZX={en:{},ar:{}};function FZ(l,id,n,t){const o=FZX[l][id]=FZX[l][id]||{n:"",q:[]};if(n&&!o.n)o.n=n;o.q.push(...t.trim().split("\n").map(x=>x.trim()).filter(Boolean))}</script>
 <script src="packs-en.js"></script>
 <script src="packs-ar.js"></script>
-<script src="q-en-1.js"></script><script src="q-en-2.js"></script><script src="q-en-3.js"></script><script src="q-en-4.js"></script><script src="q-en-5.js"></script><script src="q-gen-en.js"></script><script src="q-fun-en.js"></script>
-<script src="q-ar-1.js"></script><script src="q-ar-2.js"></script><script src="q-ar-3.js"></script><script src="q-gen-ar.js"></script><script src="q-xmas.js"></script><script src="q-fun-ar.js"></script>
+<script src="q-en-1.js"></script><script src="q-en-2.js"></script><script src="q-en-3.js"></script><script src="q-en-4.js"></script><script src="q-en-5.js"></script><script src="q-gen-en.js"></script><script src="q-fun-en.js"></script><script src="q-music-en.js"></script>
+<script src="q-ar-1.js"></script><script src="q-ar-2.js"></script><script src="q-ar-3.js"></script><script src="q-gen-ar.js"></script><script src="q-xmas.js"></script><script src="q-fun-ar.js"></script><script src="q-music-ar.js"></script><script src="q-gib-more.js"></script>
 <script>
 {
 /* ================= TEXT ================= */
 const TX={
 en:{h1:"Game night, but make it a TV show.",lead:"Almost 9,000 questions on everything from football to riddles, in English or Egyptian Arabic. Pick a game, type your names, press start.",
- modes:{quiz:["Quick Quiz","No host needed. Tap the answer, the game keeps score."],shout:["Shout It Out","Big puzzle clues, no choices. First team to shout it wins."],solo:["Solo","Pick any category and play alone. Type it, flip it or tap it."],board:["Board Battle","Teams pick tiles, use lifelines and dodge traps."],rapid:["Rapid Fire","One minute per team. Answer as many as you can."],potato:["Hot Potato","Answer to pass the phone before the bomb blows."]},
+ modes:{quiz:["Quick Quiz","No host needed. Tap the answer, the game keeps score."],gib:["Gibberish","Read the nonsense out loud and type what it really says. No choices, 700+ clues."],shout:["Shout It Out","Big puzzle clues, no choices. First team to shout it wins."],solo:["Solo","Pick any category and play alone. Type it, flip it or tap it."],board:["Board Battle","Teams pick tiles, use lifelines and dodge traps."],rapid:["Rapid Fire","One minute per team. Answer as many as you can."],potato:["Hot Potato","Answer to pass the phone before the bomb blows."]},
  stQ:"questions, English + Arabic",stP:"packs",stE:"more, written on demand",
  teams:"Teams",players:"Players",addTeam:"+ Add team",addPlayer:"+ Add player",of4:n=>n+" of 4",nP:n=>n+" players",
  packs:"Question packs",shuffle:"Shuffle",all:"All",hintBoard:n=>n<3?`Pick ${3-n} more (3 to 6).`:`${n} picked. Up to 6 fit on the board.`,hintAny:n=>n?`${n} packs mixed together.`:"Pick at least one.",
@@ -417,7 +417,7 @@ qs:n=>n+" questions",ai:"✦ fresh",
  ideas:["Premier League","Marvel","Harry Potter","Disney","Anime","Inventions","Olympics","Logos","Capital cities","90s & 2000s","Champions League","Human body","Famous paintings","K-pop"],
  fresh:n=>"New questions added to "+n,delPack:"Remove",readOn:"Reading questions aloud",readOff:"Read-aloud off",cancel:"Cancel"},
 ar:{h1:"سهرة الصحاب، بس على طريقة برامج المسابقات.",lead:"حوالي 9000 سؤال في كل حاجة، من الكورة للفوازير، بالمصري أو بالإنجليزي. اختاروا لعبة، اكتبوا أساميكم، ودوسوا ابدأ.",
- modes:{quiz:["مسابقة سريعة","من غير مذيع. دوس على الإجابة واللعبة بتحسب النقط."],shout:["قولها بسرعة","ألغاز كبيرة من غير اختيارات. أسرع فريق يقولها يكسب."],solo:["لوحدك","اختار أي فئة والعب لوحدك. اكتب، اقلب الكارت، أو اختار."],board:["لوحة التحدي","الفرق تختار مربعات، تستخدم وسايل مساعدة، وتهرب من الفخاخ."],rapid:["أسئلة نار","دقيقة لكل فريق. جاوبوا على أكتر عدد تقدروا عليه."],potato:["القنبلة","جاوب صح عشان تعدي الموبايل قبل ما القنبلة تنفجر."]},
+ modes:{quiz:["مسابقة سريعة","من غير مذيع. دوس على الإجابة واللعبة بتحسب النقط."],gib:["إنجليزي بالمصري","اقرا الكلام الغريب بصوت عالي واكتب هو بيقول إيه. من غير اختيارات."],shout:["قولها بسرعة","ألغاز كبيرة من غير اختيارات. أسرع فريق يقولها يكسب."],solo:["لوحدك","اختار أي فئة والعب لوحدك. اكتب، اقلب الكارت، أو اختار."],board:["لوحة التحدي","الفرق تختار مربعات، تستخدم وسايل مساعدة، وتهرب من الفخاخ."],rapid:["أسئلة نار","دقيقة لكل فريق. جاوبوا على أكتر عدد تقدروا عليه."],potato:["القنبلة","جاوب صح عشان تعدي الموبايل قبل ما القنبلة تنفجر."]},
  stQ:"سؤال، مصري وإنجليزي",stP:"باكات",stE:"زيادة وقت ما تحبوا",
  teams:"الفرق",players:"اللعيبة",addTeam:"+ زوّد فريق",addPlayer:"+ زوّد لعيب",of4:n=>n+" من 4",nP:n=>n+" لعيبة",
  packs:"باكات الأسئلة",shuffle:"عشوائي",all:"الكل",hintBoard:n=>n<3?`اختار ${3-n} كمان (من 3 لـ 6).`:`اخترت ${n}. اللوحة تشيل لحد 6.`,hintAny:n=>n?`${n} باكات متلخبطين مع بعض.`:"اختار باكة واحدة على الأقل.",
@@ -596,6 +596,7 @@ function resetForLang(){
   roster={board:teamDefaults(),rapid:null,potato:(()=>{const sv=load("fz2-players-"+LANG);return sv&&sv.length&&!sv.every(x=>OLDN.includes(x)||T().pA.includes(x))?sv:T().pA.slice()})()};roster.rapid=roster.board;roster.quiz=roster.board;roster.shout=roster.board;roster.solo=roster.board;shLoad();SOL=null;
   const ids=shuf(allPacks().map(p=>p.id));picked={board:ids.slice(0,opt.cols),rapid:ids.slice(0,8),potato:ids.slice(0,8),quiz:ids.slice(0,8),shout:[],solo:[]};
 }
+function gibSVG(){const ar=LANG==="ar";return `<svg viewBox="0 0 76 76" aria-hidden="true"><path d="M8 12h60a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H40l-12 11-3-11H8a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" style="fill:var(--deep)" stroke="#ffc83d" stroke-width="2"/><text x="38" y="31" text-anchor="middle" font-size="11" font-weight="800" fill="#ffc83d" font-family="sans-serif">${ar?"Yell Lab":"Hairy Pot"}</text><text x="38" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#ffc83d" font-family="sans-serif">${ar?"Bee Nah":"Purr"}</text></svg>`}
 const SVG={
  board:`<svg viewBox="0 0 76 76"><rect x="4" y="4" width="68" height="68" rx="12" style="fill:var(--deep)" stroke="#ffc83d" stroke-width="2"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${12+c*19}" y="${12+r*19}" width="15" height="15" rx="3" fill="${r===1&&c===2?"#ff5a5f":"#12308a"}" stroke="#2a4bb0"/>`).join("")).join("")}<text x="56" y="44" font-size="10" fill="#fff" text-anchor="middle" font-family="sans-serif" font-weight="700">?</text></svg>`,
  rapid:`<svg viewBox="0 0 76 76"><circle cx="38" cy="42" r="28" style="fill:var(--deep)" stroke="#ffc83d" stroke-width="3"/><rect x="32" y="6" width="12" height="7" rx="2" fill="#ffc83d"/><path d="M38 42 V22" stroke="#fff7e6" stroke-width="4" stroke-linecap="round"/><path d="M38 42 L52 50" stroke="#ff5a5f" stroke-width="4" stroke-linecap="round"/><path d="M38 14 A28 28 0 0 1 66 42 L38 42Z" fill="rgba(255,200,61,.3)"/></svg>`,
@@ -618,7 +619,7 @@ function applyLang(){document.documentElement.lang=LANG;document.documentElement
 function renderSetup(){
   paintDaily();const t=T(),list=allPacks(),total=list.reduce((s,p)=>s+pool(p.id).length,0);
   $("#h1").textContent=XMAS?t.hX:t.h1;$("#lead").textContent=t.lead;
-  $("#modes").innerHTML=["shout","solo","quiz","board","rapid","potato"].map(m=>`<button class="mode" data-m="${m}" aria-pressed="${m===MODE}">${m==="shout"?shoutSVG():SVG[m]}<span><b>${esc(t.modes[m][0])}</b><span>${esc(t.modes[m][1])}</span></span></button>`).join("");
+  $("#modes").innerHTML=["shout","gib","solo","quiz","board","rapid","potato"].map(m=>`<button class="mode" data-m="${m}" aria-pressed="${m==="gib"?MODE==="shout"&&SHO.game==="gb":m==="shout"?MODE==="shout"&&SHO.game!=="gb":m===MODE}">${m==="shout"?shoutSVG():m==="gib"?gibSVG():SVG[m]}<span><b>${esc(t.modes[m][0])}</b><span>${esc(t.modes[m][1])}</span></span></button>`).join("");
   const both=["en","ar"].reduce((n,l)=>{const k=LANG;LANG=l;const c=builtIn().reduce((a,p)=>a+p.q.length,0);LANG=k;return n+c},0);
   $("#stats").innerHTML=`<div><b>${both.toLocaleString("en")}</b>${esc(t.stQ)}</div><div><b>${list.length}</b>${esc(t.stP)}</div>${sample?`<div><b>∞</b>${esc(t.stE)}</div>`:""}`;
   const isP=MODE==="potato",R=roster[MODE],max=isP?12:4;
@@ -644,7 +645,7 @@ function renderSetup(){
   $("#skipFinal").textContent=t.skipFinal;
   const g=load("fz2-board-"+LANG);$("#resumeBox").hidden=!(MODE==="board"&&g);$("#resumeBtn").textContent=t.resume;
 }
-$("#modes").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;MODE=b.dataset.m;save("fz2-mode",MODE);SFX.open();renderSetup();if(innerWidth<900)document.querySelector(".panel").scrollIntoView({behavior:"smooth",block:"start"})});
+$("#modes").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;MODE=b.dataset.m;if(MODE==="gib"){MODE="shout";shLoad();SHO.game="gb";SHO.cat="all";save("fz4-shout-"+LANG,SHO)}else if(MODE==="shout"&&SHO.game==="gb"){shLoad();SHO.game=(shGames()[0]||{}).id||"mix";SHO.cat="all";save("fz4-shout-"+LANG,SHO)}save("fz2-mode",MODE);SFX.open();renderSetup();if(innerWidth<900)document.querySelector(".panel").scrollIntoView({behavior:"smooth",block:"start"})});
 $("#topicSeg").addEventListener("click",e=>{const b=e.target.closest("[data-tm]");if(!b)return;topicMode[MODE]=b.dataset.tm;save("fz3-topics",topicMode);SFX.tick();renderSetup()});
 $("#who").addEventListener("input",e=>{const i=+e.target.id.slice(2);roster[MODE][i]=e.target.value});
 $("#who").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b||b.disabled)return;roster[MODE].splice(+b.dataset.rm,1);renderSetup()});
@@ -942,7 +943,7 @@ const IC={
  sparkle:'<path d="M12 3c.7 4.3 2 5.6 6.3 6.3-4.3.7-5.6 2-6.3 6.3-.7-4.3-2-5.6-6.3-6.3C10 8.6 11.3 7.3 12 3z"/><path d="M18.5 15c.3 1.7.8 2.2 2.5 2.5-1.7.3-2.2.8-2.5 2.5-.3-1.7-.8-2.2-2.5-2.5 1.7-.3 2.2-.8 2.5-2.5z"/>',
  plus:'<path d="M12 5v14M5 12h14"/>'};
 const ICON=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]||IC.bulb}</svg>`;
-const PICON={football:"ball",kora:"ball",science:"flask",oloom:"flask",chem:"flask",kimya:"flask",physics:"atom",fizya:"atom",math:"calc",riyada:"calc",flags:"flag",geo:"globe",history:"book",tarikh:"book",art:"palette",kotob:"book",capitals:"columns",inventions:"gear",ikhtiraat:"gear",tf:"tf",cartoons:"smile",cartoon:"smile",gaming:"game",games:"game",movies:"movie",aflam:"movie",series:"tv",mosalsalat:"tv",songs:"music",aghani:"music",animals:"paw",hayawan:"paw",brands:"tag",egypt:"pyramid",masr:"pyramid",emoji:"wink",food:"burger",akl:"burger",riddles:"bulb",fawazeer:"bulb",space:"planet",fada:"planet",tech:"laptop",wild:"dice",ghareeb:"dice",arab:"crescent",body:"heart",gism:"heart",sports:"trophy",riyadat:"trophy",words:"letters",engl:"letters",amthal:"quote",masrah:"masks",zaman:"clock",
+const PICON={songtitle:"music",artist:"music",carols:"music",football:"ball",kora:"ball",science:"flask",oloom:"flask",chem:"flask",kimya:"flask",physics:"atom",fizya:"atom",math:"calc",riyada:"calc",flags:"flag",geo:"globe",history:"book",tarikh:"book",art:"palette",kotob:"book",capitals:"columns",inventions:"gear",ikhtiraat:"gear",tf:"tf",cartoons:"smile",cartoon:"smile",gaming:"game",games:"game",movies:"movie",aflam:"movie",series:"tv",mosalsalat:"tv",songs:"music",aghani:"music",animals:"paw",hayawan:"paw",brands:"tag",egypt:"pyramid",masr:"pyramid",emoji:"wink",food:"burger",akl:"burger",riddles:"bulb",fawazeer:"bulb",space:"planet",fada:"planet",tech:"laptop",wild:"dice",ghareeb:"dice",arab:"crescent",body:"heart",gism:"heart",sports:"trophy",riyadat:"trophy",words:"letters",engl:"letters",amthal:"quote",masrah:"masks",zaman:"clock",
  novowels:"movie",novowels2:"globe",novowels3:"burger",nokat:"movie",nokat2:"star",nokat3:"dice",gibberish:"speech"};
 const CICON={"a movie":"movie","a TV series":"tv","a cartoon or anime":"smile","a video game":"game","a country":"globe","a city":"city","a footballer":"ball","a famous person":"star","a sport":"trophy","a food or drink":"burger","a food":"burger","a brand":"tag","an animal":"paw","a saying":"quote","a place":"pin",
  "فيلم مصري":"movie","مسلسل":"tv","ممثل أو ممثلة":"masks","مطرب أو مطربة":"mic","لعيب كورة":"ball","بلد":"globe","مكان في مصر":"pin","أكلة أو مشروب":"burger","حيوان":"paw","ماركة":"tag","كلام مصري":"speech",all:"grid",mix:"dice"};
@@ -953,11 +954,11 @@ function tileHTML(o){return `<button class="it${o.cls?" "+o.cls:""}" ${o.attrs||
 /* Clue-only mode. The clue fills in over time (vowels or dots come back), so it is worth 3, then 2, then 1. */
 const SHG={en:[{id:"nv",packs:["novowels","novowels2","novowels3"],ex:"TTNC"},{id:"gb",packs:["gibberish"],ex:"Hairy Pot Purr"}],
  ar:[{id:"nk",packs:["nokat","nokat2","nokat3"],ex:"الٮاطر"},{id:"gb",packs:["gibberish"],ex:"Yell Lab Bee Nah"}]};
-const CATN={en:{"a movie":"Movies","a TV series":"TV series","a cartoon or anime":"Cartoons & anime","a video game":"Video games","a country":"Countries","a city":"Cities","a footballer":"Footballers","a famous person":"Famous people","a sport":"Sports","a food or drink":"Food & drinks","a food":"Food & drinks","a brand":"Brands","an animal":"Animals","a saying":"Sayings","a place":"Places"},
+const CATN={en:{"a song":"Songs","a movie":"Movies","a TV series":"TV series","a cartoon or anime":"Cartoons & anime","a video game":"Video games","a country":"Countries","a city":"Cities","a footballer":"Footballers","a famous person":"Famous people","a sport":"Sports","a food or drink":"Food & drinks","a food":"Food & drinks","a brand":"Brands","an animal":"Animals","a saying":"Sayings","a place":"Places"},
  ar:{"فيلم مصري":"أفلام","مسلسل":"مسلسلات","ممثل أو ممثلة":"ممثلين","مطرب أو مطربة":"مطربين","لعيب كورة":"لعيبة كورة","بلد":"بلاد","مكان في مصر":"أماكن في مصر","أكلة أو مشروب":"أكل وشرب","حيوان":"حيوانات","ماركة":"ماركات","كلام مصري":"كلام مصري"}};
 const clueOfQ=q=>(q.q.match(/\{\{(.+?)\}\}/)||[])[1]||"";
 function catOf(q){const s=q.q;if(/Name the movie|اسم فيلم مصري/.test(s))return LANG==="ar"?"فيلم مصري":"a movie";
-  let m=s.match(/It’s (an? [^:]+):/);if(m)return m[1].toLowerCase()==="a tv series"?"a TV series":m[1].toLowerCase();m=s.match(/من غير نقط! ([^:]+):/);if(m)return m[1].trim();return LANG==="ar"?"كلام مصري":"other"}
+  let m=s.match(/It’s (an? [^:]+):/);if(m)return m[1].toLowerCase()==="a tv series"?"a TV series":m[1].toLowerCase();m=s.match(/من غير نقط! ([^:]+):/);if(m)return m[1].trim();m=s.match(/ده\/دي ([^:]+):/);if(m)return m[1].trim();return LANG==="ar"?"كلام مصري":"other"}
 const catName=k=>(CATN[LANG]||{})[k]||k.replace(/^an? /,"");
 const h32=x=>{let h=0;for(let i=0;i<x.length;i++)h=(h*31+x.charCodeAt(i))|0;return (h>>>0).toString(36)};
 let SHO={},shUsed=new Set(),SH=null,shTO=[];
