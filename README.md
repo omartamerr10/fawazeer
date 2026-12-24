@@ -25,3 +25,9 @@ In a pack file, wrap a clue in `{{ }}` to show it on the clue card. Vowels and d
 Play: https://omartamerr10.github.io/fawazeer/
 
 Install it from the browser menu (Add to Home Screen) to play offline.
+
+## Site pages
+
+The text pages in `en/` and `ar/`, `sitemap.xml`, `robots.txt` and `404.html` are generated. Edit `tools/pages.mjs` (copy) or `site.config.json` (address, contact, AdSense and analytics ids), then run `node tools/build.mjs`. Setting the AdSense publisher id also writes `ads.txt`.
+
+Links can open a language and a game: `?lang=ar&mode=gib`. Modes: `shout`, `gib`, `solo`, `quiz`, `board`, `rapid`, `potato`.

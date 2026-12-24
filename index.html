@@ -6,6 +6,9 @@
 <title>Fawazeer · فوازير</title>
 <meta name="description" content="Fawazeer is a party trivia and puzzle game for friends on one screen, in Egyptian Arabic and English: Shout It Out, Solo, Quick Quiz, Board Battle, Rapid Fire, Hot Potato and a Daily 5.">
 <meta name="theme-color" content="#0b2266">
+<!-- build:head -->
+<link rel="canonical" href="https://omartamerr10.github.io/fawazeer/">
+<!-- /build:head -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -168,6 +171,18 @@ html.xmas .bulbs{height:12px;background:radial-gradient(circle,#ffffff 0 3.5px,t
     <details class="more"><summary id="moreSum"></summary><div class="opts" id="opts"></div></details>
     <button class="btn" id="startBtn" style="font-size:20px;min-height:56px"></button>
   </section>
+  <style>
+  .links{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px}
+  .links nav{flex-wrap:wrap;gap:0 20px;display:none}
+  :root[lang=en] .links nav[lang=en],:root[lang=ar] .links nav[lang=ar]{display:flex}
+  .links a{color:var(--dim);font-size:15px;padding:10px 0;text-underline-offset:3px}
+  </style>
+  <footer class="links">
+<!-- build:links -->
+<nav lang="en"><a href="en/">How to play</a><a href="en/no-vowels/">No Vowels puzzles</a><a href="en/gibberish/">Gibberish puzzles</a><a href="en/riddles/">Riddles</a><a href="en/about/">About</a><a href="en/contact/">Contact</a><a href="en/privacy/">Privacy</a></nav>
+<nav lang="ar"><a href="ar/">طريقة اللعب</a><a href="ar/men-gheir-noqat/">من غير نقط</a><a href="ar/english-bel-masry/">إنجليزي بالمصري</a><a href="ar/fawazeer-w-amthal/">فوازير وأمثال</a><a href="ar/about/">عن اللعبة</a><a href="ar/contact/">اتصل بينا</a><a href="ar/privacy/">الخصوصية</a></nav>
+<!-- /build:links -->
+  </footer>
 </main>
 
 <!-- ================= BOARD ================= -->
@@ -468,7 +483,9 @@ const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const rnd=a=>a[Math.random()*a.length|0];
 
-let LANG=load("fz2-lang")||"en";const T=()=>TX[LANG];
+/* Links can open a language and a game: ?lang=ar&mode=gib. A first visit without a link follows the browser's language. */
+const QP=new URLSearchParams(location.search);
+let LANG=["en","ar"].includes(QP.get("lang"))?QP.get("lang"):load("fz2-lang")||(/^ar/i.test(navigator.language||"")?"ar":"en");const T=()=>TX[LANG];
 let MODE=load("fz2-mode")||"quiz";
 
 /* ================= PACKS ================= */
@@ -604,7 +621,8 @@ const SVG={
  solo:`<svg viewBox="0 0 76 76"><g transform="rotate(-8 38 40)"><rect x="12" y="12" width="40" height="52" rx="8" fill="#12308a" stroke="#2a4bb0" stroke-width="2"/></g><rect x="24" y="10" width="40" height="54" rx="8" style="fill:var(--deep)" stroke="#ffc83d" stroke-width="2.5"/><text x="44" y="47" font-size="28" fill="#ffc83d" text-anchor="middle" font-family="Lilita One,sans-serif">?</text><circle cx="58" cy="58" r="10" fill="#2ee6a0"/><path d="M53 58l3.5 3.5 6.5-7" stroke="#06261b" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
  potato:`<svg viewBox="0 0 76 76"><circle cx="34" cy="46" r="24" style="fill:var(--deep)" stroke="#ffc83d" stroke-width="3"/><circle cx="26" cy="38" r="6" fill="rgba(255,255,255,.18)"/><rect x="42" y="16" width="12" height="10" rx="2" transform="rotate(35 48 21)" fill="#2a4bb0"/><path d="M52 16 q8 -8 14 -2" stroke="#fff7e6" stroke-width="2.5" fill="none"/><g class="fuse"><circle cx="67" cy="13" r="5" fill="#ff5a5f"/><circle cx="67" cy="13" r="2.5" fill="#ffc83d"/></g></svg>`};
 const bombSVG=`<svg class="bomb" viewBox="0 0 76 76" aria-hidden="true"><circle cx="34" cy="46" r="24" style="fill:var(--deep)" stroke="#ffc83d" stroke-width="3"/><circle cx="26" cy="38" r="6" fill="rgba(255,255,255,.18)"/><rect x="42" y="16" width="12" height="10" rx="2" transform="rotate(35 48 21)" fill="#2a4bb0"/><path d="M52 16 q8 -8 14 -2" stroke="#fff7e6" stroke-width="2.5" fill="none"/><g class="fuse"><circle cx="67" cy="13" r="6" fill="#ff5a5f"/><circle cx="67" cy="13" r="3" fill="#ffc83d"/></g></svg>`;
-let XMAS=load("fz3-xmas")??true,snowRaf=0;
+/* On by default from 1 December to 7 January only. */
+let XMAS=load("fz3-xmas")??(new Date().getMonth()===11||(new Date().getMonth()===0&&new Date().getDate()<=7)),snowRaf=0;
 const sc=document.getElementById("snow"),sx=sc.getContext("2d");let flakes=[];
 function snowStep(){if(!XMAS){sx.clearRect(0,0,sc.width,sc.height);snowRaf=0;return}
   if(sc.width!==innerWidth||sc.height!==innerHeight){sc.width=innerWidth;sc.height=innerHeight}
@@ -1145,7 +1163,7 @@ function dailyResult(fresh){const t=T(),D=dState(),S_=dStats(),sc=D.res.reduce((
   if(fresh){SFX.fan();confetti(sc>=12?260:sc>=7?140:60)}
   clearInterval(dTick);dTick=setInterval(()=>{const e=$("#dNext");if(!e)return clearInterval(dTick);e.textContent=t.nextIn(untilMidnight())},1000);
   $("#drX").onclick=goHome;$("#dHome").onclick=goHome;$("#dShare").onclick=()=>shareText(t.shareDaily(n,sc,g,S_.streak))}
-const siteURL=()=>/^https?:/.test(location.protocol)&&!/claude|localhost/.test(location.host)?location.origin+location.pathname:"https://omartamerr10.github.io/fawazeer/";
+const siteURL=()=>/^https?:/.test(location.protocol)&&!/claude|localhost/.test(location.host)?location.origin+location.pathname+(LANG==="ar"?"?lang=ar":""):"https://omartamerr10.github.io/fawazeer/";
 async function shareText(txt){const full=txt+"\n"+siteURL();try{if(navigator.share){await navigator.share({text:full});return}}catch(e){if(e&&e.name==="AbortError")return}
   try{await navigator.clipboard.writeText(full);toast(T().copied)}catch(e){toast(full)}}
 
@@ -1189,9 +1207,12 @@ function hpBoom(q){potatoStop();hush();const T_=T(),p=HP.pl[HP.cur];p.l--;
 }
 
 document.addEventListener("keydown",e=>{if(ov.hidden||e.target.tagName==="INPUT")return;if(e.key===" "||e.key==="Enter"){const r=$("#revBtn")||$("#fRevBtn")||$("#shNext")||$("#fcFlip");if(r&&r.offsetParent){e.preventDefault();r.click()}}});
+{const m=QP.get("mode");if(m==="gib"||m==="shout"){MODE="shout";shLoad();SHO.game=m==="gib"?"gb":(shGames()[0]||{}).id||"mix";SHO.cat="all";save("fz4-shout-"+LANG,SHO)}else if(m&&T().modes[m])MODE=m}
 applyLang();paintMute();applyTheme();resetForLang();renderSetup();
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|anthropic/.test(location.host))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 }
 </script>
+<!-- build:foot -->
+<!-- /build:foot -->
 </body>
 </html>

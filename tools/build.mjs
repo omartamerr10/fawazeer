@@ -1,0 +1,106 @@
+/* Builds the text pages, sitemap.xml, robots.txt, 404.html and ads.txt, and updates the site address in index.html.
+   Edit site.config.json (address, contact, AdSense and analytics ids) or tools/pages.mjs (copy), then run: node tools/build.mjs */
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+import { pages } from "./pages.mjs";
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const read = f => fs.readFileSync(path.join(root, f), "utf8");
+const write = (f, s) => { const p = path.join(root, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); };
+const cfg = JSON.parse(read("site.config.json"));
+if (!/^https:\/\/.+\/$/.test(cfg.url)) throw new Error("url must start with https:// and end with /");
+if (cfg.adsensePublisherId && !/^pub-\d{16}$/.test(cfg.adsensePublisherId)) throw new Error("adsensePublisherId looks like pub-1234567890123456");
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* Sample puzzles come from the game's own packs. */
+const packs = { en: {}, ar: {} };
+const ctx = vm.createContext({ FZ: (l, id, n, t) => (packs[l][id] ||= []).push(...t.trim().split("\n").map(x => x.trim()).filter(Boolean)) });
+fs.readdirSync(root).filter(f => /^q-.*\.js$/.test(f)).sort().forEach(f => vm.runInContext(read(f), ctx));
+function clues(lang, id, lvl, n) {
+  let q = packs[lang][id].map(s => s.split("|"));
+  if (lvl !== "mix") q = q.filter(f => f[0] === lvl);
+  if (q.length < n) throw new Error(`${lang}:${id} level ${lvl} has only ${q.length} of ${n}`);
+  /* "mix" spreads the picks over the whole pack, so categories and levels vary. */
+  const step = lvl === "mix" ? q.length / n : 1;
+  return `<ul class="clues">\n` + Array.from({ length: n }, (_, i) => q[Math.floor(i * step)]).map(([, text, a]) => {
+    const m = text.match(/\{\{(.+?)\}\}/);
+    let label = "";
+    if (m && id !== "gibberish" || m && lang === "en") label = text.replace(m[0], "").replace(/^[^\p{L}]+/u, "").replace(/^No vowels! It’s |^Say it out loud\. It’s |^Name |^من غير نقط! |, vowels removed| من غير نقط|^اسم /g, "").replace(/[:\s]+$/, "");
+    return `<li><details><summary>${m ? `<span class="c${/[\u0600-\u06FF]/.test(m[1]) ? " rasm" : ""}" dir="auto">${esc(m[1])}</span>` : `<span>${esc(text)}</span>`}${label ? `<small>${esc(label)}</small>` : ""}</summary><p class="a" dir="auto">${esc(a)}</p></details></li>`;
+  }).join("\n") + `\n</ul>`;
+}
+
+const all = pages(cfg), L = { en: 0, ar: 1 };
+const rel = (p, l) => { const s = typeof p.slug === "string" ? p.slug : p.slug[l]; return `${l}/${s ? s + "/" : ""}`; };
+const beacon = cfg.cloudflareAnalyticsToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${cfg.cloudflareAnalyticsToken}"}'></script>\n` : "";
+const adsMeta = cfg.adsensePublisherId ? `<meta name="google-adsense-account" content="ca-${cfg.adsensePublisherId}">\n` : "";
+const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Lilita+One&family=Noto+Naskh+Arabic:wght@700&family=Readex+Pro:wght@400;700&display=swap">`;
+
+for (const p of all) for (const l of ["en", "ar"]) {
+  const t = p[l], me = rel(p, l), up = "../".repeat(me.split("/").length - 1), o = l === "en" ? "ar" : "en";
+  const body = t.body.replace(/\{\{play:(\w*)\}\}/g, (_, m) => `${up}?lang=${l}${m ? "&amp;mode=" + m : ""}`)
+    .replace(/\{\{link:(\w+)\}\}/g, (_, id) => up + rel(all.find(x => x.id === id), l))
+    .replace(/\{\{clues:(\w+):(\w+):(\w+):(\d+)\}\}/g, (_, a, b, c, n) => clues(a, b, c, +n));
+  write(me + "index.html", `<!DOCTYPE html>
+<html lang="${l}" dir="${l === "ar" ? "rtl" : "ltr"}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(t.title)}${/Fawazeer|فوازير/.test(t.title) ? "" : l === "ar" ? " | لعبة فوازير" : " | Fawazeer"}</title>
+<meta name="description" content="${esc(t.desc)}">
+<link rel="canonical" href="${cfg.url}${me}">
+<link rel="alternate" hreflang="en" href="${cfg.url}${rel(p, "en")}">
+<link rel="alternate" hreflang="ar" href="${cfg.url}${rel(p, "ar")}">
+<meta name="theme-color" content="#0b2266">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fawazeer · فوازير">
+<meta property="og:title" content="${esc(t.title)}">
+<meta property="og:description" content="${esc(t.desc)}">
+<meta property="og:url" content="${cfg.url}${me}">
+<meta property="og:image" content="${cfg.url}og.png">
+<meta name="twitter:card" content="summary_large_image">
+${adsMeta}<link rel="icon" type="image/png" sizes="32x32" href="${up}icon-32.png">
+${FONTS}
+<link rel="stylesheet" href="${up}site.css">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="${up}?lang=${l}"><b>فوازير</b><span>Fawazeer</span></a><a href="${up}${rel(p, o)}" hreflang="${o}" lang="${o}">${o === "ar" ? "عربي" : "English"}</a></div></header>
+<div class="bulbs"></div>
+<main class="wrap">${body}
+</main>
+<footer><nav class="wrap">
+<a href="${up}?lang=${l}">${l === "ar" ? "العب" : "Play"}</a>
+${all.map(x => `<a href="${up}${rel(x, l)}">${x.nav[L[l]]}</a>`).join("\n")}
+</nav></footer>
+${beacon}</body>
+</html>
+`);
+}
+
+write("404.html", `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | Fawazeer</title>${FONTS}<link rel="stylesheet" href="${cfg.url}site.css"></head>
+<body><main class="wrap"><h1>This page isn’t here</h1><p lang="ar" dir="rtl">الصفحة دي مش موجودة.</p><p><a class="btn" href="${cfg.url}">Play Fawazeer · العب فوازير</a></p></main></body></html>
+`);
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${["", ...all.flatMap(p => [rel(p, "en"), rel(p, "ar")])].map(u => `<url><loc>${cfg.url}${u}</loc></url>`).join("\n")}
+</urlset>
+`);
+write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${cfg.url}sitemap.xml\n`);
+if (cfg.adsensePublisherId) write("ads.txt", `google.com, ${cfg.adsensePublisherId}, DIRECT, f08c47fec0942fa0\n`);
+else fs.rmSync(path.join(root, "ads.txt"), { force: true });
+
+/* index.html: site address, ids and footer links. */
+let html = read("index.html");
+const old = html.match(/<meta property="og:url" content="([^"]+)">/)[1];
+html = html.replaceAll(old, cfg.url);
+const block = (name, inner) => { const a = `<!-- build:${name} -->`, z = `<!-- /build:${name} -->`, i = html.indexOf(a), j = html.indexOf(z); if (i < 0 || j < 0) throw new Error("missing marker " + name); html = html.slice(0, i + a.length) + "\n" + inner + html.slice(j); };
+block("head", `<link rel="canonical" href="${cfg.url}">\n${adsMeta}`);
+block("links", ["en", "ar"].map(l => `<nav lang="${l}">${all.map(x => `<a href="${rel(x, l)}">${x.nav[L[l]]}</a>`).join("")}</nav>\n`).join(""));
+block("foot", beacon);
+write("index.html", html);
+console.log(`Built ${all.length * 2} pages for ${cfg.url}`);
