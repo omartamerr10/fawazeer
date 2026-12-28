@@ -100,7 +100,7 @@ const old = html.match(/<meta property="og:url" content="([^"]+)">/)[1];
 html = html.replaceAll(old, cfg.url);
 const block = (name, inner) => { const a = `<!-- build:${name} -->`, z = `<!-- /build:${name} -->`, i = html.indexOf(a), j = html.indexOf(z); if (i < 0 || j < 0) throw new Error("missing marker " + name); html = html.slice(0, i + a.length) + "\n" + inner + html.slice(j); };
 block("head", `<link rel="canonical" href="${cfg.url}">\n${adsMeta}`);
-block("links", ["en", "ar"].map(l => `<nav lang="${l}">${all.map(x => `<a href="${rel(x, l)}">${x.nav[L[l]]}</a>`).join("")}</nav>\n`).join(""));
+block("links", ["en", "ar"].map(l => `<nav lang="${l}">${all.map(x => `<a href="${rel(x, l)}">${x.nav[L[l]]}</a>`).join("")}<a href="${cfg.shebbakUrl}">${l === "ar" ? "شبّاك: خمّن الفيلم المصري" : "Shebbak: guess the Egyptian film"}</a></nav>\n`).join(""));
 block("foot", beacon);
 write("index.html", html);
 console.log(`Built ${all.length * 2} pages for ${cfg.url}`);
