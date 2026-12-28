@@ -16,7 +16,7 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&
 
 /* Sample puzzles come from the game's own packs. */
 const packs = { en: {}, ar: {} };
-const ctx = vm.createContext({ FZ: (l, id, n, t) => (packs[l][id] ||= []).push(...t.trim().split("\n").map(x => x.trim()).filter(Boolean)) });
+const ctx = vm.createContext({ window: {}, FZ: (l, id, n, t) => (packs[l][id] ||= []).push(...t.trim().split("\n").map(x => x.trim()).filter(Boolean)) });
 fs.readdirSync(root).filter(f => /^q-.*\.js$/.test(f)).sort().forEach(f => vm.runInContext(read(f), ctx));
 function clues(lang, id, lvl, n) {
   let q = packs[lang][id].map(s => s.split("|"));
@@ -34,7 +34,7 @@ function clues(lang, id, lvl, n) {
 
 const all = pages(cfg), L = { en: 0, ar: 1 };
 const rel = (p, l) => { const s = typeof p.slug === "string" ? p.slug : p.slug[l]; return `${l}/${s ? s + "/" : ""}`; };
-const beacon = cfg.cloudflareAnalyticsToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${cfg.cloudflareAnalyticsToken}"}'></script>\n` : "";
+const beacon = cfg.cloudflareAnalyticsToken ? `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${cfg.cloudflareAnalyticsToken}"}'></script>\n` : "";
 const adsMeta = cfg.adsensePublisherId ? `<meta name="google-adsense-account" content="ca-${cfg.adsensePublisherId}">\n` : "";
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,7 +99,7 @@ let html = read("index.html");
 const old = html.match(/<meta property="og:url" content="([^"]+)">/)[1];
 html = html.replaceAll(old, cfg.url);
 const block = (name, inner) => { const a = `<!-- build:${name} -->`, z = `<!-- /build:${name} -->`, i = html.indexOf(a), j = html.indexOf(z); if (i < 0 || j < 0) throw new Error("missing marker " + name); html = html.slice(0, i + a.length) + "\n" + inner + html.slice(j); };
-block("head", `<link rel="canonical" href="${cfg.url}">\n${adsMeta}`);
+block("head", `<link rel="canonical" href="${cfg.url}">\n<meta name="fz-ramadan" content="${cfg.ramadanStart}">\n${cfg.sponsor && cfg.sponsor.name ? `<meta name="fz-sponsor" content="${esc(JSON.stringify(cfg.sponsor))}">\n` : ""}${adsMeta}`);
 block("links", ["en", "ar"].map(l => `<nav lang="${l}">${all.map(x => `<a href="${rel(x, l)}">${x.nav[L[l]]}</a>`).join("")}<a href="${cfg.shebbakUrl}">${l === "ar" ? "شبّاك: خمّن الفيلم المصري" : "Shebbak: guess the Egyptian film"}</a></nav>\n`).join(""));
 block("foot", beacon);
 write("index.html", html);

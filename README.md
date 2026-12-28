@@ -31,3 +31,9 @@ Install it from the browser menu (Add to Home Screen) to play offline.
 The text pages in `en/` and `ar/`, `sitemap.xml`, `robots.txt` and `404.html` are generated. Edit `tools/pages.mjs` (copy) or `site.config.json` (address, contact, AdSense and analytics ids), then run `node tools/build.mjs`. Setting the AdSense publisher id also writes `ads.txt`.
 
 Links can open a language and a game: `?lang=ar&mode=gib`. Modes: `shout`, `gib`, `solo`, `quiz`, `board`, `rapid`, `potato`.
+
+## Seasons and sponsor
+
+The game changes its look for Christmas (1 Dec to 7 Jan) and Ramadan (from 3 days before `ramadanStart`, for 30 days). In Ramadan the last puzzle of the Arabic daily game is an original riddle from `q-ramadan.js`, one per day. Preview with `?season=ramadan` or `?season=xmas`.
+
+In `site.config.json`, change `ramadanStart` if the moon sighting moves the date, and fill in `sponsor` (`name`, `url`) to show "sponsored by" on the Ramadan daily game and in shared results. Then run `node tools/build.mjs`.
