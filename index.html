@@ -7,7 +7,7 @@
 <meta name="description" content="Fawazeer is a party trivia and puzzle game for friends on one screen, in Egyptian Arabic and English: Shout It Out, Solo, Quick Quiz, Board Battle, Rapid Fire, Hot Potato and a Daily 5.">
 <meta name="theme-color" content="#0b2266">
 <!-- build:head -->
-<link rel="canonical" href="https://omartamerr10.github.io/fawazeer/">
+<link rel="canonical" href="https://fawazeer.pages.dev/">
 <!-- /build:head -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -20,12 +20,12 @@
 <meta property="og:site_name" content="Fawazeer · فوازير">
 <meta property="og:title" content="Fawazeer · فوازير: game night, but make it a TV show">
 <meta property="og:description" content="Almost 9,000 questions and puzzles in Egyptian Arabic and English. Party modes, solo play and a Daily 5.">
-<meta property="og:image" content="https://omartamerr10.github.io/fawazeer/og.png">
+<meta property="og:image" content="https://fawazeer.pages.dev/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://omartamerr10.github.io/fawazeer/">
+<meta property="og:url" content="https://fawazeer.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://omartamerr10.github.io/fawazeer/og.png">
+<meta name="twitter:image" content="https://fawazeer.pages.dev/og.png">
 <meta name="claude:search" content="Fawazeer is a party trivia and puzzle game for friends sharing one screen, in English and Egyptian Arabic. Modes: Shout It Out (big puzzle clues: No Vowels, Gibberish, dotless Arabic, shout the answer), Solo (pick any category or mix several; type, flip cards or tap), Quick Quiz, Board Battle (Jeopardy-style with lifelines), Rapid Fire and Hot Potato, plus a Daily 5 with a shareable result and streak. Almost 9,000 questions and puzzles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Lilita+One&family=Readex+Pro:wght@400;500;600;700&display=swap">
@@ -1163,7 +1163,7 @@ function dailyResult(fresh){const t=T(),D=dState(),S_=dStats(),sc=D.res.reduce((
   if(fresh){SFX.fan();confetti(sc>=12?260:sc>=7?140:60)}
   clearInterval(dTick);dTick=setInterval(()=>{const e=$("#dNext");if(!e)return clearInterval(dTick);e.textContent=t.nextIn(untilMidnight())},1000);
   $("#drX").onclick=goHome;$("#dHome").onclick=goHome;$("#dShare").onclick=()=>shareText(t.shareDaily(n,sc,g,S_.streak))}
-const siteURL=()=>/^https?:/.test(location.protocol)&&!/claude|localhost/.test(location.host)?location.origin+location.pathname+(LANG==="ar"?"?lang=ar":""):"https://omartamerr10.github.io/fawazeer/";
+const siteURL=()=>/^https?:/.test(location.protocol)&&!/claude|localhost/.test(location.host)?location.origin+location.pathname+(LANG==="ar"?"?lang=ar":""):"https://fawazeer.pages.dev/";
 async function shareText(txt){const full=txt+"\n"+siteURL();try{if(navigator.share){await navigator.share({text:full});return}}catch(e){if(e&&e.name==="AbortError")return}
   try{await navigator.clipboard.writeText(full);toast(T().copied)}catch(e){toast(full)}}
 
