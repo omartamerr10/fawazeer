@@ -22,7 +22,7 @@ Clue packs show the puzzle big on screen, so the whole room can shout:
 
 In a pack file, wrap a clue in `{{ }}` to show it on the clue card. Vowels and dots are removed in code (`nv` and `rasm` in index.html), never by hand.
 
-Play: https://omartamerr10.github.io/fawazeer/
+Play: https://fawazeer.pages.dev/
 
 Install it from the browser menu (Add to Home Screen) to play offline.
 
