@@ -125,7 +125,7 @@ const total = Object.entries(files).reduce((n, [l, fs_]) => {
 const old = html.match(/<meta property="og:url" content="([^"]+)">/)[1];
 html = html.replaceAll(old, cfg.url);
 const block = (name, inner) => { const a = `<!-- build:${name} -->`, z = `<!-- /build:${name} -->`, i = html.indexOf(a), j = html.indexOf(z); if (i < 0 || j < 0) throw new Error("missing marker " + name); html = html.slice(0, i + a.length) + "\n" + inner + html.slice(j); };
-block("head", `<link rel="canonical" href="${cfg.url}">\n<meta name="fz-ramadan" content="${cfg.ramadanStart}">\n<meta name="fz-total" content="${total}">\n${cfg.live ? `<meta name="fz-live" content="${cfg.live}">\n` : ""}${cfg.accounts ? `<meta name="fz-accounts" content="1">\n${cfg.signin ? `<meta name="fz-ways" content="${cfg.signin}">\n` : ""}` : ""}${cfg.sponsor && cfg.sponsor.name ? `<meta name="fz-sponsor" content="${esc(JSON.stringify(cfg.sponsor))}">\n` : ""}${adsMeta}`);
+block("head", `<link rel="canonical" href="${cfg.url}">\n<meta name="fz-ramadan" content="${cfg.ramadanStart}">\n<meta name="fz-total" content="${total}">\n${cfg.live ? `<meta name="fz-live" content="1">\n` : ""}${cfg.accounts ? `<meta name="fz-accounts" content="1">\n${cfg.signin ? `<meta name="fz-ways" content="${cfg.signin}">\n` : ""}` : ""}${cfg.sponsor && cfg.sponsor.name ? `<meta name="fz-sponsor" content="${esc(JSON.stringify(cfg.sponsor))}">\n` : ""}${adsMeta}`);
 block("links", ["en", "ar"].map(l => `<nav lang="${l}">${all.map(x => `<a href="${rel(x, l)}">${x.nav[L[l]]}</a>`).join("")}<a href="${cfg.shebbakUrl}">${l === "ar" ? "شبّاك: خمّن الفيلم المصري" : "Shebbak: guess the Egyptian film"}</a></nav>\n`).join(""));
 block("foot", beacon);
 write("index.html", html);

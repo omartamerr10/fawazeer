@@ -5,6 +5,7 @@
    - Scores are casual: the puzzles run in the browser, so a determined cheat can send a perfect day. One ranked result per account per day, impossible times don't rank, and "hidden" takes an account off every board. */
 import { SCHEMA, LATER } from "./_schema.js";
 import { canMail, sendCode } from "./_mail.js";
+import { door } from "../../live/door.js";
 import { nameKey, nameOK, nameBad, groupName } from "./_names.js";
 
 const topCache = new Map(); /* the public top 50, kept a few seconds */
@@ -207,6 +208,7 @@ const API = {
 };
 
 export async function onRequest({ request, env }) {
+  if (/^\/api\/live\//.test(new URL(request.url).pathname)) return door(request, env, new URL(request.url).pathname, new URL(request.url).origin);
   const url = new URL(request.url), path = url.pathname.replace(/^\/api\/?/, ""), fn = Object.hasOwn(API, request.method + " " + path) && API[request.method + " " + path];
   try {
     if (!env.DB) throw new Err(503, "off"); if (!fn) throw new Err(404, "none");

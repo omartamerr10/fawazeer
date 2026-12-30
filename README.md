@@ -73,8 +73,7 @@ Optional, and off unless `site.config.json` has `"accounts": true`. The code is 
 
 Everyone plays on their own phone. The server is a second Cloudflare project, in `live/`: one Durable Object per room, which keeps the clock, the scores and the answers. It fits the free plan because a room sleeps between messages.
 
-- It deploys from this repo: Workers & Pages, `fawazeer-live`, root directory `live`, deploy command `npx wrangler deploy`.
-- `"live"` in `site.config.json` is its address. Empty means the button isn't shown.
-- A new domain for the game must be added to `ORIGINS` in `live/wrangler.toml`.
+- It deploys from this repo: Workers & Pages, `fawazeer-live`, root directory `live`, deploy command `npx wrangler deploy`. It has no public address: the game's Pages project reaches it through a Durable Object binding called `ROOM`, and players connect to `/api/live/` on the game's own site.
+- `"live": true` in `site.config.json` shows the button.
 - `live/grade.js` is copied from `index.html` by the build, so typed answers are judged the same way everywhere.
-- Test locally: `npx wrangler dev --var DEV:1` inside `live/`, with `"live": "http://localhost:8787"`.
+- Test locally: run `npx wrangler dev` inside `live/`, and `npx wrangler pages dev . --d1 DB=test --do ROOM=Room@fawazeer-live` in the main folder.

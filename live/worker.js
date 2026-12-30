@@ -5,12 +5,11 @@
 import { DurableObject } from "cloudflare:workers";
 import { shGrade } from "./grade.js";
 import { nameBad } from "../functions/api/_names.js";
+import { door } from "./door.js";
 
-const LETTERS = "ABCDEFGHJKLMNPRSTUVWXYZ", MAX = 40, IDLE = 30 * 6e4, READY = 3500, SHOW = 6000, GRACE = 700;
+const MAX = 40, IDLE = 30 * 6e4, READY = 3500, SHOW = 6000, GRACE = 700;
 const rand = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
-const hex = n => [...crypto.getRandomValues(new Uint8Array(n))].map(x => x.toString(16).padStart(2, "0")).join("");
 const str = (v, n) => typeof v === "string" ? v.replace(/[\u0000-\u0009\u000b-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, "").trim().slice(0, n) : "";
-const okOrigin = (req, env) => { const o = req.headers.get("origin") || ""; return env.ORIGINS.split(" ").includes(o) || !!env.DEV && /^http:\/\/localhost:\d+$/.test(o) ? o : ""; };
 
 /* What the host's phone sends, checked and cut to size. Kinds: "t" type the answer, "c" pick a choice. */
 function cleanQs(list) {
@@ -135,20 +134,5 @@ export class Room extends DurableObject {
   async webSocketError(ws) { return this.webSocketClose(ws); }
 }
 
-const made = new Map();
-export default {
-  async fetch(req, env) {
-    const url = new URL(req.url), o = okOrigin(req, env), head = { "access-control-allow-origin": o || "null", vary: "origin", "cache-control": "no-store", "content-type": "application/json" };
-    if (!o) return new Response('{"error":"origin"}', { status: 403, headers: head });
-    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...head, "access-control-allow-methods": "POST", "access-control-max-age": "86400" } });
-    if (req.method === "POST" && url.pathname === "/new") {
-      const ip = req.headers.get("cf-connecting-ip") || "", now = Date.now(), m = made.get(ip) || { t: now, n: 0 }; if (now - m.t > 6e5) { m.t = now; m.n = 0; } m.n++; if (made.size > 5000) made.clear(); made.set(ip, m); if (m.n > 60) return new Response('{"error":"slow"}', { status: 429, headers: head });
-      const lang = url.searchParams.get("lang") === "en" ? "en" : "ar", key = hex(16);
-      for (let i = 0; i < 6; i++) { const code = Array.from({ length: 4 }, () => LETTERS[rand(LETTERS.length)]).join(""); if (nameBad(code)) continue; if (await env.ROOM.get(env.ROOM.idFromName(code)).create(key, lang)) return new Response(JSON.stringify({ code, key }), { headers: head }); }
-      return new Response('{"error":"busy"}', { status: 503, headers: head });
-    }
-    const r = url.pathname.match(/^\/r\/([A-Z]{4})$/);
-    if (r && req.headers.get("upgrade") === "websocket") return env.ROOM.get(env.ROOM.idFromName(r[1])).fetch(req);
-    return new Response('{"error":"none"}', { status: 404, headers: head });
-  }
-};
+/* The room has no address of its own. The game reaches it through functions/api, on the same site. In local tests this file answers directly. */
+export default { fetch: (req, env) => env.DEV ? door(req, env, new URL(req.url).pathname, req.headers.get("origin") || "") : new Response("Fawazeer live rooms", { status: 404 }) };

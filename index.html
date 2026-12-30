@@ -1589,8 +1589,8 @@ async function rankBox(){const b=$("#rankBox");if(!b||!ACC)return;const t=T();if
 $("#setup").addEventListener("click",e=>{if(e.target.closest("#lbBtn")){SFX.open();openBoard()}else if(e.target.closest("#meBtn")){SFX.open();ME?openMe():openAuth("up")}});
 
 /* ================= LIVE ROOMS ================= */
-/* Everyone on their own phone. The server (live/worker.js) keeps the clock, the scores and the answers; this side only draws what it is told. Off unless site.config.json has "live". */
-const LIVE=metaOf("fz-live"),liveOn=!!LIVE&&/^https?:$/.test(location.protocol);
+/* Everyone on their own phone. The server (live/worker.js) keeps the clock, the scores and the answers; this side only draws what it is told. Off unless site.config.json has "live": true. */
+const LIVE=metaOf("fz-live")?location.origin+"/api/live":"",liveOn=!!LIVE&&/^https?:$/.test(location.protocol);
 let LV=null;
 const ssGet=k=>{try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},ssSet=(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const EMO=["👏","😂","🔥","😱","💔","🤯"];
