@@ -1,5 +1,7 @@
 /* Copy for the text pages. {{play:...}}, {{link:...}} and {{clues:...}} are filled in by build.mjs. */
-const DATE = "24 December 2026", DATE_AR = "24 ديسمبر 2026";
+const DATE = "30 December 2026", DATE_AR = "30 ديسمبر 2026";
+/* The game keeps everything in local storage under keys that start with "fz". Two taps: ask, then delete. */
+const WIPE = `<script>{const b=document.getElementById("wipe");let sure=false;b.onclick=()=>{if(!sure){sure=true;b.textContent=b.dataset.ask;return}try{Object.keys(localStorage).filter(k=>k.startsWith("fz")).forEach(k=>localStorage.removeItem(k))}catch(e){}b.textContent=b.dataset.done;b.disabled=true}}</script>`;
 
 export const pages = (c) => {
 const contact = c.email ? `<a href="mailto:${c.email}"><bdi>${c.email}</bdi></a>` : null;
@@ -257,11 +259,13 @@ en: { title: "Privacy policy", desc: "What Fawazeer stores on your device, which
 <p>There are no accounts. Fawazeer doesn’t ask for your email or phone number. Names, scores and settings stay in your browser.</p>
 <h2>What is stored on your device</h2>
 <p>The game uses your browser’s local storage to remember your language, settings, player and team names, best scores, daily streak and which questions you’ve seen. It also saves a copy of the game so it works offline. This data isn’t sent to us. Clearing the site’s data in your browser deletes it.</p>
+<p><button class="btn" id="wipe" type="button" data-ask="Delete names, scores and streak from this device?" data-done="Deleted from this device.">Delete my data now</button></p>
+${WIPE}
 <h2>Other companies involved</h2>
 <ul>
 <li><strong>Hosting.</strong> The company that hosts the site receives your IP address and browser details, as every website’s host does, and may log them for security.</li>
 <li><strong>Google Fonts and jsDelivr.</strong> Fonts load from these services, which receive your IP address when they do.</li>${c.cloudflareAnalyticsToken ? `
-<li><strong>Cloudflare Web Analytics.</strong> This counts visits and page speed without cookies.</li>` : ""}
+<li><strong>Cloudflare Web Analytics.</strong> This counts visits, page speed, and how many games are started, finished and shared. It uses no cookies, and we can’t see who played or what they answered.</li>` : ""}
 </ul>
 <h2>Advertising</h2>
 <p>${c.adsensePublisherId ? "This site shows, or is being set up to show, ads from Google." : "Fawazeer doesn’t show ads today. We plan to add ads from Google AdSense to keep the game free. When we do, the following applies."}</p>
@@ -285,11 +289,13 @@ ar: { title: "سياسة الخصوصية", desc: "فوازير بتحفظ إي�
 <p>مفيش حسابات. فوازير مش بتطلب إيميلك ولا رقمك. الأسامي والنتايج والإعدادات بتفضل في المتصفح بتاعك.</p>
 <h2>إيه اللي بيتحفظ على جهازك</h2>
 <p>اللعبة بتستخدم التخزين المحلي في المتصفح عشان تفتكر اللغة والإعدادات وأسامي اللعيبة والفرق وأحسن نتايج وسلسلة فزورة اليوم والأسئلة اللي شفتها. وبتحفظ نسخة من اللعبة عشان تشتغل من غير نت. البيانات دي مش بتتبعت لينا، ولو مسحت بيانات الموقع من المتصفح بتتمسح.</p>
+<p><button class="btn" id="wipe" type="button" data-ask="نمسح الأسامي والنتايج والسلسلة من الجهاز ده؟" data-done="اتمسحت من الجهاز ده.">امسح بياناتي دلوقتي</button></p>
+${WIPE}
 <h2>شركات تانية</h2>
 <ul>
 <li><strong>الاستضافة.</strong> الشركة اللي مستضيفة الموقع بيوصلها عنوان IP وبيانات المتصفح، زي أي موقع، وممكن تسجلها للحماية.</li>
 <li><strong>Google Fonts وjsDelivr.</strong> الخطوط بتتحمل منهم، وساعتها بيوصلهم عنوان IP بتاعك.</li>${c.cloudflareAnalyticsToken ? `
-<li><strong>Cloudflare Web Analytics.</strong> بتعد الزيارات وسرعة الصفحات من غير كوكيز.</li>` : ""}
+<li><strong>Cloudflare Web Analytics.</strong> بتعد الزيارات وسرعة الصفحات، وكام لعبة بدأت وخلصت واتشاركت. من غير كوكيز، ومش بنعرف مين لعب ولا جاوب إيه.</li>` : ""}
 </ul>
 <h2>الإعلانات</h2>
 <p>${c.adsensePublisherId ? "الموقع بيعرض، أو بيتجهز إنه يعرض، إعلانات من Google." : "فوازير مفيهاش إعلانات دلوقتي. ناويين نضيف إعلانات Google AdSense عشان اللعبة تفضل ببلاش. لما ده يحصل، الكلام ده هيتطبق."}</p>

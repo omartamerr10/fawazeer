@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fawazeer · فوازير</title>
-<meta name="description" content="Fawazeer is a party trivia and puzzle game for friends on one screen, in Egyptian Arabic and English: Shout It Out, Solo, Quick Quiz, Board Battle, Rapid Fire, Hot Potato and a Daily 5.">
+<title>فوازير: لعبة أسئلة وألغاز للقعدات | Fawazeer party trivia game</title>
+<meta name="description" content="لعبة فوازير مصرية ببلاش للقعدات ولرمضان: أفلام من غير نقط، ألغاز، ومسابقات. Free party trivia and word puzzles for friends on one screen, in Egyptian Arabic and English.">
 <meta name="theme-color" content="#0b2266">
 <!-- build:head -->
 <link rel="canonical" href="https://fawazeer.pages.dev/">
@@ -26,6 +26,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://fawazeer.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Fawazeer","alternateName":"فوازير","url":"https://fawazeer.pages.dev/","image":"https://fawazeer.pages.dev/og.png","description":"Free party trivia and word puzzle game for friends sharing one screen, in Egyptian Arabic and English.","inLanguage":["ar-EG","en"],"applicationCategory":"GameApplication","operatingSystem":"Any","gamePlatform":"Web browser","genre":["Trivia","Puzzle","Party"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"author":{"@type":"Person","name":"Omar Tamer","url":"https://omartamerr10.github.io/"}}</script>
 <meta name="twitter:image" content="https://fawazeer.pages.dev/og.png">
 <meta name="claude:search" content="Fawazeer is a party trivia and puzzle game for friends sharing one screen, in English and Egyptian Arabic. Modes: Shout It Out (big puzzle clues: No Vowels, Gibberish, dotless Arabic, shout the answer), Solo (pick any category or mix several; type, flip cards or tap), Quick Quiz, Board Battle (Jeopardy-style with lifelines), Rapid Fire and Hot Potato, plus a Daily 5 with a shareable result and streak. Almost 10,000 questions and puzzles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -697,7 +698,11 @@ $("#opts").addEventListener("change",e=>{if(e.target.id==="endlessCb"){endless=e
 $("#langBtn").onclick=()=>{LANG=LANG==="ar"?"en":"ar";save("fz2-lang",LANG);applyLang();resetForLang();renderSetup();SFX.up()};
 $("#homeBtn").onclick=goHome;
 function goHome(){closeOv();shStop();SH=null;FC=null;SQ=null;stopTimer();potatoStop();rfStop();QZ=null;$("#board").hidden=true;$("#setup").hidden=false;$("#homeBtn").hidden=true;$("#undoBtn").hidden=true;$("#langBtn").hidden=false;renderSetup()}
-function inGame(){$("#setup").hidden=true;$("#homeBtn").hidden=false;$("#langBtn").hidden=true}
+/* Counting: each step opens a tiny empty page (c/…) that holds only the visitor counter, so Cloudflare lists starts, finishes, shares and traffic sources as pages. No names, no ids. */
+const CSRC={tt:"tiktok",ig:"instagram",wa:"whatsapp",yt:"youtube",fb:"facebook",s:"shared-result"};
+function count(n){try{if(location.host!=="fawazeer.pages.dev"||!navigator.onLine||window.top!==window.self)return;const f=document.createElement("iframe");f.src="/c/"+n;f.title="";f.tabIndex=-1;f.setAttribute("aria-hidden","true");f.style.cssText="position:absolute;width:1px;height:1px;left:-9px;top:0;border:0;opacity:0;pointer-events:none";document.body.append(f);setTimeout(()=>f.remove(),20000)}catch(e){}}
+{const f=CSRC[QP.get("f")];if(f)addEventListener("load",()=>count("from-"+f))}
+function inGame(){count("start-"+(SH?(SH.daily?"daily":SH.solo?"solo":SHO.game==="gb"?"gib":"shout"):FC||SQ?"solo":MODE));$("#setup").hidden=true;$("#homeBtn").hidden=false;$("#langBtn").hidden=true}
 function howThen(fn){const t=T();if(load("fz3-how-"+MODE))return fn();
   openOv(`<div class="big">${esc(t.how)}</div><div class="win" style="--tw:var(--ink);font-size:clamp(26px,4.4vw,40px)">${esc(t.modes[MODE][0])}</div><ol class="howl">${t.HOW[MODE].map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ol><div class="acts"><button class="btn" id="howGo" style="min-height:60px;font-size:22px;padding-inline:40px">${esc(t.gotIt)}</button></div>`);
   $("#howGo").onclick=()=>{save("fz3-how-"+MODE,1);closeOv();fn()}}
@@ -878,6 +883,7 @@ function finalReveal(){const T_=T();snap();
     endScreen(S.teams.map(t=>({n:t.n,c:t.c,s:t.s})),()=>{closeOv();boardNew(names,shuf(builtIn().map(p=>p.id)).slice(0,n))})};
 }
 function endScreen(list,rematch,unit){
+  count("finish-party");
   const T_=T(),o=list.slice().sort((x,y)=>y.s-x.s),w=o[0],tie=o.length>1&&o[1].s===w.s;
   openOv(`<div class="big" style="margin-top:12px">${esc(T_.winnerIs)}</div><div class="win" style="--tw:${w.c}">${esc(tie?T_.tie:w.n)}</div>
   <div class="pod">${o.map((x,r)=>`<div style="--tc:${x.c}"><i>${r+1}</i><span>${esc(x.n)}</span><b>${x.s}${unit?" "+esc(unit):""}</b></div>`).join("")}</div>
@@ -1116,7 +1122,7 @@ function soloMix(){const t=T(),sel=solSel(),tiles=soloTiles().filter(x=>sel.incl
   if(k0.kind==="q")return soloGo({kind:"q",id:"mix",ids:tiles.flatMap(x=>x.ids),n:t.mixName,key});
   soloGo({kind:k0.kind,game:k0.game,cat:"all",cats:tiles.map(x=>x.cat),n:t.mixName,key})}
 function soloGo(x){if(!x)return;SFX.open();howThen(()=>x.kind==="t"?shStart([],{game:x.game,cat:x.cat,cats:x.cats,key:x.key,name:x.n,lvl:0,solo:true}):x.kind==="f"?fcStart(x):sqStart(x))}
-function soloEnd(r){const T_=T(),prev=bestOf(r.key),nb=r.score>prev;if(nb){const B=load("fz4-best-"+LANG)||{};B[r.key]=r.score;save("fz4-best-"+LANG,B)}
+function soloEnd(r){count("finish-solo");const T_=T(),prev=bestOf(r.key),nb=r.score>prev;if(nb){const B=load("fz4-best-"+LANG)||{};B[r.key]=r.score;save("fz4-best-"+LANG,B)}
   openOv(`<div class="big" style="margin-top:12px">${esc(T_.yourScore)}</div><div class="win" style="--tw:var(--gold)">${r.score} ${esc(r.unit||T_.pts)}</div><p class="evd">${esc(T_.solved(r.got,r.n))}</p><p class="evd" style="color:${nb&&prev?"var(--ok)":"var(--dim)"};font-weight:700">${esc(nb&&prev?T_.newBest:T_.best(Math.max(r.score,prev)))}</p>
   <div class="acts"><button class="btn" id="again">${esc(T_.playAgain)}</button><button class="btn ok" id="soShare">${esc(T_.share)}</button><button class="btn ghost" id="newg">${esc(T_.newSetup)}</button></div>`);
   SFX.fan();if(r.got)confetti(nb?260:120);$("#again").onclick=r.again;$("#newg").onclick=goHome;$("#soShare").onclick=()=>shareText(T_.shareSolo(r.score,r.name||""))}
@@ -1178,11 +1184,11 @@ function dailyResult(fresh){const t=T(),D=dState(),S_=dStats(),sc=D.res.reduce((
   <div class="dmeta"><span class="tag" style="color:var(--gold)">${esc(t.streakN(S_.streak||1))}</span><span class="tag" id="dNext">${esc(t.nextIn(untilMidnight()))}</span></div>
   <div class="rows" style="margin-top:14px">${list.map((q,i)=>`<div class="row" style="--tc:var(--line)"><span>${["⬛","🟧","🟨","🟩"][D.res[i]||0]} <b dir="auto">${esc(q.a)}</b><br><span class="small" dir="auto" style="white-space:pre-line">${esc(clueOfQ(q))}</span></span></div>`).join("")}</div>
   <div class="acts"><button class="btn ok" id="dShare">${ICON("share").replace("<svg",'<svg style="width:20px;height:20px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:2"')} ${esc(t.share)}</button><button class="btn ghost" id="dHome">${esc(t.newSetup)}</button></div>`);
-  if(fresh){SFX.fan();confetti(sc>=12?260:sc>=7?140:60)}
+  if(fresh){count("finish-daily");SFX.fan();confetti(sc>=12?260:sc>=7?140:60)}
   clearInterval(dTick);dTick=setInterval(()=>{const e=$("#dNext");if(!e)return clearInterval(dTick);e.textContent=t.nextIn(untilMidnight())},1000);
   $("#drX").onclick=goHome;$("#dHome").onclick=goHome;$("#dShare").onclick=()=>shareText(ramDay()?`${LANG==="ar"?"فوازير":"Fawazeer"} · ${t.ramT(ramDay())} · ${sc}/15\n${g}${SPON?"\n"+t.by(SPON.name):""}`:t.shareDaily(n,sc,g,S_.streak))}
-const siteURL=()=>/^https?:/.test(location.protocol)&&!/claude|localhost/.test(location.host)?location.origin+location.pathname+(LANG==="ar"?"?lang=ar":""):"https://fawazeer.pages.dev/";
-async function shareText(txt){const full=txt+"\n"+siteURL();try{if(navigator.share){await navigator.share({text:full});return}}catch(e){if(e&&e.name==="AbortError")return}
+const siteURL=()=>/^https?:/.test(location.protocol)&&!/claude|localhost/.test(location.host)?location.origin+location.pathname+(LANG==="ar"?"?lang=ar&f=s":"?f=s"):"https://fawazeer.pages.dev/?f=s";
+async function shareText(txt){count("share");const full=txt+"\n"+siteURL();try{if(navigator.share){await navigator.share({text:full});return}}catch(e){if(e&&e.name==="AbortError")return}
   try{await navigator.clipboard.writeText(full);toast(T().copied)}catch(e){toast(full)}}
 
 /* ================= HAPTICS ================= */

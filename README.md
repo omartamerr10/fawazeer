@@ -37,3 +37,11 @@ Links can open a language and a game: `?lang=ar&mode=gib`. Modes: `shout`, `gib`
 The game changes its look for Christmas (1 Dec to 7 Jan) and Ramadan (from 3 days before `ramadanStart`, for 30 days). In Ramadan the last puzzle of the Arabic daily game is an original riddle from `q-ramadan.js`, one per day. Preview with `?season=ramadan` or `?season=xmas`.
 
 In `site.config.json`, change `ramadanStart` if the moon sighting moves the date, and fill in `sponsor` (`name`, `url`) to show "sponsored by" on the Ramadan daily game and in shared results. Then run `node tools/build.mjs`.
+
+## Counting plays
+
+`index.html` opens a tiny empty page under `c/` for each step (start, finish, share, where the visit came from). Each page holds only the Cloudflare counter, so the numbers show in Cloudflare under Web Analytics, in the list of pages. `tools/build.mjs` makes these pages.
+
+Short links for bios: `/tt` TikTok, `/ig` Instagram, `/wa` WhatsApp, `/yt` YouTube, `/fb` Facebook. Each opens the game in Arabic and counts where the visitor came from.
+
+The text file with the long name in the root is the IndexNow key, which tells Bing about new pages. Keep it.

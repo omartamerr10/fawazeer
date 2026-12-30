@@ -81,6 +81,13 @@ ${beacon}</body>
 `);
 }
 
+/* Counter pages: one empty page per step, holding only the visitor counter. index.html opens them out of sight, and the clinic demo uses the clinic-* ones. */
+const steps = [..."shout gib solo quiz board rapid potato daily".split(" ").map(m => "start-" + m), "finish-party", "finish-solo", "finish-daily", "share", ..."tiktok instagram whatsapp youtube facebook shared-result".split(" ").map(m => "from-" + m), "clinic-open", "clinic-roof", "clinic-book", "clinic-owner"];
+fs.rmSync(path.join(root, "c"), { recursive: true, force: true });
+if (beacon) for (const s of steps) write(`c/${s}.html`, `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>${s}</title>${beacon.trim()}</head><body></body></html>\n`);
+/* Short links for bios and messages: /tt, /ig, /wa, /yt, /fb. */
+write("_redirects", ["tt", "ig", "wa", "yt", "fb"].map(k => `/${k} /?lang=ar&f=${k} 302`).join("\n") + "\n");
+
 write("404.html", `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | Fawazeer</title>${FONTS}<link rel="stylesheet" href="${cfg.url}site.css"></head>
 <body><main class="wrap"><h1>This page isn’t here</h1><p lang="ar" dir="rtl">الصفحة دي مش موجودة.</p><p><a class="btn" href="${cfg.url}">Play Fawazeer · العب فوازير</a></p></main></body></html>
