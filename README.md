@@ -68,3 +68,13 @@ Optional, and off unless `site.config.json` has `"accounts": true`. The code is 
 
 - Email: `RESEND_KEY` (or `BREVO_KEY`) and `MAIL_FROM`, such as `Fawazeer <login@your-domain>`. `MAIL_MAX` is the most codes sent in a day (95 if not set).
 - Google: `GOOGLE_ID` and `GOOGLE_SECRET` from an OAuth web client whose redirect address is `https://fawazeer.pages.dev/api/google-done`.
+
+## Live rooms
+
+Everyone plays on their own phone. The server is a second Cloudflare project, in `live/`: one Durable Object per room, which keeps the clock, the scores and the answers. It fits the free plan because a room sleeps between messages.
+
+- It deploys from this repo: Workers & Pages, `fawazeer-live`, root directory `live`, deploy command `npx wrangler deploy`.
+- `"live"` in `site.config.json` is its address. Empty means the button isn't shown.
+- A new domain for the game must be added to `ORIGINS` in `live/wrangler.toml`.
+- `live/grade.js` is copied from `index.html` by the build, so typed answers are judged the same way everywhere.
+- Test locally: `npx wrangler dev --var DEV:1` inside `live/`, with `"live": "http://localhost:8787"`.

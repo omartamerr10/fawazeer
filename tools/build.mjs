@@ -80,7 +80,7 @@ ${beacon}</body>
 }
 
 /* Counter pages: one empty page per step, holding only the visitor counter. index.html opens them out of sight, and the clinic demo uses the clinic-* ones. */
-const steps = [..."shout gib solo quiz board rapid potato daily".split(" ").map(m => "start-" + m), "start-past-day", "finish-party", "finish-solo", "finish-daily", "share", "picture", "challenge-sent", "challenge-open", "reminder", "install", "signup", "board", "group-new", "group-join", ..."tiktok instagram whatsapp youtube facebook shared-result".split(" ").map(m => "from-" + m), "clinic-open", "clinic-roof", "clinic-book", "clinic-owner"];
+const steps = [..."shout gib solo quiz board rapid potato daily".split(" ").map(m => "start-" + m), "start-past-day", "finish-party", "finish-solo", "finish-daily", "share", "picture", "challenge-sent", "challenge-open", "reminder", "install", "start-live", "live-join", "finish-live", "signup", "board", "group-new", "group-join", ..."tiktok instagram whatsapp youtube facebook shared-result".split(" ").map(m => "from-" + m), "clinic-open", "clinic-roof", "clinic-book", "clinic-owner"];
 fs.rmSync(path.join(root, "c"), { recursive: true, force: true });
 if (beacon) for (const s of steps) write(`c/${s}.html`, `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>${s}</title>${beacon.trim()}</head><body></body></html>\n`);
 /* Short links for bios and messages: /tt, /ig, /wa, /yt, /fb. */
@@ -109,6 +109,8 @@ else fs.rmSync(path.join(root, "ads.txt"), { force: true });
 
 /* index.html: site address, ids and footer links. */
 let html = read("index.html");
+/* The live server checks typed answers with the same code as the page, copied from it here so the two can't drift apart. */
+{ const i = html.indexOf("function nrm(x)"), j = html.indexOf("const shMatch="); if (i < 0 || j < i) throw new Error("answer check not found"); write("live/grade.js", "/* Copied from index.html by tools/build.mjs. Don't edit here. */\n" + html.slice(i, j).trimEnd() + "\nexport { shGrade };\n"); }
 /* How many questions there are in both languages. A page only loads one language, so it can't count them itself. */
 const files = Object.assign({}, JSON.parse(html.match(/window\.FZFILES=(\{.*?\});/)[1].replace(/(en|ar):/g, '"$1":')));
 const total = Object.entries(files).reduce((n, [l, fs_]) => {
@@ -123,7 +125,7 @@ const total = Object.entries(files).reduce((n, [l, fs_]) => {
 const old = html.match(/<meta property="og:url" content="([^"]+)">/)[1];
 html = html.replaceAll(old, cfg.url);
 const block = (name, inner) => { const a = `<!-- build:${name} -->`, z = `<!-- /build:${name} -->`, i = html.indexOf(a), j = html.indexOf(z); if (i < 0 || j < 0) throw new Error("missing marker " + name); html = html.slice(0, i + a.length) + "\n" + inner + html.slice(j); };
-block("head", `<link rel="canonical" href="${cfg.url}">\n<meta name="fz-ramadan" content="${cfg.ramadanStart}">\n<meta name="fz-total" content="${total}">\n${cfg.accounts ? `<meta name="fz-accounts" content="1">\n${cfg.signin ? `<meta name="fz-ways" content="${cfg.signin}">\n` : ""}` : ""}${cfg.sponsor && cfg.sponsor.name ? `<meta name="fz-sponsor" content="${esc(JSON.stringify(cfg.sponsor))}">\n` : ""}${adsMeta}`);
+block("head", `<link rel="canonical" href="${cfg.url}">\n<meta name="fz-ramadan" content="${cfg.ramadanStart}">\n<meta name="fz-total" content="${total}">\n${cfg.live ? `<meta name="fz-live" content="${cfg.live}">\n` : ""}${cfg.accounts ? `<meta name="fz-accounts" content="1">\n${cfg.signin ? `<meta name="fz-ways" content="${cfg.signin}">\n` : ""}` : ""}${cfg.sponsor && cfg.sponsor.name ? `<meta name="fz-sponsor" content="${esc(JSON.stringify(cfg.sponsor))}">\n` : ""}${adsMeta}`);
 block("links", ["en", "ar"].map(l => `<nav lang="${l}">${all.map(x => `<a href="${rel(x, l)}">${x.nav[L[l]]}</a>`).join("")}<a href="${cfg.shebbakUrl}">${l === "ar" ? "شبّاك: خمّن الفيلم المصري" : "Shebbak: guess the Egyptian film"}</a></nav>\n`).join(""));
 block("foot", beacon);
 write("index.html", html);
