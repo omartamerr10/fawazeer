@@ -27,11 +27,21 @@
 <h1>Privacy policy</h1>
 <p>Last updated: 31 December 2026. Fawazeer is run by Omar Tamer in Cairo, Egypt.</p>
 <h2>In short</h2>
-<p>There are no accounts. Fawazeer doesn’t ask for your email or phone number. Names, scores and settings stay in your browser.</p>
+<p>You can play everything without an account. Fawazeer never asks for your email, phone number or real name. Without an account, names, scores and settings stay in your browser.</p>
 <h2>What is stored on your device</h2>
-<p>The game uses your browser’s local storage to remember your language, settings, player and team names, best scores, daily streak and which questions you’ve seen. It also saves a copy of the game so it works offline. This data isn’t sent to us. Clearing the site’s data in your browser deletes it.</p>
+<p>The game uses your browser’s local storage to remember your language, settings, player and team names, best scores, daily streak and which questions you’ve seen. It also saves a copy of the game so it works offline. Without an account, this data isn’t sent to us. Clearing the site’s data in your browser deletes it.</p>
 <p><button class="btn" id="wipe" type="button" data-ask="Delete names, scores and streak from this device?" data-done="Deleted from this device.">Delete my data now</button></p>
 <script>{const b=document.getElementById("wipe");let sure=false;b.onclick=()=>{if(!sure){sure=true;b.textContent=b.dataset.ask;return}try{Object.keys(localStorage).filter(k=>k.startsWith("fz")).forEach(k=>localStorage.removeItem(k));fetch("/api/logout",{method:"POST",headers:{"content-type":"application/json"},body:"{}"}).catch(()=>{})}catch(e){}b.textContent=b.dataset.done;b.disabled=true}}</script>
+<h2>If you create an account</h2>
+<p>An account is optional. We store, in a database hosted by Cloudflare:</p>
+<ul>
+<li>the player name you choose, and when the account was made</li>
+<li>scrambled versions of your password and recovery code, so we can check them but can’t read them</li>
+<li>your daily results and how long they took, your streak, your best scores, and the groups you are in</li>
+</ul>
+<p>Your player name and daily scores appear on the public leaderboard. Don’t use your full name. People in your groups can see whether you played. A cookie keeps you signed in for up to 180 days and does nothing else. To stop abuse, we count sign-up and sign-in attempts for a short time against a scrambled form of the IP address.</p>
+<p>To delete all of it, open My account in the game and choose Delete account. It is removed from the database right away. Cloudflare’s automatic backups expire within 30 days.</p>
+<p>Under 13? Ask a parent before you create an account.</p>
 <h2>Other companies involved</h2>
 <ul>
 <li><strong>Hosting.</strong> The company that hosts the site receives your IP address and browser details, as every website’s host does, and may log them for security.</li>

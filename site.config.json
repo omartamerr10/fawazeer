@@ -5,7 +5,7 @@
   "email": "",
   "adsensePublisherId": "",
   "cloudflareAnalyticsToken": "b65d9cf851fe44ee9ac57db5269fd5d2",
-  "accounts": false,
+  "accounts": true,
   "ramadanStart": "2027-02-08",
   "sponsor": { "name": "", "url": "" }
 }
