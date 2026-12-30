@@ -368,6 +368,13 @@ html.tv .card{width:min(1500px,96vw)}html.tv .ov{place-items:start center}@media
 .keep svg{width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ov.pic{z-index:45;padding-top:16px}.ov.pic .card{width:min(460px,100%);padding:20px 16px 16px}
 .pic img{display:block;margin:0 auto;height:min(62vh,620px);border-radius:16px;border:2px solid var(--line)}
+.bds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}@media(max-width:520px){.bds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bds button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border:0;border-radius:14px;background:none;color:var(--dim);font:inherit;font-size:13px;font-weight:600;line-height:1.25;cursor:pointer}
+.bds i,.bdnew i{font-style:normal;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--deep);border:3px dashed var(--line);font-size:26px;filter:grayscale(1);opacity:.55}.bds .on{color:var(--ink)}.bds .on i,.bdnew i{background:var(--gold);border:3px solid color-mix(in srgb,var(--gold) 60%,#fff);filter:none;opacity:1}
+.bds button[aria-pressed=true]{background:var(--deep)}.bdhow{min-height:1.6em;text-align:center;margin:8px 0 0}
+.bdnew{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;margin:14px 0 0;padding:12px;border-radius:16px;background:var(--deep)}.bdnew span{display:inline-flex;align-items:center;gap:10px;font-weight:700}.bdnew i{width:46px;height:46px;font-size:22px}.bdnew small{display:block;color:var(--dim);font-weight:400}
+.seg.wide.f4{display:grid;grid-template-columns:repeat(4,auto)}.seg.wide.f4 button{padding-inline:5px;font-size:clamp(12.5px,3.7vw,16px);white-space:nowrap;border-radius:99px;min-width:0}
+.champ{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:8px 14px;border-radius:14px;border:2px solid var(--gold);font-weight:700}.champ small{color:var(--dim);font-weight:400;display:block}.champ span{min-width:0;overflow:hidden;text-overflow:ellipsis}.champ strong{margin-inline-start:auto;font-family:"Lilita One",sans-serif;font-weight:400;font-size:22px;color:var(--gold)}
 .dst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 16px}
 .dst div{text-align:center;border-radius:14px;background:var(--deep);padding:10px 4px;font-size:13px;color:var(--dim)}
 .dst b{display:block;font-family:"Lilita One",sans-serif;font-weight:400;font-size:28px;line-height:1.15;color:var(--gold)}
@@ -536,8 +543,12 @@ en:{h1:"Game night, but make it a TV show.",lead:"Almost 10,000 questions on eve
  grpParty:"With friends",grpSolo:"On your own",offline:"No connection. Try again when you're online.",
  short:{shout:"Name with no vowels. First to shout it wins",gib:"Read nonsense out loud until it clicks",quiz:"Take turns, tap the answer",board:"Pick tiles, steal, dodge traps",rapid:"One minute per team",potato:"Answer before it blows",solo:"Any topic, beat your best"},
  autoTip:"No need to press Go. A right answer counts when you stop typing.",
- daysT:"Your days",daysD:"Days you missed, your streak and scores",dPlayed:"Played",dStreak:"Streak",dBest:"Longest",dAvg:"Average",dNone:"Play",dWeek:"Last 7 days",dList:"Catch up",dEmpty:"The first daily was yesterday's. Come back tomorrow for one to catch up on.",dNote:"Catching up doesn't change your streak.",
+ daysT:"Your days",daysD:"Your streak, badges and days you missed",dPlayed:"Played",dStreak:"Streak",dBest:"Longest",dAvg:"Average",dNone:"Play",dWeek:"Last 7 days",dList:"Catch up",dEmpty:"The first daily was yesterday's. Come back tomorrow for one to catch up on.",dNote:"Catching up doesn't change your streak.",
  saved:"We forgave one missed day. Your streak lives.",
+ bdT:"Badges",bdNew:"New badge",bdNews:n=>n+" new badges",bdN:(a,b)=>`${a} of ${b}`,bdTap:"Tap one to see how to get it.",
+ bd:{first:["First day","Finish one daily"],s3:["On a roll","Play 3 days in a row"],s7:["Full week","Play 7 days in a row"],s30:["Unstoppable","Play 30 days in a row"],d10:["Regular","Finish 10 dailies"],d50:["Part of the family","Finish 50 dailies"],perf:["Perfect","Score 15/15 in a daily"],perf5:["Show-off","Score 15/15 five times"],win:["Friendly fire","Beat a friend's challenge"],live:["Life of the party","Win a live room"],top:["Number one","Be first on the leaderboard after your daily"],ram:["Ramadan regular","Finish 20 Ramadan dailies"]},
+ beOn:"Notify me daily",beIs:h=>"Notifications: "+h,beT:"Daily notification",beH:"Pick your hour",beD:"One a day, only if you haven't played yet. It stops by itself if you ignore it 10 days in a row.",beGo:"Turn on",beSave:"Save",beOff:"Turn off",beOk:h=>"Done. See you at "+h,beOffOk:"Notifications are off",beNo:"Your browser is blocking notifications. Allow them for this site in its settings, then try again.",beErr:"Couldn't turn it on. Try again in a minute.",beIOS:"On iPhone, add the game to your home screen first, then open it from there.",
+ hr:h=>h>12?h-12+" pm":h+" am",lbRam:"Ramadan",lbHowR:"Points from all 30 days of Ramadan.",chD1:"Yesterday's winner",chW1:"Last week's winner",
  remind:"Remind me daily at 9 pm",install:"Add to home screen",installHow:"Tap your browser's Share button, then “Add to Home Screen”.",
  chT:"Challenge a friend",chD:"They get the same puzzles and see your score.",yourName:"Your name",chWA:"WhatsApp",chMore:"More apps",pic:"Picture for Stories",picSaved:"Picture saved. Share it from your photos.",
  chFrom:n=>"A challenge from "+n+"!",aFriend:"a friend",chScore:(a,b)=>`Score to beat: ${a} of ${b}.`,chSame:n=>`The same ${n} puzzles, in the same order.`,picHold:"Or press and hold the picture to save it.",save:"Save",chNew:"New round",chGo:"I'm in",chNo:"Not now",chOld:"This challenge is too old. Pick a game below.",you:"You",
@@ -591,8 +602,12 @@ ar:{h1:"سهرة الصحاب، بس على طريقة برامج المسابق
  grpParty:"مع الشلة",grpSolo:"لوحدك",offline:"مفيش نت. جرّب تاني لما النت يرجع.",
  short:{shout:"اسم من غير نقط. أسرع فريق يقوله يكسب",gib:"كلام إنجليزي بيتقري مصري",quiz:"كل فريق بدوره، دوسوا على الإجابة",board:"مربعات وخطف وفخاخ",rapid:"دقيقة واحدة لكل فريق",potato:"جاوب قبل ما تنفجر",solo:"أي موضوع، واكسر رقمك"},
  autoTip:"مش لازم تدوس يلا. الإجابة الصح بتتحسب لما تبطّل كتابة.",
- daysT:"أيامك",daysD:"أيام فاتتك، والسلسلة ونتايجك",dPlayed:"لعبت",dStreak:"السلسلة",dBest:"أطول سلسلة",dAvg:"المتوسط",dNone:"العب",dWeek:"آخر 7 أيام",dList:"الحق اللي فاتك",dEmpty:"لسه مفيش أيام فاتت. تعالى بكرة.",dNote:"اللي فات مش بيغيّر السلسلة.",
+ daysT:"أيامك",daysD:"السلسلة والأوسمة، وأيام فاتتك",dPlayed:"لعبت",dStreak:"السلسلة",dBest:"أطول سلسلة",dAvg:"المتوسط",dNone:"العب",dWeek:"آخر 7 أيام",dList:"الحق اللي فاتك",dEmpty:"لسه مفيش أيام فاتت. تعالى بكرة.",dNote:"اللي فات مش بيغيّر السلسلة.",
  saved:"سامحناك في يوم واحد. السلسلة لسه شغالة.",
+ bdT:"الأوسمة",bdNew:"وسام جديد",bdNews:n=>n===2?"وسامين جداد":n<=10?n+" أوسمة جديدة":n+" وسام جديد",bdN:(a,b)=>`${a} من ${b}`,bdTap:"دوس على أي وسام تعرف بيتاخد إزاي.",
+ bd:{first:["أول يوم","خلّص فزورة يوم واحد"],s3:["ماشي حلو","العب 3 أيام ورا بعض"],s7:["أسبوع كامل","العب 7 أيام ورا بعض"],s30:["محدش يوقفك","العب 30 يوم ورا بعض"],d10:["زبون دايم","خلّص 10 أيام"],d50:["من أهل البيت","خلّص 50 يوم"],perf:["العلامة الكاملة","هات 15/15 في يوم"],perf5:["ده عادي عنده","هات 15/15 خمس مرات"],win:["كسبت صاحبك","اكسب تحدي من واحد صاحبك"],live:["نجم القعدة","اكسب أوضة لايف"],top:["الأول","تبقى الأول في الترتيب بعد فزورة اليوم"],ram:["مسحراتي","خلّص 20 يوم من رمضان"]},
+ beOn:"ابعتلي إشعار كل يوم",beIs:h=>"الإشعار: "+h,beT:"إشعار كل يوم",beH:"الساعة كام؟",beD:"إشعار واحد في اليوم، وبس لو لسه ملعبتش. ولو سبته 10 أيام ورا بعض بيقف لوحده.",beGo:"شغّله",beSave:"احفظ",beOff:"اقفله",beOk:h=>"تمام. نشوفك "+h,beOffOk:"الإشعارات اتقفلت",beNo:"المتصفح مانع الإشعارات. اسمح بيها للموقع من الإعدادات وجرّب تاني.",beErr:"معرفناش نشغّله. جرّب كمان دقيقة.",beIOS:"على الأيفون، حط اللعبة على الشاشة الرئيسية الأول، وافتحها من هناك.",
+ hr:h=>h>12?h-12+(h>=18?" بالليل":" الضهر"):h+" الصبح",lbRam:"رمضان",lbHowR:"نقط الـ30 يوم بتوع رمضان.",chD1:"كسبان امبارح",chW1:"كسبان الأسبوع اللي فات",
  remind:"فكّرني كل يوم الساعة 9 بالليل",install:"حطها على الشاشة الرئيسية",installHow:"دوس على زرار المشاركة في المتصفح، وبعدين «إضافة إلى الشاشة الرئيسية».",
  chT:"تحدّي لصاحبك",chD:"هيلعب نفس الألغاز ويشوف نتيجتك.",yourName:"اسمك",chWA:"واتساب",chMore:"تطبيقات تانية",pic:"صورة للستوري",picSaved:"الصورة اتحفظت. شاركها من الصور عندك.",
  chFrom:n=>"تحدّي من "+n+"!",aFriend:"صاحبك",chScore:(a,b)=>`النتيجة اللي محتاج تعدّيها: ${a} من ${b}.`,chSame:n=>`نفس الـ${n} ألغاز بنفس الترتيب.`,picHold:"أو دوس مطوّلًا على الصورة واحفظها.",save:"احفظ",chNew:"جولة جديدة",chGo:"قبلت التحدّي",chNo:"مش دلوقتي",chOld:"التحدّي ده قديم. اختار لعبة من تحت.",you:"إنت",
@@ -856,7 +871,7 @@ $("#langBtn").onclick=async()=>{const l=LANG==="ar"?"en":"ar",b=$("#langBtn");b.
 $("#homeBtn").onclick=goHome;
 function goHome(){if(LV)liveStop();closeOv();shStop();SH=null;FC=null;SQ=null;stopTimer();potatoStop();rfStop();QZ=null;$("#board").hidden=true;$("#setup").hidden=false;$("#homeBtn").hidden=true;$("#undoBtn").hidden=true;$("#langBtn").hidden=false;renderSetup()}
 /* Counting: each step opens a tiny empty page (c/…) that holds only the visitor counter, so Cloudflare lists starts, finishes, shares and traffic sources as pages. No names, no ids. */
-const CSRC={tt:"tiktok",ig:"instagram",wa:"whatsapp",yt:"youtube",fb:"facebook",s:"shared-result"};
+const CSRC={n:"notification",tt:"tiktok",ig:"instagram",wa:"whatsapp",yt:"youtube",fb:"facebook",s:"shared-result"};
 function count(n){try{if(location.host!=="fawazeer.pages.dev"||!navigator.onLine||window.top!==window.self)return;const f=document.createElement("iframe");f.src="/c/"+n;f.title="";f.tabIndex=-1;f.setAttribute("aria-hidden","true");f.style.cssText="position:fixed;width:1px;height:1px;left:0;top:0;border:0;opacity:0;pointer-events:none";document.body.append(f);setTimeout(()=>f.remove(),20000)}catch(e){}}
 {const f=CSRC[QP.get("f")];if(f)addEventListener("load",()=>count("from-"+f))}
 function inGame(){count("start-"+(SH?(SH.daily?"daily":SH.solo?"solo":SHO.game==="gb"?"gib":"shout"):FC||SQ?"solo":MODE));$("#setup").hidden=true;$("#homeBtn").hidden=false;$("#langBtn").hidden=true}
@@ -1365,16 +1380,16 @@ function dailyRecord(pts){const D=dState();D.ms=(D.ms||0)+Math.round(performance
 function dailyFinish(){const D=dState(),vs=SH.vs;if(!D.done){D.done=true;save("fz4-daily-"+LANG,D);dKeep(dayNo(D.date),D.res);const S_=dStats(),gap=daysSince(S_.last);
     if(gap===1)S_.streak++;else if(canForgive(S_)){S_.streak++;S_.fz=D.date;setTimeout(()=>toast(T().saved),1200)}else if(gap)S_.streak=1;
     S_.max=Math.max(S_.max,S_.streak);S_.last=D.date;S_.played++;save("fz4-dstats-"+LANG,S_);if(ACC)save("fz7-pend-"+LANG,{day:dayNo(D.date),res:D.res.join(""),ms:D.ms||0})}
-  SH=null;dayResult({ds:D.date,res:D.res,vs,fresh:true})}
+  SH=null;dayResult({ds:D.date,res:D.res,vs,fresh:true});bellTouch(true)}
 /* Days gone by: same puzzles as that day, no effect on the streak. */
 function pastStart(ds,vs){shStop();const list=dailyList(ds);if(!list.length)return toast(T().needClues);SH=daySH(ds,list,{vs,res:[]});count("start-past-day");inGame();shQ()}
 function pastFinish(){const {ds,res,vs}=SH;dKeep(dayNoRaw(ds),res);SH=null;sync().catch(()=>{});dayResult({ds,res,vs,fresh:true})}
 let dTick=0;
-function dayResult({ds,res,vs,fresh}){const t=T(),now=ds===today(),sc=sum(res),g=dGrid(res),n=dayNoRaw(ds),list=dailyList(ds),ram=ramDayOn(ds),st=liveStreak(),v=vs&&sum(vs.res);
+function dayResult({ds,res,vs,fresh}){const t=T(),won=fresh&&vs&&sum(res)>sum(vs.res)&&chWon(),now=ds===today(),sc=sum(res),g=dGrid(res),n=dayNoRaw(ds),list=dailyList(ds),ram=ramDayOn(ds),st=liveStreak(),v=vs&&sum(vs.res);
   openOv(`<div class="qhead"><span class="tag g">${esc(dayTitle(ds))}</span>${SPON&&ram?`<a class="tag spon" href="${esc(SPON.url)}" target="_blank" rel="sponsored noopener">${esc(t.by(SPON.name))}</a>`:""}<button class="icon xbtn" id="drX" aria-label="${esc(t.cancel)}">×</button></div>
   ${vs?`<div class="big" style="margin-top:0">${esc(vsLine(vs,sc,v))}</div>${vsHTML(vs,sc,v,res)}`:`<div class="win" style="--tw:var(--ok)">${sc}/15</div><div class="dgrid">${g}</div>`}
   <div class="dmeta">${now?`${st>1?`<span class="tag" style="color:var(--gold)">${esc(t.streakN(st))}</span>`:""}<span class="tag" id="dNext">${esc(t.nextIn(untilMidnight()))}</span>`:`<span class="small">${esc(t.dNote)}</span>`}</div>
-  ${now&&ACC?`<div id="rankBox"></div>`:""}${shareBox(vs)}${now?keepHTML():""}
+  ${fresh?badgeNewHTML(badgesNew()):""}${now&&ACC?`<div id="rankBox"></div>`:""}${shareBox(vs)}${now?keepHTML():""}
   <div class="rows" style="margin-top:18px">${list.map((q,i)=>`<div class="row" style="--tc:var(--line)"><span>${["⬛","🟧","🟨","🟩"][res[i]||0]} <b dir="auto">${esc(q.a)}</b><br><span class="small" dir="auto" style="white-space:pre-line">${esc(clueOfQ(q))}</span></span></div>`).join("")}</div>
   <div class="acts"><button class="btn" id="dDays">${esc(t.dList)}</button><button class="btn ghost" id="dHome">${esc(t.newSetup)}</button></div>`);
   if(fresh){count("finish-daily");SFX.fan();if(sc)confetti(sc>=12?260:sc>=7?140:60)}
@@ -1383,17 +1398,52 @@ function dayResult({ds,res,vs,fresh}){const t=T(),now=ds===today(),sc=sum(res),g
   const head=ram?`${LANG==="ar"?"فوازير":"Fawazeer"} · ${t.ramT(ram)}: ${sc}/15`:t.sDaily(n,sc);
   shareWire({text:()=>vs?vsText(vs,sc,v):`${head}\n${g}${now&&st>1?"\n"+t.streakN(st):""}\n${t.sBeat}${SPON&&ram?"\n"+t.by(SPON.name):""}`,ch:me=>["1","d",LANG,n,res.join(""),"",me],
     pic:()=>({title:dayTitle(ds),big:sc+"/15",grid:res,sub:now&&st>1?t.streakN(st):"",puzzle:teaser(list),spon:SPON&&ram?t.by(SPON.name):""})})}
+const chWon=()=>{const B=load("fz4-best-"+LANG)||{};if(!B["!win"]){B["!win"]=1;save("fz4-best-"+LANG,B)}return true};
 /* Your days: streak, scores, and every day you can still catch up on. */
 function openDays(){goHome();const t=T(),H=dHist(),S_=dStats(),n0=dayNo(today()),all=Object.values(H).map(x=>sum([...x].map(Number))),L=LANG==="ar"?"ar-EG-u-nu-latn":"en-GB";
   const day=n=>new Date(dsOf(n)+"T12:00:00").toLocaleDateString(L,{weekday:"long",day:"numeric",month:"long"}),past=Array.from({length:Math.min(n0-1,90)},(_,i)=>n0-1-i);
   openOv(`<div class="qhead"><span class="tag g">${esc(t.daysT)}</span><button class="icon xbtn" id="dyX" aria-label="${esc(t.cancel)}">×</button></div>
   <div class="dst">${[[Math.max(S_.played,all.length),t.dPlayed],[liveStreak(),t.dStreak],[S_.max,t.dBest],[all.length?(sum(all)/all.length).toFixed(1).replace(".0",""):"0",t.dAvg]].map(([a,b])=>`<div><b>${a}</b>${esc(b)}</div>`).join("")}</div>
   <h3 class="sech">${esc(t.dWeek)}</h3><div class="wk">${Array.from({length:7},(_,i)=>n0-6+i).map(n=>{const x=H[n]&&sum([...H[n]].map(Number));return n<1?`<span style="opacity:.35"></span>`:`<span class="${H[n]?"p":""}${n===n0?" t":""}"${H[n]?` style="--k:${Math.round(x/15*100)}%"`:""}>${H[n]?x:n===n0?(LANG==="ar"?"؟":"?"):""}</span>`}).join("")}</div>
-  ${keepHTML()}
+  ${keepHTML()}${badgesHTML()}
   <h3 class="sech" style="margin-top:18px">${esc(t.dList)}</h3>${past.length?`<p class="small" style="margin:0 0 10px">${esc(t.dNote)}</p><div class="dl">${past.map(n=>`<button data-day="${n}"><span><b>${esc(dayTitle(dsOf(n)))}</b><small>${esc(day(n))}</small></span>${H[n]?`<i>${dGrid([...H[n]].map(Number))}</i>`:`<em>${esc(t.dNone)}</em>`}</button>`).join("")}</div>`:`<p class="evd">${esc(t.dEmpty)}</p>`}`);
-  keepWire();$("#dyX").onclick=goHome;
+  keepWire();badgesWire();$("#dyX").onclick=goHome;
   card.onclick=e=>{const b=e.target.closest("[data-day]");if(!b)return;card.onclick=null;const n=+b.dataset.day,ds=dsOf(n);SFX.open();H[n]?dayResult({ds,res:[...H[n]].map(Number)}):pastStart(ds)}}
 {const D=load("fz4-daily-"+LANG);if(D&&D.done&&D.res)dKeep(dayNo(D.date),D.res)}
+
+/* ================= BADGES ================= */
+/* Worked out from what is already kept (days, streak, bests), so an account brings them along. The ones that need a moment to remember are flags inside the bests: "!win", "!live", "!top". */
+const both=k=>["ar","en"].map(l=>load(k+l)||{});
+const BADGES=[["first","🌱"],["s3","🔥"],["s7","📅"],["s30","🚀"],["d10","☕"],["d50","🏠"],["perf","💯"],["perf5","😎"],["win","⚔️"],["live","🎤"],["top","👑"],["ram","🌙"]];
+function badgesOn(){const H=both("fz6-days-"),S=both("fz4-dstats-"),B=both("fz4-best-"),most=f=>Math.max(...f),streak=most(S.map(x=>x.max||0)),n=most(H.map((h,i)=>Math.max(Object.keys(h).length,S[i].played||0))),perf=H.reduce((a,h)=>a+Object.values(h).filter(x=>x==="33333").length,0),f=k=>B.some(b=>b[k]),r0=dayNoRaw(new Date(RAM0).toISOString().slice(0,10)),ram=most(H.map(h=>Object.keys(h).filter(d=>d>=r0&&d<r0+30).length));
+  const ok={first:n>=1,s3:streak>=3,s7:streak>=7,s30:streak>=30,d10:n>=10,d50:n>=50,perf:perf>=1,perf5:perf>=5,win:f("!win"),live:f("!live"),top:f("!top"),ram:ram>=20};return new Set(BADGES.map(b=>b[0]).filter(k=>ok[k]))}
+function badgeFlag(k){const B=load("fz4-best-"+LANG)||{};if(B[k])return;B[k]=1;save("fz4-best-"+LANG,B);sync().catch(()=>{});const N=badgesNew();if(N.length)setTimeout(()=>{SFX.up();toast(T().bdNew+": "+T().bd[N[0]][0])},1300)}
+/* Badges earned since the last look. Each is announced once per phone. */
+function badgesNew(){const seen=load("fz9-bdg")||[],N=[...badgesOn()].filter(k=>!seen.includes(k));if(N.length)save("fz9-bdg",[...seen,...N]);return N}
+const badgeIcon=k=>BADGES.find(b=>b[0]===k)[1];
+const badgeNewHTML=N=>{const t=T();return !N.length?"":N.length>3?`<div class="bdnew"><span>${N.slice(0,5).map(k=>`<i>${badgeIcon(k)}</i>`).join("")}</span><span>${esc(t.bdNews(N.length))}</span></div>`:`<div class="bdnew">${N.map(k=>`<span><i>${badgeIcon(k)}</i><span style="display:block"><small>${esc(t.bdNew)}</small>${esc(t.bd[k][0])}</span></span>`).join("")}</div>`};
+const badgesHTML=()=>{const t=T(),on=badgesOn();return `<h3 class="sech" style="margin-top:18px">${esc(t.bdT)} <span class="small">${esc(t.bdN(on.size,BADGES.length))}</span></h3><div class="bds" id="bds">${BADGES.map(([k,e])=>`<button data-b="${k}" class="${on.has(k)?"on":""}" aria-pressed="false"><i aria-hidden="true">${e}</i>${esc(t.bd[k][0])}</button>`).join("")}</div><p class="small bdhow" id="bdHow" role="status">${esc(t.bdTap)}</p>`};
+const badgesWire=()=>{$("#bds").onclick=e=>{const b=e.target.closest("[data-b]");if(!b)return;e.stopPropagation();for(const x of $("#bds").children)x.setAttribute("aria-pressed",x===b);$("#bdHow").textContent=(b.classList.contains("on")?"✓ ":"")+T().bd[b.dataset.b][1];SFX.tick()}};
+
+/* ================= DAILY NOTIFICATION ================= */
+/* The server only knows when to ring (live/bell.js). What it says is written on the phone by sw.js, from the note kept in the "fz-bell" cache. */
+const HOURS=[10,14,18,21];
+const bellCan=()=>!!LIVE&&"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window&&!inApp;
+const bell=()=>{const b=load("fz9-bell");return b&&bellCan()&&Notification.permission==="granted"?b:null};
+async function bellNote(){const b=load("fz9-bell"),S=dStats(),c=await caches.open("fz-bell");await c.put("/note",new Response(JSON.stringify({lang:LANG,streak:liveStreak(),last:S.last,hour:b&&b.hour})))}
+async function bellSend(hour){const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+  if(!sub){const {key}=await fetch("/api/bell").then(r=>{if(!r.ok)throw 0;return r.json()});sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(key.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))})}
+  await bellNote();const r=await fetch("/api/bell",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({ep:sub.endpoint,hour,lang:LANG,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,played:dStats().last})});
+  if(!r.ok)throw 0;save("fz9-bell",{hour,day:today()})}
+async function bellStop(){save("fz9-bell",null);try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await fetch("/api/bell",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({ep:sub.endpoint,off:true})}).catch(()=>{});await sub.unsubscribe()}}catch(e){}}
+/* Once a day at most, or after a finished daily: says "still here", and "played" so today's one is skipped. */
+const bellTouch=force=>{const b=bell();if(b&&(force||b.day!==today()))bellSend(b.hour).catch(()=>{})};
+addEventListener("load",()=>setTimeout(bellTouch,4000));
+function openBell(){const t=T(),on=bell();let h=on?on.hour:21;const seg=()=>HOURS.map(x=>`<button data-h="${x}" aria-pressed="${x===h}">${esc(t.hr(x))}</button>`).join("");
+  goHome();openOv(`${xhead(t.beT)}<div class="big" style="font-size:32px;margin-top:0">${esc(t.beH)}</div><div class="seg wide" id="beH">${seg()}</div><p class="evd" style="font-size:16px;margin-top:14px">${esc(t.beD)}</p><p class="aerr" id="beE" role="alert"></p><div class="acts"><button class="btn ok" id="beGo">${esc(on?t.beSave:t.beGo)}</button>${on?`<button class="btn ghost" id="beNo">${esc(t.beOff)}</button>`:""}</div>`);
+  $("#aX").onclick=goHome;$("#beH").onclick=e=>{const b=e.target.closest("[data-h]");if(!b)return;h=+b.dataset.h;SFX.tick();$("#beH").innerHTML=seg()};
+  if(on)$("#beNo").onclick=async()=>{$("#beNo").disabled=true;await bellStop();goHome();toast(t.beOffOk)};
+  $("#beGo").onclick=async()=>{const g=$("#beGo"),er=$("#beE");er.textContent="";g.disabled=true;try{if(await Notification.requestPermission()!=="granted"){er.textContent=t.beNo;return}await bellSend(h);if(!on)count("bell");goHome();toast(t.beOk(t.hr(h)))}catch(e){er.textContent=t.beErr}finally{g.disabled=false}}}
 
 /* ================= COME BACK ================= */
 let instEv=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e});
@@ -1401,8 +1451,8 @@ const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.use
 const isApp=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 /* iPhones open a calendar file. Everything else opens a filled-in Google Calendar event. Nothing is sent until the player saves it. */
 const remURL=()=>{if(isIOS)return `remind-${LANG}.ics`;const d=today().replace(/-/g,""),t=T();return "https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:(LANG==="ar"?"فوازير · ":"Fawazeer · ")+t.dailyT,details:"https://fawazeer.pages.dev/?lang="+LANG,dates:d+"T210000/"+d+"T211000",recur:"RRULE:FREQ=DAILY"})};
-function keepHTML(){const t=T();return `<div class="keep"><a href="${esc(remURL())}" target="_blank" rel="noopener" id="kRem">${ICON("bell")}${esc(t.remind)}</a>${!isApp()&&(instEv||isIOS)?`<button id="kIns">${ICON("home")}${esc(t.install)}</button>`:""}</div>`}
-function keepWire(){const a=$("#kRem"),b=$("#kIns");if(a)a.onclick=()=>count("reminder");
+function keepHTML(){const t=T();const on=bell();return `<div class="keep">${bellCan()?`<button id="kBell">${ICON("bell")}${esc(on?t.beIs(t.hr(on.hour)):t.beOn)}</button>`:`<a href="${esc(remURL())}" target="_blank" rel="noopener" id="kRem">${ICON("bell")}${esc(t.remind)}</a>`}${!isApp()&&(instEv||isIOS)?`<button id="kIns">${ICON("home")}${esc(t.install)}</button>`:""}</div>`}
+function keepWire(){const a=$("#kRem"),b=$("#kIns");if(a)a.onclick=()=>count("reminder");if($("#kBell"))$("#kBell").onclick=e=>{e.stopPropagation();SFX.open();openBell()};
   if(b)b.onclick=async()=>{if(!instEv)return toast(T().installHow);instEv.prompt();try{const c=await instEv.userChoice;if(c.outcome==="accepted"){count("install");b.remove()}}catch(e){}instEv=null}}
 
 /* ================= SHARE ================= */
@@ -1487,7 +1537,7 @@ async function sync(l=LANG){if(!ACC||!ME)return null;while(syncing)await syncing
   syncing=api("POST","sync",{lang:l,days,stats:load("fz4-dstats-"+l)||{},best:load("fz4-best-"+l)||{},...(pend?{today:pend}:{})});
   try{const r=await syncing;for(const n in days)sent[n]=1;save("fz7-sent-"+l,sent);save("fz7-pend-"+l,null);return r}finally{syncing=null}}
 async function signedIn(j){setMe(j);for(const l of ["ar","en"])save("fz7-sent-"+l,null);if(j.ar)takeRemote(j);for(const l of ["ar","en"])if(l===LANG||load("fz6-days-"+l)||load("fz4-best-"+l))try{await sync(l)}catch(e){}renderSetup()}
-function forgetLocal(){ME=null;for(const k of ["fz7-me","fz6-name","fz7-next"])save(k,null);for(const l of ["ar","en"])for(const k of ["fz4-daily-","fz4-dstats-","fz6-days-","fz4-best-","fz6-mine-","fz7-sent-","fz7-pend-"])try{localStorage.removeItem(k+l)}catch(e){}}
+function forgetLocal(){ME=null;for(const k of ["fz7-me","fz6-name","fz7-next","fz9-bdg"])save(k,null);for(const l of ["ar","en"])for(const k of ["fz4-daily-","fz4-dstats-","fz6-days-","fz4-best-","fz6-mine-","fz7-sent-","fz7-pend-"])try{localStorage.removeItem(k+l)}catch(e){}}
 if(ME)addEventListener("load",()=>{for(const l of ["ar","en"])if(load("fz7-pend-"+l))sync(l).catch(()=>{})});
 const xhead=t=>`<div class="qhead"><span class="tag g">${esc(t)}</span><button class="icon xbtn" id="aX" aria-label="${esc(T().cancel)}">×</button></div>`;
 const accRow=()=>{const t=T();return ACC?`<div class="two"><button id="lbBtn">${ICON("cup")}${esc(t.lbT)}</button><button id="meBtn">${ICON("user")}<span dir="auto">${esc(ME?ME.name:t.aShort)}</span></button></div>`:""};
@@ -1558,16 +1608,18 @@ function openMe(){if(!ME)return openAuth("up");const t=T(),S_=dStats(),n=Object.
 /* ================= LEADERBOARD ================= */
 const mss=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 let LB={p:"d",g:""},lbSeq=0;
+/* The Ramadan league: open from the first day until ten days after the last. */
+const ramBoard=()=>{if(PREV==="ramadan")return true;const n=Math.round((utcDay()-RAM0)/864e5)+1;return n>=1&&n<=40};
 async function openBoard(p,g){goHome();if(p)LB.p=p;if(g!=null)LB.g=g;if(LB.g&&!(ME&&ME.groups.some(x=>x.code===LB.g)))LB.g="";count("board");
-  const t=T(),seg=()=>`<div class="seg wide" id="lbP">${[["d",t.lbDay],["w",t.lbWeek],["a",t.lbAll]].map(([k,n])=>`<button data-p="${k}" aria-pressed="${LB.p===k}">${esc(n)}</button>`).join("")}</div><div class="gchips" id="lbG"><button class="chip" data-g="" aria-pressed="${!LB.g}">${esc(t.lbEvery)}</button>${(ME?ME.groups:[]).map(x=>`<button class="chip" data-g="${esc(x.code)}" aria-pressed="${LB.g===x.code}" dir="auto">${esc(x.name)}</button>`).join("")}<button class="chip" data-g="+">${esc(t.gNew)}</button></div>`;
+  const t=T(),seg=()=>`<div class="seg wide${ramBoard()?" f4":""}" id="lbP">${[["d",t.lbDay],["w",t.lbWeek],...(ramBoard()?[["r",t.lbRam]]:[]),["a",t.lbAll]].map(([k,n])=>`<button data-p="${k}" aria-pressed="${LB.p===k}">${esc(n)}</button>`).join("")}</div><div class="gchips" id="lbG"><button class="chip" data-g="" aria-pressed="${!LB.g}">${esc(t.lbEvery)}</button>${(ME?ME.groups:[]).map(x=>`<button class="chip" data-g="${esc(x.code)}" aria-pressed="${LB.g===x.code}" dir="auto">${esc(x.name)}</button>`).join("")}<button class="chip" data-g="+">${esc(t.gNew)}</button></div>`;
   openOv(`${xhead(t.lbT)}<div id="lbTop">${seg()}</div><div id="lbBody"></div>`);$("#aX").onclick=goHome;
   const paint=async()=>{const my=++lbSeq,box=$("#lbBody"),gcode=LB.g,per=LB.p;box.innerHTML=`<p class="evd dots" style="padding:40px 0">${esc(t.lbLoad)}</p>`;let r;
     try{const pend=load("fz7-pend-"+LANG);if(ME&&pend)await sync().catch(()=>{});r=await api("GET",`board?lang=${LANG}&p=${per}&day=${dayNo(today())}${gcode?"&g="+gcode:""}`)}catch(e){if(my===lbSeq&&$("#lbBody"))$("#lbBody").innerHTML=`<p class="evd" style="padding:30px 0">${esc(accErr(e))}</p>`;return}
     if(my!==lbSeq||$("#lbBody")!==box)return;/* the account was deleted or the password changed on another phone */if(ME&&!r.me){ME=null;save("fz7-me",null);$("#lbTop").innerHTML=seg();paintDaily()}const inTop=r.rows.some(x=>x.me);
     const row=(x,i)=>`<div class="lr${x.me?" me":""}${i<=3&&x.days?" t"+i:""}"><i>${x.days?i:"–"}</i><span><b><bdi>${esc(x.name)}</bdi></b>${x.days?`<small>${esc(per==="d"?mss(x.ms):t.nDays(x.days))}</small>`:`<small>${esc(t.lbNot)}</small>`}</span><strong>${x.pts}</strong></div>`;
     const G=r.group,done=dState().done;
-    box.innerHTML=`${G?`<div class="ginv"><b dir="auto">${esc(G.name)}</b><button class="btn ok" id="gInv">${esc(t.gInv)}</button></div>`:""}${r.rows.length?`<div class="lbd">${r.rows.map((x,i)=>row(x,i+1)).join("")}${r.mine&&!inTop?`<div class="gap">⋯</div>${row({...r.mine,me:true},r.mine.rank)}`:""}</div>`:`<p class="evd" style="padding:26px 0">${esc(t.lbNone)}</p>`}
-      <p class="evd" style="font-size:14px;margin-top:12px">${esc(per==="d"?t.lbHowD:t.lbHowW)}</p>
+    box.innerHTML=`${G?`<div class="ginv"><b dir="auto">${esc(G.name)}</b><button class="btn ok" id="gInv">${esc(t.gInv)}</button></div>`:""}${r.champ?`<div class="champ"><span>👑</span><span><small>${esc(per==="d"?t.chD1:t.chW1)}</small><bdi>${esc(r.champ.name)}</bdi></span><strong>${r.champ.pts}</strong></div>`:""}${r.rows.length?`<div class="lbd">${r.rows.map((x,i)=>row(x,i+1)).join("")}${r.mine&&!inTop?`<div class="gap">⋯</div>${row({...r.mine,me:true},r.mine.rank)}`:""}</div>`:`<p class="evd" style="padding:26px 0">${esc(t.lbNone)}</p>`}
+      <p class="evd" style="font-size:14px;margin-top:12px">${esc(per==="d"?t.lbHowD:per==="r"?t.lbHowR:t.lbHowW)}</p>
       <div class="acts">${!ME?`<button class="btn ok" id="lbUp">${esc(t.lbJoin)}</button>`:""}${!done?`<button class="btn" id="lbPlay">${esc(t.lbPlay)}</button>`:""}${G?`<button class="lnk" id="gOut">${esc(t.gLeave)}</button>`:""}</div>`;
     const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};on("#lbUp",()=>openAuth("up",()=>openBoard()));on("#lbPlay",()=>{closeOv();dailyStart()});on("#gInv",()=>invite(G));
     let sure=false;on("#gOut",async()=>{const b=$("#gOut");if(!sure){sure=true;b.textContent=t.gLeaveQ;return}try{const j=await api("POST","leave",{code:G.code});ME.groups=j.groups;save("fz7-me",ME);openBoard(null,"")}catch(e){toast(accErr(e))}})};
@@ -1586,7 +1638,7 @@ async function openInvite(c){const t=T();let g;try{g=await api("GET","group?code
 /* Under a finished daily: the player's place, or an offer to get one. */
 async function rankBox(){const b=$("#rankBox");if(!b||!ACC)return;const t=T();if(!ME){b.innerHTML=`<button class="rk">${ICON("cup")}<span><b>${esc(t.rkGuest)}</b><small>${esc(t.rkGuestD)}</small></span></button>`;b.firstChild.onclick=()=>openAuth("up",()=>openBoard("d",""));return}
   const show=(h,s)=>{if($("#rankBox")!==b)return;b.innerHTML=`<button class="rk">${ICON("cup")}<span><b>${esc(h)}</b><small>${esc(s)}</small></span></button>`;b.firstChild.onclick=()=>openBoard("d","")};show(t.lbT,t.lbLoad);
-  let n=0;try{const had=load("fz7-pend-"+LANG);const r=had&&await sync();n=r?r.rank:0;if(!n){const x=await api("GET",`board?lang=${LANG}&p=d&day=${dayNo(today())}`);n=x.mine?x.mine.rank:0}show(n?t.rkYou(n):t.lbT,t.rkSee)}catch(e){show(t.lbT,accErr(e))}}
+  let n=0;try{const had=load("fz7-pend-"+LANG);const r=had&&await sync();n=r?r.rank:0;if(!n){const x=await api("GET",`board?lang=${LANG}&p=d&day=${dayNo(today())}`);n=x.mine?x.mine.rank:0}if(n===1)badgeFlag("!top");show(n?t.rkYou(n):t.lbT,t.rkSee)}catch(e){show(t.lbT,accErr(e))}}
 $("#setup").addEventListener("click",e=>{if(e.target.closest("#lbBtn")){SFX.open();openBoard()}else if(e.target.closest("#meBtn")){SFX.open();ME?openMe():openAuth("up")}});
 
 /* ================= LIVE ROOMS ================= */
@@ -1686,7 +1738,7 @@ function liveEnd(s,t,fresh){if(!fresh&&$("#lvPod")){if(s.host&&!$("#lvAgain"))LV
   <div class="acts">${s.host?`<button class="btn" id="lvAgain">${esc(t.lvMore)}</button>`:`<p class="evd dots">${esc(t.lvWait)}</p>`}<button class="btn ghost" id="lvBye">${esc(t.lvExit)}</button></div>${LV.tv?"":`<div class="keep"><button id="shWA">${ICON("share")}${esc(t.sendRes)}</button><button id="shPic">${ICON("cam")}${esc(t.pic)}</button></div>`}`);
   liveX();emoWire();$("#lvBye").onclick=()=>{liveStop();goHome()};if($("#lvAgain"))$("#lvAgain").onclick=()=>liveSend({t:"lobby"});
   if(!LV.tv)shareWire({text:()=>t.sParty(w.name,w.score+" "+t.pts),pic:()=>({title:t.pWin,big:w.name,name:true,rows:L.slice(0,5).map(p=>({n:p.name,s:p.score,c:PC[(p.n-1)%PC.length]})),puzzle:L.length<4?teaser(dailyList(today())):null})});
-  if(fresh){count("finish-live");SFX.fan();confetti(i===0||LV.tv?320:160)}}
+  if(fresh){count("finish-live");SFX.fan();confetti(i===0||LV.tv?320:160);if(i===0&&L.length>1&&w.score>0)badgeFlag("!live")}}
 $("#setup").addEventListener("click",e=>{if(e.target.closest("#lvNew")){SFX.open();liveForm(false)}else if(e.target.closest("#lvJoin")){SFX.open();liveForm(true)}});
 /* A refresh in the middle of a game goes straight back to the seat. */
 function liveBoot(){if(!liveOn)return false;const m=location.hash.match(/^#r=([A-Za-z]{4})(?:\.|$)/),r=ssGet("fz8-room");if(m){try{history.replaceState(null,"",location.pathname+"?lang="+LANG)}catch(e){}const c=m[1].toUpperCase();if(r&&r.code===c){liveConnect(r);return true}liveForm(true,c);return true}if(r&&r.code){liveConnect(r);return true}return false}

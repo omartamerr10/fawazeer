@@ -77,3 +77,13 @@ Everyone plays on their own phone. The server is a second Cloudflare project, in
 - `"live": true` in `site.config.json` shows the button.
 - `live/grade.js` is copied from `index.html` by the build, so typed answers are judged the same way everywhere.
 - Test locally: run `npx wrangler dev` inside `live/`, and `npx wrangler pages dev . --d1 DB=test --do ROOM=Room@fawazeer-live` in the main folder.
+
+## Daily notification
+
+`live/bell.js` keeps one row per phone that turned it on (address from the browser, hour, time zone, language) and rings it through the browser's push service. It makes its own signing key the first time, so there is nothing to set up. The push is empty; `sw.js` writes the words on the phone. A phone that already played that day isn't rung, and one that ignores it 10 times in a row is dropped. Room for 8 x 4,000 phones.
+
+On iPhone it only works after "Add to Home Screen". That is Apple's rule.
+
+## Badges and the Ramadan league
+
+Badges are worked out in `index.html` (`BADGES`, `badgesOn`) from days, streaks and bests, so an account carries them. The Ramadan board counts the 30 days from `ramadanStart` in `site.config.json`. If the moon sighting moves the date, change it **before the first day** and run the build: points already counted are not recounted. Preview with `?season=ramadan`.

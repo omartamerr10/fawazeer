@@ -5,6 +5,7 @@
    - Scores are casual: the puzzles run in the browser, so a determined cheat can send a perfect day. One ranked result per account per day, impossible times don't rank, and "hidden" takes an account off every board. */
 import { SCHEMA, LATER } from "./_schema.js";
 import { canMail, sendCode } from "./_mail.js";
+import { RAM } from "./_season.js";
 import { door } from "../../live/door.js";
 import { nameKey, nameOK, nameBad, groupName } from "./_names.js";
 
@@ -64,14 +65,14 @@ async function push(db, u, lang, b) {
     const solved = [...t.res].filter(x => x !== "0").length, ms = int(t.ms, 3e5), live = t.day >= 1 && t.day >= dayAt(now, -12) && t.day <= last;
     if (live) {
       const ok = ms >= solved * 900 ? 1 : 0, r = await db.prepare("INSERT INTO days (uid, lang, day, res, ms, ranked) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING").bind(u.id, lang, t.day, t.res, ms, ok).run();
-      if (r.meta.changes && ok) { ranked = true; const up = p => db.prepare("INSERT INTO board (lang, period, uid, pts, days, ms) VALUES (?1, ?2, ?3, ?4, 1, ?5) ON CONFLICT (lang, period, uid) DO UPDATE SET pts = pts + ?4, days = days + 1, ms = ms + ?5").bind(lang, p, u.id, sum(t.res), ms); await db.batch([up("d" + t.day), up(weekOf(t.day)), up("all")]); for (const p of ["d" + t.day, weekOf(t.day), "all"]) topCache.delete(lang + p); }
+      if (r.meta.changes && ok) { ranked = true; const up = p => db.prepare("INSERT INTO board (lang, period, uid, pts, days, ms) VALUES (?1, ?2, ?3, ?4, 1, ?5) ON CONFLICT (lang, period, uid) DO UPDATE SET pts = pts + ?4, days = days + 1, ms = ms + ?5").bind(lang, p, u.id, sum(t.res), ms); const P = ["d" + t.day, weekOf(t.day), "all"]; if (t.day >= RAM.from && t.day < RAM.from + 30) P.push(RAM.key); await db.batch(P.map(up)); for (const p of P) topCache.delete(lang + p); }
     }
   }
   if (days.length) await db.prepare("INSERT INTO days (uid, lang, day, res) SELECT ?1, ?2, json_extract(value, '$[0]'), json_extract(value, '$[1]') FROM json_each(?3) WHERE true ON CONFLICT DO NOTHING").bind(u.id, lang, JSON.stringify(days)).run();
   if (b.stats || b.best) { const old = await db.prepare("SELECT data FROM saves WHERE uid = ? AND lang = ?").bind(u.id, lang).first(), data = JSON.stringify(mergeSave(b, old ? JSON.parse(old.data) : null)); if (!old || old.data !== data) await db.prepare("INSERT INTO saves (uid, lang, data) VALUES (?1, ?2, ?3) ON CONFLICT (uid, lang) DO UPDATE SET data = ?3").bind(u.id, lang, data).run(); }
   return ranked;
 }
-const periodOf = (p, day) => p === "w" ? weekOf(day) : p === "a" ? "all" : "d" + day;
+const periodOf = (p, day) => p === "w" ? weekOf(day) : p === "a" ? "all" : p === "r" ? RAM.key : "d" + day;
 const MINE = "SELECT pts, days, ms FROM board WHERE lang = ? AND period = ? AND uid = ?";
 async function rankOf(db, lang, period, me) { const r = await db.prepare("SELECT COUNT(*) AS n FROM (SELECT 1 FROM board b JOIN users u ON u.id = b.uid WHERE b.lang = ?1 AND b.period = ?2 AND u.hidden = 0 AND (b.pts > ?3 OR b.pts = ?3 AND b.ms < ?4) LIMIT 2000)").bind(lang, period, me.pts, me.ms).first(); return r.n + 1; }
 /* ---- email and Google ---- */
@@ -173,7 +174,7 @@ const API = {
     return out({ ranked, rank });
   },
   async "GET board"({ db, q, me }) {
-    const lang = needLang(q.get("lang")), now = Date.now(), day = Math.max(dayAt(now, -12), Math.min(dayAt(now, 14), +q.get("day") || dayAt(now, 2))), p = ["d", "w", "a"].includes(q.get("p")) ? q.get("p") : "d", period = periodOf(p, day), g = q.get("g");
+    const lang = needLang(q.get("lang")), now = Date.now(), day = Math.max(dayAt(now, -12), Math.min(dayAt(now, 14), +q.get("day") || dayAt(now, 2))), p = ["d", "w", "a", "r"].includes(q.get("p")) ? q.get("p") : "d", period = periodOf(p, day), g = q.get("g");
     const cols = "u.name, b.pts, b.days, b.ms, b.uid"; let rows, group = null;
     if (g) {
       if (!me) throw new Err(401, "out");
@@ -183,8 +184,10 @@ const API = {
       const k = lang + period, c = topCache.get(k);
       if (c && c.t > now - 15e3) rows = c.rows; else { rows = (await db.prepare(`SELECT ${cols} FROM board b JOIN users u ON u.id = b.uid WHERE b.lang = ? AND b.period = ? AND u.hidden = 0 ORDER BY b.pts DESC, b.ms LIMIT 50`).bind(lang, period).all()).results; if (topCache.size > 50) topCache.clear(); topCache.set(k, { t: now, rows }); }
     }
+    /* Yesterday's or last week's winner. */
+    let champ = null; if (p === "d" || p === "w") { const was = periodOf(p, day - (p === "d" ? 1 : 7)), k = lang + was + "|" + (group ? group.id : ""), c = topCache.get(k); if (c && c.t > now - 6e5) champ = c.rows; else { champ = await db.prepare(`SELECT u.name, b.pts FROM board b JOIN users u ON u.id = b.uid ${group ? "JOIN members m ON m.uid = b.uid AND m.gid = ?3" : ""} WHERE b.lang = ?1 AND b.period = ?2 ${group ? "" : "AND u.hidden = 0"} ORDER BY b.pts DESC, b.ms LIMIT 1`).bind(...[lang, was, ...(group ? [group.id] : [])]).first(); topCache.set(k, { t: now, rows: champ }); } }
     let mine = null; if (me && !group && !me.hidden) { const m = await db.prepare(MINE).bind(lang, period, me.id).first(); if (m) mine = { rank: await rankOf(db, lang, period, m), name: me.name, pts: m.pts, days: m.days, ms: m.ms }; }
-    return out({ day, me: me ? me.name : null, rows: rows.map(r => ({ name: r.name, pts: r.pts, days: r.days, ms: r.ms, me: !!me && r.uid === me.id })), mine, group: group && { code: group.code, name: group.name, mine: !!group.mine } });
+    return out({ day, champ, me: me ? me.name : null, rows: rows.map(r => ({ name: r.name, pts: r.pts, days: r.days, ms: r.ms, me: !!me && r.uid === me.id })), mine, group: group && { code: group.code, name: group.name, mine: !!group.mine } });
   },
   async "POST group"({ db, b, me }) {
     if (!me) throw new Err(401, "out"); const name = groupName(b.name); if (!name) throw new Err(400, "gname"); await limit(db, "gr:" + me.id, 10, 60);
@@ -208,7 +211,7 @@ const API = {
 };
 
 export async function onRequest({ request, env }) {
-  if (/^\/api\/live\//.test(new URL(request.url).pathname)) return door(request, env, new URL(request.url).pathname, new URL(request.url).origin);
+  if (/^\/api\/(live\/|bell$)/.test(new URL(request.url).pathname)) return door(request, env, new URL(request.url).pathname, new URL(request.url).origin);
   const url = new URL(request.url), path = url.pathname.replace(/^\/api\/?/, ""), fn = Object.hasOwn(API, request.method + " " + path) && API[request.method + " " + path];
   try {
     if (!env.DB) throw new Err(503, "off"); if (!fn) throw new Err(404, "none");

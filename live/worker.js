@@ -6,6 +6,8 @@ import { DurableObject } from "cloudflare:workers";
 import { shGrade } from "./grade.js";
 import { nameBad } from "../functions/api/_names.js";
 import { door } from "./door.js";
+import { Bell, cleanSub, shardOf } from "./bell.js";
+export { Bell };
 
 const MAX = 40, IDLE = 30 * 6e4, READY = 3500, SHOW = 6000, GRACE = 700;
 const rand = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
@@ -36,6 +38,9 @@ export class Room extends DurableObject {
     return this.g = g;
   }
   async save(next) { this.g.next = next; await this.ctx.storage.put("g", this.g); await this.ctx.storage.setAlarm(next); }
+
+  /* The game can only reach this class, so the notification calls pass through a room that is never opened. */
+  async bell(b) { const o = n => this.env.BELL.get(this.env.BELL.idFromName(n)); if (!b) return (await o("keys").keys()).pub; const s = cleanSub(b, this.env.DEV); return s ? await o(await shardOf(s.ep)).set(s) ? "ok" : "full" : "bad"; }
 
   async create(key, lang) { if (await this.load()) return false; this.g = { key, lang, phase: "lobby", k: -1, sec: 20, seq: 0, players: {}, next: 0 }; this.qs = []; await this.save(Date.now() + IDLE); return true; }
 

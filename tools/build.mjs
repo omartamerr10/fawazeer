@@ -80,7 +80,7 @@ ${beacon}</body>
 }
 
 /* Counter pages: one empty page per step, holding only the visitor counter. index.html opens them out of sight, and the clinic demo uses the clinic-* ones. */
-const steps = [..."shout gib solo quiz board rapid potato daily".split(" ").map(m => "start-" + m), "start-past-day", "finish-party", "finish-solo", "finish-daily", "share", "picture", "challenge-sent", "challenge-open", "reminder", "install", "start-live", "live-join", "finish-live", "signup", "board", "group-new", "group-join", ..."tiktok instagram whatsapp youtube facebook shared-result".split(" ").map(m => "from-" + m), "clinic-open", "clinic-roof", "clinic-book", "clinic-owner"];
+const steps = [..."shout gib solo quiz board rapid potato daily".split(" ").map(m => "start-" + m), "start-past-day", "finish-party", "finish-solo", "finish-daily", "share", "picture", "challenge-sent", "challenge-open", "reminder", "bell", "install", "start-live", "live-join", "finish-live", "signup", "board", "group-new", "group-join", ..."tiktok instagram whatsapp youtube facebook shared-result notification".split(" ").map(m => "from-" + m), "clinic-open", "clinic-roof", "clinic-book", "clinic-owner"];
 fs.rmSync(path.join(root, "c"), { recursive: true, force: true });
 if (beacon) for (const s of steps) write(`c/${s}.html`, `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>${s}</title>${beacon.trim()}</head><body></body></html>\n`);
 /* Short links for bios and messages: /tt, /ig, /wa, /yt, /fb. */
@@ -110,6 +110,7 @@ else fs.rmSync(path.join(root, "ads.txt"), { force: true });
 /* index.html: site address, ids and footer links. */
 let html = read("index.html");
 /* The live server checks typed answers with the same code as the page, copied from it here so the two can't drift apart. */
+{ const n = Math.round((Date.parse(cfg.ramadanStart) - Date.UTC(2026, 11, 16)) / 864e5) + 1; write("functions/api/_season.js", `/* Written by tools/build.mjs from ramadanStart. The first day of Ramadan as a puzzle number. */\nexport const RAM = { from: ${n}, key: "r${cfg.ramadanStart.slice(0, 4)}" };\n`); }
 { const i = html.indexOf("function nrm(x)"), j = html.indexOf("const shMatch="); if (i < 0 || j < i) throw new Error("answer check not found"); write("live/grade.js", "/* Copied from index.html by tools/build.mjs. Don't edit here. */\n" + html.slice(i, j).trimEnd() + "\nexport { shGrade };\n"); }
 /* How many questions there are in both languages. A page only loads one language, so it can't count them itself. */
 const files = Object.assign({}, JSON.parse(html.match(/window\.FZFILES=(\{.*?\});/)[1].replace(/(en|ar):/g, '"$1":')));
