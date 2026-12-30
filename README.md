@@ -53,3 +53,11 @@ The text file with the long name in the root is the IndexNow key, which tells Bi
 - **Your days** lists every daily since 16 December 2026 (up to 90 back). Catching up doesn't touch the streak. One missed day a week is forgiven once a streak is 2 or more.
 - **Languages** load separately. `FZFILES` in `index.html` lists the question files for each one, in order. Add new files at the end of a list, or past and coming daily puzzles will change.
 - **Fonts** live in `fonts/` (Lalezar, Lilita One, Readex Pro, Noto Naskh Arabic; SIL Open Font License) with the flag font (Twemoji, CC-BY 4.0).
+
+## Accounts, leaderboard and groups
+
+Optional, and off unless `site.config.json` has `"accounts": true`. The code is in `functions/api` (Cloudflare Pages Functions) and needs one D1 database bound to the Pages project as `DB`. The first request creates the tables.
+
+- Players pick a name and a password. No email. The browser stretches the password (PBKDF2, 310,000 rounds) before sending it, and the server salts and hashes the result again. A recovery code, shown once, resets the password.
+- One ranked daily per account per day, only while that day is running somewhere in the world. Puzzles run in the browser, so scores can be faked by someone determined. To take an account off every board, run `UPDATE users SET hidden = 1 WHERE key = 'name'` in the D1 console.
+- Test locally from this folder: `npx wrangler pages dev . --d1 DB=test --compatibility-date 2026-06-01`.

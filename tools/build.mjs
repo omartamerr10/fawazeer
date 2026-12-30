@@ -80,12 +80,14 @@ ${beacon}</body>
 }
 
 /* Counter pages: one empty page per step, holding only the visitor counter. index.html opens them out of sight, and the clinic demo uses the clinic-* ones. */
-const steps = [..."shout gib solo quiz board rapid potato daily".split(" ").map(m => "start-" + m), "start-past-day", "finish-party", "finish-solo", "finish-daily", "share", "picture", "challenge-sent", "challenge-open", "reminder", "install", ..."tiktok instagram whatsapp youtube facebook shared-result".split(" ").map(m => "from-" + m), "clinic-open", "clinic-roof", "clinic-book", "clinic-owner"];
+const steps = [..."shout gib solo quiz board rapid potato daily".split(" ").map(m => "start-" + m), "start-past-day", "finish-party", "finish-solo", "finish-daily", "share", "picture", "challenge-sent", "challenge-open", "reminder", "install", "signup", "board", "group-new", "group-join", ..."tiktok instagram whatsapp youtube facebook shared-result".split(" ").map(m => "from-" + m), "clinic-open", "clinic-roof", "clinic-book", "clinic-owner"];
 fs.rmSync(path.join(root, "c"), { recursive: true, force: true });
 if (beacon) for (const s of steps) write(`c/${s}.html`, `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>${s}</title>${beacon.trim()}</head><body></body></html>\n`);
 /* Short links for bios and messages: /tt, /ig, /wa, /yt, /fb. */
 write("_redirects", ["tt", "ig", "wa", "yt", "fb"].map(k => `/${k} /?lang=ar&f=${k} 302`).join("\n") + "\n");
 
+/* Only /api/ runs code. Everything else stays a plain file, which is free without limit. */
+write("_routes.json", JSON.stringify({ version: 1, include: ["/api/*"], exclude: [] }) + "\n");
 /* Fonts never change, so phones may keep them. */
 write("_headers", "/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n");
 /* The daily reminder for iPhones: 9 pm in the player's own time, every day. */
@@ -121,7 +123,7 @@ const total = Object.entries(files).reduce((n, [l, fs_]) => {
 const old = html.match(/<meta property="og:url" content="([^"]+)">/)[1];
 html = html.replaceAll(old, cfg.url);
 const block = (name, inner) => { const a = `<!-- build:${name} -->`, z = `<!-- /build:${name} -->`, i = html.indexOf(a), j = html.indexOf(z); if (i < 0 || j < 0) throw new Error("missing marker " + name); html = html.slice(0, i + a.length) + "\n" + inner + html.slice(j); };
-block("head", `<link rel="canonical" href="${cfg.url}">\n<meta name="fz-ramadan" content="${cfg.ramadanStart}">\n<meta name="fz-total" content="${total}">\n${cfg.sponsor && cfg.sponsor.name ? `<meta name="fz-sponsor" content="${esc(JSON.stringify(cfg.sponsor))}">\n` : ""}${adsMeta}`);
+block("head", `<link rel="canonical" href="${cfg.url}">\n<meta name="fz-ramadan" content="${cfg.ramadanStart}">\n<meta name="fz-total" content="${total}">\n${cfg.accounts ? `<meta name="fz-accounts" content="1">\n` : ""}${cfg.sponsor && cfg.sponsor.name ? `<meta name="fz-sponsor" content="${esc(JSON.stringify(cfg.sponsor))}">\n` : ""}${adsMeta}`);
 block("links", ["en", "ar"].map(l => `<nav lang="${l}">${all.map(x => `<a href="${rel(x, l)}">${x.nav[L[l]]}</a>`).join("")}<a href="${cfg.shebbakUrl}">${l === "ar" ? "شبّاك: خمّن الفيلم المصري" : "Shebbak: guess the Egyptian film"}</a></nav>\n`).join(""));
 block("foot", beacon);
 write("index.html", html);

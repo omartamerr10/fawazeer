@@ -1,7 +1,7 @@
 /* Copy for the text pages. {{play:...}}, {{link:...}} and {{clues:...}} are filled in by build.mjs. */
-const DATE = "30 December 2026", DATE_AR = "30 ديسمبر 2026";
+const DATE = "31 December 2026", DATE_AR = "31 ديسمبر 2026";
 /* The game keeps everything in local storage under keys that start with "fz". Two taps: ask, then delete. */
-const WIPE = `<script>{const b=document.getElementById("wipe");let sure=false;b.onclick=()=>{if(!sure){sure=true;b.textContent=b.dataset.ask;return}try{Object.keys(localStorage).filter(k=>k.startsWith("fz")).forEach(k=>localStorage.removeItem(k))}catch(e){}b.textContent=b.dataset.done;b.disabled=true}}</script>`;
+const WIPE = `<script>{const b=document.getElementById("wipe");let sure=false;b.onclick=()=>{if(!sure){sure=true;b.textContent=b.dataset.ask;return}try{Object.keys(localStorage).filter(k=>k.startsWith("fz")).forEach(k=>localStorage.removeItem(k));fetch("/api/logout",{method:"POST",headers:{"content-type":"application/json"},body:"{}"}).catch(()=>{})}catch(e){}b.textContent=b.dataset.done;b.disabled=true}}</script>`;
 
 export const pages = (c) => {
 const contact = c.email ? `<a href="mailto:${c.email}"><bdi>${c.email}</bdi></a>` : null;
@@ -10,7 +10,7 @@ return [
 { id: "home", slug: "", nav: ["How to play", "طريقة اللعب"],
 en: { title: "How to play Fawazeer: rules for all seven games", desc: "Rules, team sizes and scoring for Shout It Out, Gibberish, Solo, Quick Quiz, Board Battle, Rapid Fire and Hot Potato.", body: `
 <h1>How to play Fawazeer</h1>
-<p class="lead">One phone, laptop or TV screen is enough for the whole room. It’s free, there is no account, and it works in English and Egyptian Arabic.</p>
+<p class="lead">One phone, laptop or TV screen is enough for the whole room. It’s free, you don’t need an account, and it works in English and Egyptian Arabic.</p>
 <p><a class="btn" href="{{play:}}">Play now</a></p>
 <h2>Which game should we start with?</h2>
 <ul>
@@ -43,7 +43,7 @@ en: { title: "How to play Fawazeer: rules for all seven games", desc: "Rules, te
 </ul>` },
 ar: { title: "إزاي تلعب فوازير: قواعد السبع ألعاب", desc: "قواعد وعدد لاعيبة ونقط كل لعبة في فوازير: قولها بسرعة، إنجليزي بالمصري، لوحدك، مسابقة سريعة، لوحة التحدي، أسئلة نار والقنبلة.", body: `
 <h1>إزاي تلعب فوازير</h1>
-<p class="lead">موبايل واحد أو لابتوب أو تليفزيون يكفي القعدة كلها. اللعبة ببلاش، من غير حساب، وبالمصري والإنجليزي.</p>
+<p class="lead">موبايل واحد أو لابتوب أو تليفزيون يكفي القعدة كلها. اللعبة ببلاش، ومش لازم حساب، وبالمصري والإنجليزي.</p>
 <p><a class="btn" href="{{play:}}">العب دلوقتي</a></p>
 <h2>نبدأ بأنهي لعبة؟</h2>
 <ul>
@@ -256,12 +256,22 @@ en: { title: "Privacy policy", desc: "What Fawazeer stores on your device, which
 <h1>Privacy policy</h1>
 <p>Last updated: ${DATE}. Fawazeer is run by Omar Tamer in Cairo, Egypt.</p>
 <h2>In short</h2>
-<p>There are no accounts. Fawazeer doesn’t ask for your email or phone number. Names, scores and settings stay in your browser.</p>
+${c.accounts ? `<p>You can play everything without an account. Fawazeer never asks for your email, phone number or real name. Without an account, names, scores and settings stay in your browser.</p>` : `<p>There are no accounts. Fawazeer doesn’t ask for your email or phone number. Names, scores and settings stay in your browser.</p>`}
 <h2>What is stored on your device</h2>
-<p>The game uses your browser’s local storage to remember your language, settings, player and team names, best scores, daily streak and which questions you’ve seen. It also saves a copy of the game so it works offline. This data isn’t sent to us. Clearing the site’s data in your browser deletes it.</p>
+<p>The game uses your browser’s local storage to remember your language, settings, player and team names, best scores, daily streak and which questions you’ve seen. It also saves a copy of the game so it works offline. ${c.accounts ? "Without an account, this data isn’t sent to us." : "This data isn’t sent to us."} Clearing the site’s data in your browser deletes it.</p>
 <p><button class="btn" id="wipe" type="button" data-ask="Delete names, scores and streak from this device?" data-done="Deleted from this device.">Delete my data now</button></p>
 ${WIPE}
-<h2>Other companies involved</h2>
+${c.accounts ? `<h2>If you create an account</h2>
+<p>An account is optional. We store, in a database hosted by Cloudflare:</p>
+<ul>
+<li>the player name you choose, and when the account was made</li>
+<li>scrambled versions of your password and recovery code, so we can check them but can’t read them</li>
+<li>your daily results and how long they took, your streak, your best scores, and the groups you are in</li>
+</ul>
+<p>Your player name and daily scores appear on the public leaderboard. Don’t use your full name. People in your groups can see whether you played. A cookie keeps you signed in for up to 180 days and does nothing else. To stop abuse, we count sign-up and sign-in attempts for a short time against a scrambled form of the IP address.</p>
+<p>To delete all of it, open My account in the game and choose Delete account. It is removed from the database right away. Cloudflare’s automatic backups expire within 30 days.</p>
+<p>Under 13? Ask a parent before you create an account.</p>
+` : ""}<h2>Other companies involved</h2>
 <ul>
 <li><strong>Hosting.</strong> The company that hosts the site receives your IP address and browser details, as every website’s host does, and may log them for security.</li>
 <li><strong>Daily reminder.</strong> If you tap it, your own calendar app opens with the event filled in. We don’t see it.</li>
@@ -287,12 +297,22 @@ ar: { title: "سياسة الخصوصية", desc: "فوازير بتحفظ إي�
 <h1>سياسة الخصوصية</h1>
 <p>آخر تحديث: ${DATE_AR}. فوازير بيديرها عمر تامر في القاهرة، مصر.</p>
 <h2>باختصار</h2>
-<p>مفيش حسابات. فوازير مش بتطلب إيميلك ولا رقمك. الأسامي والنتايج والإعدادات بتفضل في المتصفح بتاعك.</p>
+${c.accounts ? `<p>تقدر تلعب كل حاجة من غير حساب. فوازير عمرها ما بتطلب إيميلك ولا رقمك ولا اسمك الحقيقي. من غير حساب، الأسامي والنتايج والإعدادات بتفضل في المتصفح بتاعك.</p>` : `<p>مفيش حسابات. فوازير مش بتطلب إيميلك ولا رقمك. الأسامي والنتايج والإعدادات بتفضل في المتصفح بتاعك.</p>`}
 <h2>إيه اللي بيتحفظ على جهازك</h2>
-<p>اللعبة بتستخدم التخزين المحلي في المتصفح عشان تفتكر اللغة والإعدادات وأسامي اللعيبة والفرق وأحسن نتايج وسلسلة فزورة اليوم والأسئلة اللي شفتها. وبتحفظ نسخة من اللعبة عشان تشتغل من غير نت. البيانات دي مش بتتبعت لينا، ولو مسحت بيانات الموقع من المتصفح بتتمسح.</p>
+<p>اللعبة بتستخدم التخزين المحلي في المتصفح عشان تفتكر اللغة والإعدادات وأسامي اللعيبة والفرق وأحسن نتايج وسلسلة فزورة اليوم والأسئلة اللي شفتها. وبتحفظ نسخة من اللعبة عشان تشتغل من غير نت. ${c.accounts ? "من غير حساب، " : ""}البيانات دي مش بتتبعت لينا، ولو مسحت بيانات الموقع من المتصفح بتتمسح.</p>
 <p><button class="btn" id="wipe" type="button" data-ask="نمسح الأسامي والنتايج والسلسلة من الجهاز ده؟" data-done="اتمسحت من الجهاز ده.">امسح بياناتي دلوقتي</button></p>
 ${WIPE}
-<h2>شركات تانية</h2>
+${c.accounts ? `<h2>لو عملت حساب</h2>
+<p>الحساب اختياري. بنحفظ في قاعدة بيانات عند Cloudflare:</p>
+<ul>
+<li>اسم اللاعب اللي اخترته، وإمتى اتعمل الحساب</li>
+<li>كلمة السر وكود الرجوع بشكل متشفّر، نقدر نتأكد منهم بس منقدرش نقراهم</li>
+<li>نتايجك في فزورة اليوم وخدت وقت قد إيه، والسلسلة، وأحسن نتايجك، والشلل اللي إنت فيها</li>
+</ul>
+<p>اسم اللاعب ونتايج فزورة اليوم بيظهروا في الترتيب قدام الكل، فمتكتبش اسمك بالكامل. اللي معاك في الشلة بيشوفوا لعبت ولا لأ. فيه كوكي واحدة بتخليك داخل على حسابك لحد 180 يوم ومش بتعمل حاجة تانية. وعشان نمنع إساءة الاستخدام، بنعدّ محاولات التسجيل والدخول لوقت قصير على شكل متشفّر من عنوان IP.</p>
+<p>عشان تمسح كل ده، افتح «حسابي» في اللعبة واختار «امسح الحساب». بيتمسح من قاعدة البيانات على طول، والنسخ الاحتياطية عند Cloudflare بتنتهي في خلال 30 يوم.</p>
+<p>أقل من 13 سنة؟ اسأل حد من أهلك قبل ما تعمل حساب.</p>
+` : ""}<h2>شركات تانية</h2>
 <ul>
 <li><strong>الاستضافة.</strong> الشركة اللي مستضيفة الموقع بيوصلها عنوان IP وبيانات المتصفح، زي أي موقع، وممكن تسجلها للحماية.</li>
 <li><strong>التذكير اليومي.</strong> لو دوست عليه، تطبيق التقويم بتاعك بيفتح والميعاد مكتوب جاهز. إحنا مش بنشوفه.</li>
