@@ -83,7 +83,10 @@ html.ram .card .bulbs{margin-bottom:10px}
 <body>
 
 <style>
-.top{display:flex;align-items:center;gap:8px;padding:14px 0 10px;position:sticky;top:0;z-index:50;background:linear-gradient(var(--deep) 60%,transparent)}
+.top{display:flex;align-items:center;gap:8px;padding:14px 0 10px;position:sticky;top:0;z-index:50}
+/* The dark strip and the lights run the full width of the screen, past the page margins. */
+.top::before{content:"";position:absolute;z-index:-1;inset-block:calc(-1*env(safe-area-inset-top,0px)) 0;left:50%;width:100vw;transform:translateX(-50%);background:linear-gradient(var(--deep) 84%,transparent)}
+body>.bulbs{max-width:none;margin-inline:calc(50% - 50vw)}
 .logo{display:flex;align-items:baseline;gap:10px;margin-inline-end:auto}
 .logo b{font-family:"Lalezar",sans-serif;font-weight:400;font-size:40px;line-height:1;color:var(--gold);text-shadow:0 0 18px rgba(255,200,61,.45)}
 .logo span{font-family:"Lilita One",sans-serif;font-size:22px}
