@@ -278,7 +278,8 @@ ${c.signin ? `<li>your email, if you sign in with it or with Google. We use it o
 ${/e/.test(c.signin || "") ? `<li><strong>Email service.</strong> When you ask for a sign-in code, the company that sends our email receives your address.</li>
 ` : ""}${/g/.test(c.signin || "") ? `<li><strong>Google sign-in.</strong> If you choose Continue with Google, Google tells us your email address and nothing else from your account.</li>
 ` : ""}<li><strong>Daily reminder.</strong> If you tap it, your own calendar app opens with the event filled in. We don’t see it.</li>
-<li><strong>Challenges.</strong> A challenge link holds the puzzles, your score and the name you typed, so whoever has the link can see them. That part of the link is never sent to our server.</li>${c.cloudflareAnalyticsToken ? `
+${c.live ? `<li><strong>Live rooms.</strong> The name you type, your answers and your score go through our server at Cloudflare while the room is open, and everyone in the room sees them. They are deleted when the room closes, at most half an hour after the last move.</li>
+` : ""}<li><strong>Challenges.</strong> A challenge link holds the puzzles, your score and the name you typed, so whoever has the link can see them. That part of the link is never sent to our server.</li>${c.cloudflareAnalyticsToken ? `
 <li><strong>Cloudflare Web Analytics.</strong> This counts visits, page speed, and how many games are started, finished and shared. It uses no cookies, and we can’t see who played or what they answered.</li>` : ""}
 </ul>
 <h2>Advertising</h2>
@@ -322,7 +323,8 @@ ${c.signin ? `<li>إيميلك، لو دخلت بيه أو بـGoogle. بنست�
 ${/e/.test(c.signin || "") ? `<li><strong>خدمة الإيميل.</strong> لما تطلب كود دخول، الشركة اللي بتبعت الإيميلات بيوصلها عنوانك.</li>
 ` : ""}${/g/.test(c.signin || "") ? `<li><strong>الدخول بـGoogle.</strong> لو اخترت «كمّل بحساب Google»، جوجل بتقولنا إيميلك بس، ومفيش حاجة تانية من حسابك.</li>
 ` : ""}<li><strong>التذكير اليومي.</strong> لو دوست عليه، تطبيق التقويم بتاعك بيفتح والميعاد مكتوب جاهز. إحنا مش بنشوفه.</li>
-<li><strong>التحدّيات.</strong> لينك التحدّي فيه الألغاز ونتيجتك والاسم اللي كتبته، فأي حد معاه اللينك يقدر يشوفهم. الجزء ده من اللينك عمره ما بيتبعت للسيرفر بتاعنا.</li>${c.cloudflareAnalyticsToken ? `
+${c.live ? `<li><strong>أوض اللايف.</strong> الاسم اللي بتكتبه وإجاباتك ونقطك بيعدّوا على السيرفر بتاعنا عند Cloudflare طول ما الأوضة مفتوحة، واللي في الأوضة بيشوفوهم. بيتمسحوا لما الأوضة تقفل، بحد أقصى نص ساعة بعد آخر حركة.</li>
+` : ""}<li><strong>التحدّيات.</strong> لينك التحدّي فيه الألغاز ونتيجتك والاسم اللي كتبته، فأي حد معاه اللينك يقدر يشوفهم. الجزء ده من اللينك عمره ما بيتبعت للسيرفر بتاعنا.</li>${c.cloudflareAnalyticsToken ? `
 <li><strong>Cloudflare Web Analytics.</strong> بتعد الزيارات وسرعة الصفحات، وكام لعبة بدأت وخلصت واتشاركت. من غير كوكيز، ومش بنعرف مين لعب ولا جاوب إيه.</li>` : ""}
 </ul>
 <h2>الإعلانات</h2>
