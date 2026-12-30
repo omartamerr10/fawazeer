@@ -45,3 +45,11 @@ In `site.config.json`, change `ramadanStart` if the moon sighting moves the date
 Short links for bios: `/tt` TikTok, `/ig` Instagram, `/wa` WhatsApp, `/yt` YouTube, `/fb` Facebook. Each opens the game in Arabic and counts where the visitor came from.
 
 The text file with the long name in the root is the IndexNow key, which tells Bing about new pages. Keep it.
+
+## Challenges, pictures and past days
+
+- **Challenge links** look like `/?f=s#ch=1.<kind>.<lang>.<puzzles>.<score>.<solved>.<name>`. There is no server: the link holds a day number, or 7 characters per question (a hash of its text). The part after `#` stays in the browser. Changing the wording of a question breaks old links that use it, and the player sees "too old".
+- **Story pictures** are drawn on the phone in `drawPic`, 1080 × 1920, with everything inside the area Stories never covers.
+- **Your days** lists every daily since 16 December 2026 (up to 90 back). Catching up doesn't touch the streak. One missed day a week is forgiven once a streak is 2 or more.
+- **Languages** load separately. `FZFILES` in `index.html` lists the question files for each one, in order. Add new files at the end of a list, or past and coming daily puzzles will change.
+- **Fonts** live in `fonts/` (Lalezar, Lilita One, Readex Pro, Noto Naskh Arabic; SIL Open Font License) with the flag font (Twemoji, CC-BY 4.0).

@@ -2,13 +2,14 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>فوازير: لعبة أسئلة وألغاز للقعدات | Fawazeer party trivia game</title>
 <meta name="description" content="لعبة فوازير مصرية ببلاش للقعدات ولرمضان: أفلام من غير نقط، ألغاز، ومسابقات. Free party trivia and word puzzles for friends on one screen, in Egyptian Arabic and English.">
 <meta name="theme-color" content="#0b2266">
 <!-- build:head -->
 <link rel="canonical" href="https://fawazeer.pages.dev/">
 <meta name="fz-ramadan" content="2027-02-08">
+<meta name="fz-total" content="9953">
 <!-- /build:head -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -29,11 +30,20 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Fawazeer","alternateName":"فوازير","url":"https://fawazeer.pages.dev/","image":"https://fawazeer.pages.dev/og.png","description":"Free party trivia and word puzzle game for friends sharing one screen, in Egyptian Arabic and English.","inLanguage":["ar-EG","en"],"applicationCategory":"GameApplication","operatingSystem":"Any","gamePlatform":"Web browser","genre":["Trivia","Puzzle","Party"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"author":{"@type":"Person","name":"Omar Tamer","url":"https://omartamerr10.github.io/"}}</script>
 <meta name="twitter:image" content="https://fawazeer.pages.dev/og.png">
 <meta name="claude:search" content="Fawazeer is a party trivia and puzzle game for friends sharing one screen, in English and Egyptian Arabic. Modes: Shout It Out (big puzzle clues: No Vowels, Gibberish, dotless Arabic, shout the answer), Solo (pick any category or mix several; type, flip cards or tap), Quick Quiz, Board Battle (Jeopardy-style with lifelines), Rapid Fire and Hot Potato, plus a Daily 5 with a shareable result and streak. Almost 10,000 questions and puzzles.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Lilita+One&family=Readex+Pro:wght@400;500;600;700&display=swap">
+<!-- The language is chosen here, before anything loads: a challenge link, then ?lang=, then the last choice, then the phone's language. -->
+<script>window.FZLANG=(()=>{const q=new URLSearchParams(location.search),c=(location.hash.match(/^#ch=(.+)/)||["",""])[1].split(".")[2],ok=x=>x==="ar"||x==="en";let s=null;try{s=JSON.parse(localStorage.getItem("fz2-lang"))}catch(e){}return ok(c)?c:ok(q.get("lang"))?q.get("lang"):ok(s)?s:/^ar/i.test(navigator.language||"")?"ar":"en"})();
+document.documentElement.lang=FZLANG;document.documentElement.dir=FZLANG==="ar"?"rtl":"ltr";</script>
+<link rel="preload" href="fonts/lalezar-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* A night-time TV game-show studio: royal blue ground, gold marquee bulbs, coral for danger. One palette in both themes. */
-@font-face{font-family:"Flags";src:url(https://cdn.jsdelivr.net/npm/country-flag-emoji-polyfill@0.1.8/dist/TwemojiCountryFlags.woff2) format("woff2");unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;font-display:swap}
+@font-face{font-family:"Lalezar";font-weight:400;src:url(fonts/lalezar-arabic-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;font-display:swap}
+@font-face{font-family:"Lalezar";font-weight:400;src:url(fonts/lalezar-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap}
+@font-face{font-family:"Lilita One";font-weight:400;src:url(fonts/lilita-one-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap}
+@font-face{font-family:"Readex Pro";font-weight:200 500;src:url(fonts/readex-pro-arabic-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;font-display:swap}
+@font-face{font-family:"Readex Pro";font-weight:200 500;src:url(fonts/readex-pro-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap}
+@font-face{font-family:"Readex Pro";font-weight:600 800;src:url(fonts/readex-pro-arabic-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;font-display:swap}
+@font-face{font-family:"Readex Pro";font-weight:600 800;src:url(fonts/readex-pro-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap}
+@font-face{font-family:"Flags";src:url(fonts/flags.woff2) format("woff2");unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;font-display:swap}
 :root{color-scheme:dark;--bg:#0b2266;--bg2:#12308a;--deep:#061444;--gold:#ffc83d;--ink:#fff7e6;--dim:#b8c4ef;--coral:#ff5a5f;--line:#2a4bb0;--ok:#2ee6a0;
   --fd:"Flags","Lilita One","Lalezar",system-ui,sans-serif;--fb:"Flags","Readex Pro",system-ui,-apple-system,"Segoe UI",sans-serif;--r:14px}
 :root[lang=ar]{--fd:"Flags","Lalezar","Lilita One",system-ui,sans-serif}
@@ -139,7 +149,34 @@ html.ram .card .bulbs{margin-bottom:10px}
 .howl{list-style:none;padding:0;margin:18px auto;display:grid;gap:12px;max-width:560px;counter-reset:h}
 .howl li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;font-size:18px}
 .howl li::before{counter-increment:h;content:counter(h);width:40px;height:40px;border-radius:50%;background:var(--gold);color:#2a1a00;display:grid;place-items:center;font-family:"Lilita One",sans-serif;font-size:22px}
-@media(max-width:900px){#setup{grid-template-columns:1fr}}
+@media(max-width:900px){#setup{grid-template-columns:1fr;padding-top:14px;gap:22px}.hero h1{font-size:clamp(28px,8vw,40px);margin-bottom:12px}.hero #lead{display:none}
+  #startBtn{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:5;box-shadow:0 5px 0 rgba(0,0,0,.35),0 0 0 12px color-mix(in srgb,var(--deep) 88%,transparent)}}
+/* today's puzzle, playable from the first screen */
+.dq{border-radius:24px;padding:14px;margin:0 0 20px;background:linear-gradient(160deg,color-mix(in srgb,var(--ok) 20%,var(--deep)),var(--deep) 70%);border:2px solid var(--ok);box-shadow:0 0 24px color-mix(in srgb,var(--ok) 18%,transparent)}
+.dq .dh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.dq .dh b{font-family:var(--fd);font-weight:400;font-size:25px;line-height:1.1;color:var(--ok)}
+.dq .dh .tag{color:var(--gold);white-space:nowrap}
+.dq #dailyBtn{display:block;width:100%;text-align:center;border-radius:18px;padding:12px 10px 14px;background:var(--bg);border:2px solid var(--line);transition:transform .12s}
+.dq #dailyBtn:active{transform:scale(.985)}
+.dq #dailyBtn .shp{display:block;font-size:19px}
+.dq #dailyBtn .clue{margin:10px auto 14px;font-size:clamp(34px,11vw,58px)}
+.dq #dailyBtn .clue.rid{font-family:var(--fb);font-weight:700;font-size:clamp(17px,4.8vw,24px);line-height:1.7;white-space:pre-line}
+.fake{display:flex;align-items:center;gap:8px;border-radius:14px;border:2px solid var(--line);background:var(--deep);padding:6px;padding-inline-start:16px;color:var(--dim);font-size:17px}
+.fake em{margin-inline-start:auto;font-style:normal;font-weight:700;background:var(--ok);color:#06261b;border-radius:10px;padding:9px 18px}
+.dq p{margin:10px 2px 0;color:var(--dim);font-size:14px}
+.dq .dres{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;text-align:start}
+.dq .dres strong{font-family:"Lilita One",sans-serif;font-weight:400;font-size:44px;line-height:1;color:var(--ok);grid-row:span 2}
+.dq .dres i{font-style:normal;font-size:22px;letter-spacing:3px}
+.dq .dres small{color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums}
+.grp{font-family:var(--fd);font-weight:400;font-size:22px;margin:18px 0 10px;color:var(--ink)}
+.modes.m2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.m2 .mode{grid-template-columns:1fr;justify-items:start;align-content:start;gap:8px;padding:12px;border-radius:18px}
+.m2 .mode svg{width:54px;height:54px}
+.m2 .mode b{font-size:22px}
+.m2 .mode span span{font-size:13.5px;line-height:1.4;display:block;margin-top:2px}
+@media(min-width:901px){.modes.m2{grid-template-columns:repeat(3,minmax(0,1fr))}.modes.m2.solo{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{font-size:clamp(34px,3.6vw,56px);margin-bottom:10px}
+  #setup>.panel{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto}}
+@media(max-width:350px){.top .logo,.top .logo b{font-size:34px}#langBtn{padding-inline:10px;font-size:14px}}
 /* Cast to a TV: scale the game up so the back of the room can read it. */
 @media(min-width:1500px) and (min-height:820px){.card{zoom:1.35}#board{zoom:1.2}}
 @media(min-width:2200px) and (min-height:1200px){.card{zoom:1.7}#board{zoom:1.5}}
@@ -148,8 +185,8 @@ html.ram .card .bulbs{margin-bottom:10px}
   <section class="hero">
     <h1 id="h1"></h1>
     <p id="lead"></p>
-    <button class="daily" id="dailyBtn"></button>
-    <div class="modes" id="modes"></div>
+    <div class="dq" id="dailyBox"></div>
+    <div id="modes"></div>
     <div class="stats" id="stats"></div>
   </section>
   <section class="panel">
@@ -243,11 +280,11 @@ html.ram .card .bulbs{margin-bottom:10px}
 .card.danger{border-color:var(--coral)}
 @keyframes zoom{from{transform:scale(.6);opacity:0}}
 .card>.bulbs{position:absolute;inset:8px 24px auto}
-.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;position:relative;min-height:44px}.qhead:has(.xbtn){padding-inline-end:54px}
 .tag{padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px;background:var(--deep);border:1px solid var(--line)}
 .tag.g{background:var(--gold);color:#2a1a00;border-color:var(--gold)}
 .tag.c{background:var(--coral);color:#fff;border-color:var(--coral)}
-.xbtn{margin-inline-start:auto}
+.xbtn{position:absolute;inset-inline-end:0;top:0}
 .qtext{font-family:var(--fd);font-weight:400;font-size:clamp(26px,4.6vw,46px);line-height:1.15;margin:6px 0 18px;text-wrap:balance}
 .clue{display:block;width:fit-content;max-width:100%;margin:14px auto 0;padding:12px 22px;border-radius:18px;background:var(--deep);border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(255,200,61,.12),0 0 28px rgba(255,200,61,.25);color:var(--gold);font-family:"Lilita One","Lalezar",sans-serif;font-size:clamp(30px,6.4vw,64px);line-height:1.2;letter-spacing:.08em;word-spacing:.25em;text-align:center;overflow-wrap:anywhere;animation:zoom .4s}
 .clue.ar{font-family:"Lalezar",sans-serif;letter-spacing:0;word-spacing:.15em;font-size:clamp(36px,7.4vw,74px)}
@@ -266,15 +303,38 @@ html.ram .card .bulbs{margin-bottom:10px}
 .shf{display:flex;gap:10px;margin-top:16px}.shf .field{flex:1;font-size:19px}
 .shf .field.bad{border-color:var(--coral);animation:shake .3s 2}
 .stabs{margin-bottom:12px}
-.daily{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:start;padding:14px;border-radius:20px;margin:0 0 14px;background:linear-gradient(100deg,rgba(46,230,160,.2),color-mix(in srgb,var(--deep) 60%,transparent));border:2px solid var(--ok);box-shadow:0 0 24px rgba(46,230,160,.15)}
-.daily .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(46,230,160,.16);color:var(--ok)}
-.daily .ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.daily b{display:block;font-family:var(--fd);font-weight:400;font-size:24px;line-height:1.1;color:var(--ok)}
-.daily span{color:var(--dim);font-size:14px;line-height:1.35}
-.daily em{font-style:normal;font-weight:800;background:var(--ok);color:#06261b;border-radius:999px;padding:9px 16px;white-space:nowrap;box-shadow:0 3px 0 #14996a}
-.daily.done em{background:transparent;color:var(--ok);border:2px solid var(--ok);box-shadow:none}
 .dgrid{font-size:clamp(30px,8vw,44px);letter-spacing:6px;text-align:center;margin:10px 0 4px}
 .dmeta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px;margin:14px auto 4px}
+.vs div{border-radius:18px;padding:12px 10px;text-align:center;background:var(--deep);border:2px solid var(--line)}
+.vs div.w{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--deep))}
+.vs small{display:block;font-weight:700;color:var(--dim);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vs b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:46px;line-height:1.1}
+.vs i{display:block;font-style:normal;font-size:16px;letter-spacing:2px}
+.shbox{margin:18px auto 0;max-width:560px;padding:16px;border-radius:20px;background:color-mix(in srgb,var(--ok) 12%,var(--deep));border:2px solid var(--ok);text-align:center}
+.shbox>b{display:block;font-family:var(--fd);font-weight:400;font-size:27px;line-height:1.15;color:var(--ok)}
+.shbox p{margin:4px 0 12px;color:var(--dim);font-size:15px}
+.shbox .field{text-align:center;margin-bottom:10px;padding-block:11px}
+.shbox .sb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shbox .sb .btn{padding-inline:8px;font-size:16px}.shbox .sb .btn:first-child{grid-column:1/-1;font-size:19px}
+.keep{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.keep>*{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--deep);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.keep svg{width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ov.pic{z-index:45;padding-top:16px}.ov.pic .card{width:min(460px,100%);padding:20px 16px 16px}
+.pic img{display:block;margin:0 auto;height:min(62vh,620px);border-radius:16px;border:2px solid var(--line)}
+.dst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 16px}
+.dst div{text-align:center;border-radius:14px;background:var(--deep);padding:10px 4px;font-size:13px;color:var(--dim)}
+.dst b{display:block;font-family:"Lilita One",sans-serif;font-weight:400;font-size:28px;line-height:1.15;color:var(--gold)}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0 18px}
+.wk span{display:grid;place-items:center;aspect-ratio:1;border-radius:12px;background:var(--deep);border:2px dashed var(--line);font-family:"Lilita One",sans-serif;font-size:18px;color:var(--dim)}
+.wk span.p{border:0;background:color-mix(in srgb,var(--ok) var(--k),var(--coral));color:#06261b}
+.wk span.t{border:2px solid var(--gold)}
+.dl{display:grid;gap:8px}
+.dl button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;text-align:start;padding:10px 14px;border-radius:14px;background:var(--deep);border:2px solid var(--line)}
+.dl small{display:block;color:var(--dim);font-size:13px}.dl em{font-style:normal;font-weight:700;background:var(--ok);color:#06261b;border-radius:10px;padding:7px 16px}.dl i{font-style:normal;letter-spacing:1px;font-size:16px}
+.sech{font-family:var(--fd);font-weight:400;font-size:22px;margin:0 0 8px}
+/* Typing on a phone: the clue and the answer box must both fit above the keyboard. */
+@media(max-width:560px){.ov:has(.shf){place-items:start center}.ov:has(.shf) .card{padding-top:28px}.ov:has(.shf) .qmid{flex-wrap:nowrap;gap:12px;margin-top:4px}.ov:has(.shf) .ring{width:58px;height:58px}.ov:has(.shf) .ring b{width:46px;height:46px;font-size:21px}.shpts{font-size:20px;min-width:3.2em}.ov:has(.shf) .shf{margin-top:10px}.qhead{gap:6px;margin-bottom:10px}.qhead .tag{font-size:13px;padding:4px 10px}.qhead .tag:not(.g){max-width:236px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
 .it{position:relative;display:grid;justify-items:center;align-content:start;gap:5px;padding:12px 6px 10px;border-radius:18px;background:var(--deep);border:2px solid var(--line);text-align:center;transition:transform .12s,border-color .12s}
 .it:active{transform:scale(.96)}
@@ -400,10 +460,9 @@ input[type=range]{width:min(420px,100%);accent-color:var(--gold);height:30px}
 <canvas id="fx"></canvas>
 
 <script>window.FZX={en:{},ar:{}};function FZ(l,id,n,t){const o=FZX[l][id]=FZX[l][id]||{n:"",q:[]};if(n&&!o.n)o.n=n;o.q.push(...t.trim().split("\n").map(x=>x.trim()).filter(Boolean))}</script>
-<script src="packs-en.js"></script>
-<script src="packs-ar.js"></script>
-<script src="q-en-1.js"></script><script src="q-en-2.js"></script><script src="q-en-3.js"></script><script src="q-en-4.js"></script><script src="q-en-5.js"></script><script src="q-gen-en.js"></script><script src="q-fun-en.js"></script><script src="q-music-en.js"></script>
-<script src="q-ar-1.js"></script><script src="q-ar-2.js"></script><script src="q-ar-3.js"></script><script src="q-gen-ar.js"></script><script src="q-xmas.js"></script><script src="q-ramadan.js"></script><script src="q-fun-ar.js"></script><script src="q-music-ar.js"></script><script src="q-gib-more.js"></script>
+<script>/* Question files, in order. Only the chosen language loads; the other one loads when someone switches. The order matters: the daily puzzles are picked by position. */
+window.FZFILES={en:["packs-en.js","q-en-1.js","q-en-2.js","q-en-3.js","q-en-4.js","q-en-5.js","q-gen-en.js","q-fun-en.js","q-music-en.js","q-xmas.js","q-ramadan.js","q-gib-more.js"],ar:["packs-ar.js","q-ar-1.js","q-ar-2.js","q-ar-3.js","q-gen-ar.js","q-xmas.js","q-ramadan.js","q-fun-ar.js","q-music-ar.js","q-gib-more.js"]};
+document.write(FZFILES[FZLANG].map(f=>'<script src="'+f+'"><\/script>').join(""))</script>
 <script>
 {
 /* ================= TEXT ================= */
@@ -417,9 +476,21 @@ en:{h1:"Game night, but make it a TV show.",lead:"Almost 10,000 questions on eve
  HOW:{solo:["Pick one category. One tap and you’re playing.","No Vowels: type the answer. Gibberish: say it out loud, then flip the card. Trivia: tap the answer.","Beat your best score. It’s saved on this device."],shout:["A puzzle fills the screen: a name with its vowels missing, or gibberish to read out loud.","Shout the answer! Tap the team that said it first, then that team types it in. The game checks it.","A fast answer scores 3. The clue fills in as the time runs, and each step costs a point."],quiz:["Teams take turns. Each turn is one question with choices.","Tap the answer before the timer ends. The game checks it for you.","Three right in a row earns a bonus point. Most points wins."],board:["Teams take turns picking a tile: 200, 400 or 600.","The team taps its answer and the game checks it. Wrong? Another team can steal.","Each team has three lifelines. Watch for hidden wager, free-for-all and mystery tiles."],rapid:["One team plays at a time, against the clock.","Tap the right answer as fast as you can. The game checks every answer.","After every team has played, the most correct answers wins."],potato:["Pass the phone around the circle.","Whoever holds it taps the answer. Only a right answer passes it on.","The bomb blows at a random moment. If you’re holding it, you lose a life."]},
  gn:{nv:"No Vowels",gb:"Gibberish",mix:"Mix them all"},gd:{nv:"Name it from its consonants",gb:"Read it out loud until it clicks",mix:"Every puzzle, shuffled"},
  shGame:"Pick a game",shCat:"Category",shAllC:"Everything",shWho:"Who’s playing",solo:"Just me",teamsL:"Teams",shLvl:"Difficulty",lv:["Any","Easy","Medium","Hard"],shN:"Clues per game",shSec:"Seconds per clue",
- typePh:"Type it. It counts when you stop",hadIt:"😅 You had it! You typed it, then changed it.",go:"Go",showMore:"Show more",nope:"Not quite. Try again",ptsN:n=>n===1?"1 pt":n+" pts",clueOf:(a,b)=>`Clue ${a} of ${b}`,nClues:n=>n.toLocaleString("en")+" clues",needClues:"No clues here yet. Pick another category.",
+ typePh:"Type the answer",hadIt:"😅 You had it! You typed it, then changed it.",go:"Go",showMore:"Show more",nope:"Not quite. Try again",ptsN:n=>n===1?"1 pt":n+" pts",clueOf:(a,b)=>`Clue ${a} of ${b}`,nClues:n=>n.toLocaleString("en")+" clues",needClues:"No clues here yet. Pick another category.",
+ grpParty:"With friends",grpSolo:"On your own",offline:"No connection. Try again when you're online.",
+ short:{shout:"Name with no vowels. First to shout it wins",gib:"Read nonsense out loud until it clicks",quiz:"Take turns, tap the answer",board:"Pick tiles, steal, dodge traps",rapid:"One minute per team",potato:"Answer before it blows",solo:"Any topic, beat your best"},
+ autoTip:"No need to press Go. A right answer counts when you stop typing.",
+ daysT:"Your days",daysD:"Days you missed, your streak and scores",dPlayed:"Played",dStreak:"Streak",dBest:"Longest",dAvg:"Average",dNone:"Play",dWeek:"Last 7 days",dList:"Catch up",dEmpty:"The first daily was yesterday's. Come back tomorrow for one to catch up on.",dNote:"Catching up doesn't change your streak.",
+ saved:"We forgave one missed day. Your streak lives.",
+ remind:"Remind me daily at 9 pm",install:"Add to home screen",installHow:"Tap your browser's Share button, then “Add to Home Screen”.",
+ chT:"Challenge a friend",chD:"They get the same puzzles and see your score.",yourName:"Your name",chWA:"WhatsApp",chMore:"More apps",pic:"Picture for Stories",picSaved:"Picture saved. Share it from your photos.",
+ chFrom:n=>"A challenge from "+n+"!",aFriend:"a friend",chScore:(a,b)=>`Score to beat: ${a} of ${b}.`,chSame:n=>`The same ${n} puzzles, in the same order.`,picHold:"Or press and hold the picture to save it.",save:"Save",chNew:"New round",chGo:"I'm in",chNo:"Not now",chOld:"This challenge is too old. Pick a game below.",you:"You",
+ vsWin:n=>`You beat ${n}!`,vsLose:n=>`This one goes to ${n}.`,vsTie:"A tie! Settle it with a new round.",
+ sDaily:(n,sc)=>`Fawazeer Daily #${n}: ${sc}/15`,sSolo:(nm,a,b)=>`Fawazeer, ${nm}: ${a} of ${b}`,sBeat:"Same puzzles. Can you beat me?",
+ sWin:(n,a,b)=>`I beat ${n} on Fawazeer, ${a} to ${b} 😎`,sLose:(n,a,b)=>`${n} beat me on Fawazeer, ${b} to ${a}. Rematch!`,sTie:(n,a)=>`${n} and I tied on Fawazeer: ${a} each.`,sParty:(n,s)=>`${n} won our Fawazeer night with ${s} 🏆`,sPlay:"Play here:",
+ pGuess:"Can you get this one?",pWin:"The winner",sendRes:"Send the result",
  dailyT:"Daily 5",dailyD:"5 puzzles, the same for everyone today. Keep your streak going.",dailyGo:"Play",dailyCont:"Continue",dailyDone:s=>`Done: ${s}/15`,nextIn:x=>"Next in "+x,dailyN:n=>"Daily #"+n,streakN:n=>`🔥 ${n}-day streak`,share:"Share",copied:"Copied. Paste it anywhere",seeRes:"See",
- shareDaily:(n,sc,g,st)=>`Fawazeer Daily #${n} · ${sc}/15\n${g}${st>1?"\n🔥 "+st+" days":""}`,shareSolo:(sc,nm)=>`I scored ${sc} in Fawazeer${nm?" ("+nm+")":""}. Can you beat it?`,
+
  soPick:"Pick a category",oneT:"One topic",mixT:"Mix topics",mixAll:"Mix of everything",playN:n=>`Play ${n} topic${n===1?"":"s"}`,pickSome:"Tap the topics you want, then press play.",nSel:n=>n+" picked",oneHint:"Tap a topic to play it.",mixName:"Your mix",tabT:"Trivia",surprise:"🎲 Surprise me",bestB:n=>"★ Best "+n,flipIt:"Flip",tapFlip:"Tap to flip",itIs:"It’s",gotIt2:"✓ Got it",missed:"✗ Missed",cardOf:(a,b)=>`Card ${a} of ${b}`,
  yourScore:"Your score",solved:(a,b)=>`${a} of ${b} solved`,best:n=>"Best: "+n,newBest:"New best!",playAgain:"Play again",next:"Next",plusTo:(p,n)=>`+${p} to ${n}`,
  qn:"Questions per team",qtime:"Seconds per question",turnOf:n=>n+"’s turn",qOf:(a,b)=>`Question ${a} of ${b}`,tapAnswer:"Tap the answer",streak:n=>`${n} in a row! +1 bonus`,
@@ -450,9 +521,21 @@ ar:{h1:"سهرة الصحاب، بس على طريقة برامج المسابق
  HOW:{solo:["اختار فئة واحدة. دوسة واحدة وتبدأ.","من غير نقط: اكتب الإجابة. إنجليزي بالمصري: اقراها بصوت عالي واقلب الكارت. الأسئلة: اختار الإجابة.","اكسر أحسن نتيجة ليك. بتتحفظ على الجهاز ده."],shout:["لغز بيملا الشاشة: اسم من غير نقط، أو كلام إنجليزي لو قريته بصوت عالي هيطلع مصري.","قول الإجابة بصوت عالي! دوسوا على الفريق اللي قالها الأول، وبعدين يكتبها، واللعبة تصححها.","الإجابة السريعة بـ 3 نقط. اللغز بيوضح مع الوقت، وكل مرة بتقل نقطة."],quiz:["الفرق بتلعب بالدور. كل دور سؤال واحد بالاختيارات.","دوس على الإجابة قبل الوقت ما يخلص، واللعبة هتصححلك.","3 إجابات صح ورا بعض تديك نقطة زيادة. اللي يجمع أكتر يكسب."],board:["الفرق بتختار مربع بالدور: 200 أو 400 أو 600.","الفريق يدوس على إجابته واللعبة بتصحح. غلط؟ أي فريق تاني يخطفها.","كل فريق معاه 3 وسايل مساعدة. خلّوا بالكم من مربعات الرهان والمفاجآت."],rapid:["فريق واحد بيلعب في المرة ضد الوقت.","دوسوا على الإجابة الصح بأسرع ما تقدروا. اللعبة بتصحح كل إجابة.","بعد ما كل الفرق تلعب، اللي جاوب صح أكتر يكسب."],potato:["لفّوا الموبايل على بعض في دايرة.","اللي في إيده الموبايل يدوس على الإجابة. الإجابة الصح بس هي اللي تعدّيه.","القنبلة بتنفجر في وقت محدش عارفه. لو في إيدك، تخسر روح."]},
  gn:{nk:"من غير نقط",gb:"إنجليزي بالمصري",mix:"خليط"},gd:{nk:"اعرف الاسم من غير النقط",gb:"اقراها بصوت عالي وهتفهم",mix:"كل الألغاز مع بعض"},
  shGame:"اختار اللعبة",shCat:"الفئة",shAllC:"كله",shWho:"مين بيلعب",solo:"أنا لوحدي",teamsL:"فرق",shLvl:"الصعوبة",lv:["أي حاجة","سهل","متوسط","صعب"],shN:"عدد الألغاز",shSec:"ثواني لكل لغز",
- typePh:"اكتبها. بتتحسب لما تبطّل كتابة",hadIt:"😅 كنت كاتبها صح ومسحتها!",go:"يلا",showMore:"وضّح أكتر",nope:"لأ، جرّب تاني",ptsN:n=>n===1?"نقطة":n+" نقط",clueOf:(a,b)=>`لغز ${a} من ${b}`,nClues:n=>n.toLocaleString("en")+" لغز",needClues:"مفيش ألغاز هنا لسه. اختار فئة تانية.",
- dailyT:"فزورة اليوم",dailyD:"5 ألغاز، هي هي لكل الناس النهارده. حافظ على السلسلة.",dailyGo:"العب",dailyCont:"كمّل",dailyDone:s=>`خلصت: ${s}/15`,nextIn:x=>"الجاية بعد "+x,dailyN:n=>"فزورة اليوم #"+n,streakN:n=>`🔥 ${n} يوم ورا بعض`,share:"شارك",copied:"اتنسخت. الزقها في أي حتة",seeRes:"شوف",
- shareDaily:(n,sc,g,st)=>`فوازير · فزورة اليوم #${n} · ${sc}/15\n${g}${st>1?"\n🔥 "+st+" يوم":""}`,shareSolo:(sc,nm)=>`جبت ${sc} في فوازير${nm?" ("+nm+")":""}. تقدر تغلبني؟`,
+ typePh:"اكتب الإجابة",hadIt:"😅 كنت كاتبها صح ومسحتها!",go:"يلا",showMore:"وضّح أكتر",nope:"لأ، جرّب تاني",ptsN:n=>n===1?"نقطة":n+" نقط",clueOf:(a,b)=>`لغز ${a} من ${b}`,nClues:n=>n.toLocaleString("en")+" لغز",needClues:"مفيش ألغاز هنا لسه. اختار فئة تانية.",
+ grpParty:"مع الشلة",grpSolo:"لوحدك",offline:"مفيش نت. جرّب تاني لما النت يرجع.",
+ short:{shout:"اسم من غير نقط. أسرع فريق يقوله يكسب",gib:"كلام إنجليزي بيتقري مصري",quiz:"كل فريق بدوره، دوسوا على الإجابة",board:"مربعات وخطف وفخاخ",rapid:"دقيقة واحدة لكل فريق",potato:"جاوب قبل ما تنفجر",solo:"أي موضوع، واكسر رقمك"},
+ autoTip:"مش لازم تدوس يلا. الإجابة الصح بتتحسب لما تبطّل كتابة.",
+ daysT:"أيامك",daysD:"أيام فاتتك، والسلسلة ونتايجك",dPlayed:"لعبت",dStreak:"السلسلة",dBest:"أطول سلسلة",dAvg:"المتوسط",dNone:"العب",dWeek:"آخر 7 أيام",dList:"الحق اللي فاتك",dEmpty:"لسه مفيش أيام فاتت. تعالى بكرة.",dNote:"اللي فات مش بيغيّر السلسلة.",
+ saved:"سامحناك في يوم واحد. السلسلة لسه شغالة.",
+ remind:"فكّرني كل يوم الساعة 9 بالليل",install:"حطها على الشاشة الرئيسية",installHow:"دوس على زرار المشاركة في المتصفح، وبعدين «إضافة إلى الشاشة الرئيسية».",
+ chT:"تحدّي لصاحبك",chD:"هيلعب نفس الألغاز ويشوف نتيجتك.",yourName:"اسمك",chWA:"واتساب",chMore:"تطبيقات تانية",pic:"صورة للستوري",picSaved:"الصورة اتحفظت. شاركها من الصور عندك.",
+ chFrom:n=>"تحدّي من "+n+"!",aFriend:"صاحبك",chScore:(a,b)=>`النتيجة اللي محتاج تعدّيها: ${a} من ${b}.`,chSame:n=>`نفس الـ${n} ألغاز بنفس الترتيب.`,picHold:"أو دوس مطوّلًا على الصورة واحفظها.",save:"احفظ",chNew:"جولة جديدة",chGo:"قبلت التحدّي",chNo:"مش دلوقتي",chOld:"التحدّي ده قديم. اختار لعبة من تحت.",you:"إنت",
+ vsWin:n=>`الكسبان إنت! ${n} لازم يرد.`,vsLose:n=>`المرة دي لـ${n}.`,vsTie:"تعادل! محتاجين ماتش فاصل.",
+ sDaily:(n,sc)=>`فوازير · فزورة رقم ${n}: ${sc}/15`,sSolo:(nm,a,b)=>`فوازير · ${nm}: ${a} من ${b}`,sBeat:"نفس الألغاز ليك. تقدر تكسبني؟",
+ sWin:(n,a,b)=>`كسبت ${n} في فوازير ${a} مقابل ${b} 😎`,sLose:(n,a,b)=>`${n} كسبني في فوازير ${b} مقابل ${a}. عايز ماتش تاني!`,sTie:(n,a)=>`تعادلت مع ${n} في فوازير: ${a} لكل واحد.`,sParty:(n,s)=>`${n} كسب سهرة فوازير بـ${s} 🏆`,sPlay:"العب من هنا:",
+ pGuess:"تعرف دي؟",pWin:"والكسبان",sendRes:"ابعت النتيجة",
+ dailyT:"فزورة اليوم",dailyD:"5 ألغاز، هي هي لكل الناس النهارده. حافظ على السلسلة.",dailyGo:"العب",dailyCont:"كمّل",dailyDone:s=>`خلصت: ${s}/15`,nextIn:x=>"الجاية بعد "+x,dailyN:n=>"فزورة رقم "+n,streakN:n=>`🔥 ${n} يوم ورا بعض`,share:"شارك",copied:"اتنسخت. الزقها في أي حتة",seeRes:"شوف",
+
  soPick:"اختار فئة",oneT:"موضوع واحد",mixT:"اخلط مواضيع",mixAll:"خليط من كل حاجة",playN:n=>`العب ${n} ${n===1?"موضوع":n<=10?"مواضيع":"موضوع"}`,pickSome:"اختار المواضيع اللي عايزها وبعدين دوس العب.",nSel:n=>"اخترت "+n,oneHint:"دوس على أي موضوع وابدأ.",mixName:"خليطك",tabT:"أسئلة",surprise:"🎲 فاجئني",bestB:n=>"★ أحسن "+n,flipIt:"اقلب",tapFlip:"دوس عشان تقلب",itIs:"دي",gotIt2:"✓ عرفتها",missed:"✗ معرفتهاش",cardOf:(a,b)=>`كارت ${a} من ${b}`,
  yourScore:"نتيجتك",solved:(a,b)=>`حليت ${a} من ${b}`,best:n=>"أحسن نتيجة: "+n,newBest:"رقم قياسي جديد!",playAgain:"العب تاني",next:"اللي بعده",plusTo:(p,n)=>`+${p} لـ ${n}`,
  qn:"أسئلة لكل فريق",qtime:"ثواني لكل سؤال",turnOf:n=>"دور "+n,qOf:(a,b)=>`سؤال ${a} من ${b}`,tapAnswer:"دوس على الإجابة",streak:n=>`${n} صح ورا بعض! +1 زيادة`,
@@ -495,7 +578,7 @@ const rnd=a=>a[Math.random()*a.length|0];
 
 /* Links can open a language and a game: ?lang=ar&mode=gib. A first visit without a link follows the browser's language. */
 const QP=new URLSearchParams(location.search);
-let LANG=["en","ar"].includes(QP.get("lang"))?QP.get("lang"):load("fz2-lang")||(/^ar/i.test(navigator.language||"")?"ar":"en");const T=()=>TX[LANG];
+let LANG=window.FZLANG;const T=()=>TX[LANG];
 let MODE=load("fz2-mode")||"quiz";
 
 /* ================= PACKS ================= */
@@ -598,7 +681,9 @@ function step(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l--
   raf=parts.length?requestAnimationFrame(step):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
 function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
 const ov=$("#ov"),card=$("#card");
-function openOv(html,danger){card.className="card"+(danger?" danger":"");card.innerHTML='<div class="bulbs"></div>'+html;ov.hidden=false;card.style.animation="none";card.offsetWidth;card.style.animation=""}
+function openOv(html,danger){card.className="card"+(danger?" danger":"");card.innerHTML='<div class="bulbs"></div>'+html;ov.hidden=false;ov.scrollTop=0;card.onclick=null;card.style.animation="none";card.offsetWidth;card.style.animation=""}
+/* iPhones slide the keyboard over the page instead of shrinking it, so the card area is cut to what is still visible. */
+if(window.visualViewport){const vv=visualViewport,fitKb=()=>{const kb=Math.round(innerHeight-vv.height-vv.offsetTop),up=kb>120&&vv.scale<1.05;ov.style.bottom=up?kb+"px":"";const a=document.activeElement;if((up||innerHeight<520)&&a&&ov.contains(a)&&a.tagName==="INPUT"){const d=a.getBoundingClientRect().bottom+14-(vv.offsetTop+vv.height);if(d>0)ov.scrollTop+=d}};vv.addEventListener("resize",fitKb);vv.addEventListener("scroll",fitKb)}
 function closeOv(){ov.hidden=true;card.innerHTML="";hush()}
 function shakeCard(){card.classList.remove("shake");card.offsetWidth;card.classList.add("shake")}
 let tm=null,left=0,tot=1,tEnd=null;
@@ -630,6 +715,7 @@ const SVG={
  quiz:`<svg viewBox="0 0 76 76"><rect x="6" y="8" width="64" height="60" rx="12" style="fill:var(--deep)" stroke="#ffc83d" stroke-width="2"/><rect x="14" y="18" width="48" height="10" rx="5" fill="#12308a"/><rect x="14" y="33" width="48" height="10" rx="5" fill="#2ee6a0"/><rect x="14" y="48" width="48" height="10" rx="5" fill="#12308a"/><path d="M52 36l3 3 6-6" stroke="#06261b" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
  solo:`<svg viewBox="0 0 76 76"><g transform="rotate(-8 38 40)"><rect x="12" y="12" width="40" height="52" rx="8" fill="#12308a" stroke="#2a4bb0" stroke-width="2"/></g><rect x="24" y="10" width="40" height="54" rx="8" style="fill:var(--deep)" stroke="#ffc83d" stroke-width="2.5"/><text x="44" y="47" font-size="28" fill="#ffc83d" text-anchor="middle" font-family="Lilita One,sans-serif">?</text><circle cx="58" cy="58" r="10" fill="#2ee6a0"/><path d="M53 58l3.5 3.5 6.5-7" stroke="#06261b" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
  potato:`<svg viewBox="0 0 76 76"><circle cx="34" cy="46" r="24" style="fill:var(--deep)" stroke="#ffc83d" stroke-width="3"/><circle cx="26" cy="38" r="6" fill="rgba(255,255,255,.18)"/><rect x="42" y="16" width="12" height="10" rx="2" transform="rotate(35 48 21)" fill="#2a4bb0"/><path d="M52 16 q8 -8 14 -2" stroke="#fff7e6" stroke-width="2.5" fill="none"/><g class="fuse"><circle cx="67" cy="13" r="5" fill="#ff5a5f"/><circle cx="67" cy="13" r="2.5" fill="#ffc83d"/></g></svg>`};
+const daysSVG=`<svg viewBox="0 0 76 76" aria-hidden="true"><rect x="6" y="12" width="64" height="58" rx="12" style="fill:var(--deep)" stroke="#ffc83d" stroke-width="2.5"/><path d="M22 6v12M54 6v12" stroke="#ffc83d" stroke-width="4" stroke-linecap="round"/><rect x="15" y="28" width="12" height="12" rx="3" fill="#2ee6a0"/><rect x="32" y="28" width="12" height="12" rx="3" fill="#2ee6a0"/><rect x="49" y="28" width="12" height="12" rx="3" fill="none" stroke="#b8c4ef" stroke-width="2" stroke-dasharray="3 3"/><rect x="15" y="47" width="12" height="12" rx="3" fill="#ffc83d"/><rect x="32" y="47" width="12" height="12" rx="3" fill="#ff5a5f"/></svg>`;
 const bombSVG=`<svg class="bomb" viewBox="0 0 76 76" aria-hidden="true"><circle cx="34" cy="46" r="24" style="fill:var(--deep)" stroke="#ffc83d" stroke-width="3"/><circle cx="26" cy="38" r="6" fill="rgba(255,255,255,.18)"/><rect x="42" y="16" width="12" height="10" rx="2" transform="rotate(35 48 21)" fill="#2a4bb0"/><path d="M52 16 q8 -8 14 -2" stroke="#fff7e6" stroke-width="2.5" fill="none"/><g class="fuse"><circle cx="67" cy="13" r="6" fill="#ff5a5f"/><circle cx="67" cy="13" r="3" fill="#ffc83d"/></g></svg>`;
 /* On by default from 1 December to 7 January only. */
 /* Seasons: Christmas (1 Dec to 7 Jan) and Ramadan (from ramadanStart in site.config.json, 3 days early, for 30 days). Preview one with ?season=ramadan or ?season=xmas. */
@@ -655,8 +741,9 @@ function applyLang(){document.documentElement.lang=LANG;document.documentElement
 function renderSetup(){
   paintDaily();const t=T(),list=allPacks(),total=list.reduce((s,p)=>s+pool(p.id).length,0);
   $("#h1").textContent=XMAS?t.hX:RAM?t.hR:t.h1;$("#lead").textContent=t.lead;
-  $("#modes").innerHTML=["shout","gib","solo","quiz","board","rapid","potato"].map(m=>`<button class="mode" data-m="${m}" aria-pressed="${m==="gib"?MODE==="shout"&&SHO.game==="gb":m==="shout"?MODE==="shout"&&SHO.game!=="gb":m===MODE}">${m==="shout"?shoutSVG():m==="gib"?gibSVG():SVG[m]}<span><b>${esc(t.modes[m][0])}</b><span>${esc(t.modes[m][1])}</span></span></button>`).join("");
-  const both=["en","ar"].reduce((n,l)=>{const k=LANG;LANG=l;const c=builtIn().reduce((a,p)=>a+p.q.length,0);LANG=k;return n+c},0);
+  const tile=m=>`<button class="mode" data-m="${m}" aria-pressed="${m==="gib"?MODE==="shout"&&SHO.game==="gb":m==="shout"?MODE==="shout"&&SHO.game!=="gb":m===MODE}">${m==="shout"?shoutSVG():m==="gib"?gibSVG():SVG[m]}<span><b>${esc(t.modes[m][0])}</b><span>${esc(t.short[m])}</span></span></button>`;
+  $("#modes").innerHTML=`<h2 class="grp">${esc(t.grpParty)}</h2><div class="modes m2">${["shout","gib","quiz","board","rapid","potato"].map(tile).join("")}</div><h2 class="grp">${esc(t.grpSolo)}</h2><div class="modes m2 solo">${tile("solo")}<button class="mode" id="daysBtn">${daysSVG}<span><b>${esc(t.daysT)}</b><span>${esc(t.daysD)}</span></span></button></div>`;
+  const both=+metaOf("fz-total")||list.reduce((a,p)=>a+p.q.length,0);
   $("#stats").innerHTML=`<div><b>${both.toLocaleString("en")}</b>${esc(t.stQ)}</div><div><b>${list.length}</b>${esc(t.stP)}</div>${sample?`<div><b>∞</b>${esc(t.stE)}</div>`:""}`;
   const isP=MODE==="potato",R=roster[MODE],max=isP?12:4;
   $("#whoH").textContent=isP?t.players:t.teams;$("#whoCount").textContent=isP?t.nP(R.length):t.of4(R.length);
@@ -681,7 +768,7 @@ function renderSetup(){
   $("#skipFinal").textContent=t.skipFinal;
   const g=load("fz2-board-"+LANG);$("#resumeBox").hidden=!(MODE==="board"&&g);$("#resumeBtn").textContent=t.resume;
 }
-$("#modes").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;MODE=b.dataset.m;if(MODE==="gib"){MODE="shout";shLoad();SHO.game="gb";SHO.cat="all";save("fz4-shout-"+LANG,SHO)}else if(MODE==="shout"&&SHO.game==="gb"){shLoad();SHO.game=(shGames()[0]||{}).id||"mix";SHO.cat="all";save("fz4-shout-"+LANG,SHO)}save("fz2-mode",MODE);SFX.open();renderSetup();if(innerWidth<900)document.querySelector(".panel").scrollIntoView({behavior:"smooth",block:"start"})});
+$("#modes").addEventListener("click",e=>{if(e.target.closest("#daysBtn"))return openDays();const b=e.target.closest("[data-m]");if(!b)return;MODE=b.dataset.m;if(MODE==="gib"){MODE="shout";shLoad();SHO.game="gb";SHO.cat="all";save("fz4-shout-"+LANG,SHO)}else if(MODE==="shout"&&SHO.game==="gb"){shLoad();SHO.game=(shGames()[0]||{}).id||"mix";SHO.cat="all";save("fz4-shout-"+LANG,SHO)}save("fz2-mode",MODE);SFX.open();renderSetup();if(innerWidth<900)document.querySelector(".panel").scrollIntoView({behavior:"smooth",block:"start"})});
 $("#topicSeg").addEventListener("click",e=>{const b=e.target.closest("[data-tm]");if(!b)return;topicMode[MODE]=b.dataset.tm;save("fz3-topics",topicMode);SFX.tick();renderSetup()});
 $("#who").addEventListener("input",e=>{const i=+e.target.id.slice(2);roster[MODE][i]=e.target.value});
 $("#who").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b||b.disabled)return;roster[MODE].splice(+b.dataset.rm,1);renderSetup()});
@@ -695,7 +782,11 @@ $("#shufBtn").onclick=()=>{picked[MODE]=shuf(allPacks().map(p=>p.id)).slice(0,MO
 $("#allBtn").onclick=()=>{const all=allPacks().map(p=>p.id);picked[MODE]=picked[MODE].length===all.length?[]:all;renderSetup()};
 $("#opts").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;opt[b.closest("[data-o]").dataset.o]=+b.dataset.v;save("fz2-opt",opt);renderSetup()});
 $("#opts").addEventListener("change",e=>{if(e.target.id==="endlessCb"){endless=e.target.checked;save("fz2-endless",endless)}});
-$("#langBtn").onclick=()=>{LANG=LANG==="ar"?"en":"ar";save("fz2-lang",LANG);applyLang();resetForLang();renderSetup();SFX.up()};
+/* The files hold both languages in places, so a language starts from an empty shelf and loads its files in order. */
+const loaded=new Set([LANG]);
+async function loadLang(l){if(loaded.has(l))return;builtIn();FZX[l]={};
+  for(const f of FZFILES[l])await new Promise((ok,no)=>{const x=document.createElement("script");x.src=f;x.onload=ok;x.onerror=no;document.head.append(x)});loaded.add(l)}
+$("#langBtn").onclick=async()=>{const l=LANG==="ar"?"en":"ar",b=$("#langBtn");b.disabled=true;try{await loadLang(l)}catch(e){toast(T().offline);b.disabled=false;return}b.disabled=false;LANG=l;save("fz2-lang",LANG);try{history.replaceState(null,"",location.pathname)}catch(e){}applyLang();resetForLang();renderSetup();SFX.up()};
 $("#homeBtn").onclick=goHome;
 function goHome(){closeOv();shStop();SH=null;FC=null;SQ=null;stopTimer();potatoStop();rfStop();QZ=null;$("#board").hidden=true;$("#setup").hidden=false;$("#homeBtn").hidden=true;$("#undoBtn").hidden=true;$("#langBtn").hidden=false;renderSetup()}
 /* Counting: each step opens a tiny empty page (c/…) that holds only the visitor counter, so Cloudflare lists starts, finishes, shares and traffic sources as pages. No names, no ids. */
@@ -887,7 +978,9 @@ function endScreen(list,rematch,unit){
   const T_=T(),o=list.slice().sort((x,y)=>y.s-x.s),w=o[0],tie=o.length>1&&o[1].s===w.s;
   openOv(`<div class="big" style="margin-top:12px">${esc(T_.winnerIs)}</div><div class="win" style="--tw:${w.c}">${esc(tie?T_.tie:w.n)}</div>
   <div class="pod">${o.map((x,r)=>`<div style="--tc:${x.c}"><i>${r+1}</i><span>${esc(x.n)}</span><b>${x.s}${unit?" "+esc(unit):""}</b></div>`).join("")}</div>
-  <div class="acts"><button class="btn" id="again">${esc(T_.rematch)}</button><button class="btn ghost" id="newg">${esc(T_.newSetup)}</button></div>`);
+  <div class="acts"><button class="btn" id="again">${esc(T_.rematch)}</button><button class="btn ghost" id="newg">${esc(T_.newSetup)}</button></div>
+  <div class="keep"><button id="shWA">${ICON("share")}${esc(T_.sendRes)}</button><button id="shPic">${ICON("cam")}${esc(T_.pic)}</button></div>`);
+  shareWire({text:()=>tie?T_.tie+" "+o.filter(x=>x.s===w.s).map(x=>x.n).join(" · "):T_.sParty(w.n,w.s+(unit?" "+unit:"")),pic:()=>({title:tie?T_.tie:T_.pWin,big:tie?"":w.n,name:true,rows:o.slice(0,6).map(x=>({...x,s:x.s+(unit?" "+unit:"")})),puzzle:o.length<4?teaser(dailyList(today())):null})});
   SFX.fan();confetti(260,[w.c,"#ffc83d","#fff","#ff5a5f"]);setTimeout(()=>confetti(160),900);speak(tie?T_.tie:w.n);
   $("#again").onclick=rematch;$("#newg").onclick=goHome;
 }
@@ -979,6 +1072,9 @@ const IC={
  columns:'<path d="M3 9.5 12 4l9 5.5M5 9.5h14M6 9.5V18M10 9.5V18M14 9.5V18M18 9.5V18M3.5 21h17M4.5 18h15"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.3 2"/>',
  cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
+ cam:'<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m5 18 5-5 3 3 3-3.500 4 4"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15z"/><path d="M10 20.500h4"/>',
+ home:'<rect x="6" y="2.500" width="12" height="19" rx="3"/><path d="M12 8v6M9 11h6"/>',
  share:'<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
  grid:'<rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/>',
  sparkle:'<path d="M12 3c.7 4.3 2 5.6 6.3 6.3-4.3.7-5.6 2-6.3 6.3-.7-4.3-2-5.6-6.3-6.3C10 8.6 11.3 7.3 12 3z"/><path d="M18.5 15c.3 1.7.8 2.2 2.5 2.5-1.7.3-2.2.8-2.5 2.5-.3-1.7-.8-2.2-2.5-2.5 1.7-.3 2.2-.8 2.5-2.5z"/>',
@@ -1051,7 +1147,7 @@ function shPaint(){if(!SH)return;const q=SH.q,st=SH.st,c=$("#shClue");if(!c)retu
 function shAdvance(){if(!SH||SH.done||SH.st>=2)return;SH.st++;SFX.reveal();shPaint()}
 function shQ(){shStop();const T_=T(),q=SH.list[SH.k];SH.q=q;SH.st=0;SH.done=false;SH.had=false;shUsed.add(h32(q.q));save("fz4-shused-"+LANG,[...shUsed].slice(-6000));
   const ar=q.g==="nk"||/[؀-ۿ]/.test(clueOfQ(q));
-  const headIn=`<span class="tag g">${esc(T_.clueOf(SH.k+1,SH.list.length))}</span><span class="tag">${esc(catName(q.cat))}</span>${SH.daily?`<span class="tag" style="color:var(--ok)">${esc(ramDay()?T_.ramT(ramDay()):T_.dailyN(dayNo(today())))}</span>`:SH.solo?`<span class="tag" style="color:var(--ok)">${esc(T_.score)} ${SH.score}</span>`:""}<button class="icon xbtn" id="shX" aria-label="${esc(T_.cancel)}">×</button>`,prompt=q.q.replace(/\{\{.+?\}\}/,"").trim();
+  const headIn=`<span class="tag g">${esc(T_.clueOf(SH.k+1,SH.list.length))}</span><span class="tag">${esc(catName(q.cat))}</span>${SH.ds?`<span class="tag" style="color:var(--ok)">${esc(dayTitle(SH.ds))}</span>`:SH.solo?`<span class="tag" style="color:var(--ok)">${esc(T_.score)} ${SH.score}</span>`:""}<button class="icon xbtn" id="shX" aria-label="${esc(T_.cancel)}">×</button>`,prompt=q.q.replace(/\{\{.+?\}\}/,"").trim();
   /* Solo keeps the same answer box between clues, so a phone keyboard stays open (iOS will not reopen it without a tap). */
   const reuse=SH.solo&&!ov.hidden&&$("#shF")&&$("#shClue");
   if(reuse){card.querySelector(".qhead").innerHTML=headIn;card.querySelector(".shp").textContent=prompt;$("#shClue").className="clue big2"+(ar?" ar":"")+(q.g==="rid"?" rid":"");$("#shAns").innerHTML="";$("#shSkip").hidden=false;$("#shMsg").textContent="";const I0=$("#shI");I0.value="";I0.classList.remove("bad");$("#shMore").disabled=false}
@@ -1082,16 +1178,16 @@ function shQ(){shStop();const T_=T(),q=SH.list[SH.k];SH.q=q;SH.st=0;SH.done=fals
       $("#shWhoB").querySelectorAll("[data-w]").forEach(x=>{if(SH.out.includes(+x.dataset.w))x.disabled=true});$("#shWhoB").hidden=false;$("#shWhoT").textContent=T_.anyoneElse;$("#shWhoT").style.color=""}}
   const ms=SH.sec*1000;shTO.push(setTimeout(shAdvance,ms/3),setTimeout(shAdvance,ms*2/3));startTimer(SH.sec,()=>shEnd(null));speak(say(q.q))}
 function shEnd(w){if(!SH||SH.done)return;SH.done=true;shStop();const q=SH.q,T_=T(),pts=3-SH.st,last=SH.k+1>=SH.list.length;let line="";
-  if(SH.solo){if(w===true){SH.score+=pts;SH.got++;SFX.ok();confetti(60);line=`+${pts}`}else SFX.no();if(SH.daily)dailyRecord(w===true?pts:0)}
+  if(SH.solo){if(w===true){SH.score+=pts;SH.got++;SFX.ok();confetti(60);line=`+${pts}`}else SFX.no();if(SH.daily)dailyRecord(w===true?pts:0);else if(SH.ds)SH.res.push(w===true?pts:0)}
   else if(w!=null&&w>=0){const t=SH.teams[w];t.s+=pts;SFX.ok();confetti(70,[t.c,"#ffc83d"]);line=T_.plusTo(pts,t.n)}else SFX.no();
   if(!line)shakeCard();
   $("#shMore").disabled=true;if(SH.solo)$("#shSkip").hidden=true;$(SH.solo?"#shAns":"#shAct").innerHTML=`<div class="ans"><small>${esc(T_.answerIs)}</small><div class="a" dir="auto">${esc(q.a)}</div>${line?`<div class="plus">${esc(line)}</div>`:SH.solo&&SH.had?`<div class="plus" style="color:var(--coral)">${esc(T_.hadIt)}</div>`:""}</div><div class="acts"><button class="btn" id="shNext">${esc(last?T_.results:T_.next)}</button></div>`;
   $("#shNext").onclick=shNext;speak(q.a);
   if(SH.solo&&w===true)shTO.push(setTimeout(()=>{if(SH&&SH.done&&$("#shNext"))shNext()},1600))}
-function shNext(){if(!SH)return;shStop();SH.k++;if(SH.k<SH.list.length)return shQ();if(SH.daily)return dailyFinish();
+function shNext(){if(!SH)return;shStop();SH.k++;if(SH.k<SH.list.length)return shQ();if(SH.daily)return dailyFinish();if(SH.ds)return pastFinish();
   const T_=T(),names=SH.names;
   const o=SH.o;if(!SH.solo){const teams=SH.teams;SH=null;return endScreen(teams,()=>shStart(names,o),T_.pts)}
-  const r={name:o.name||(o.cat==="all"?T_.gn[o.game]:catName(o.cat)),key:o.key||"t|"+o.game+"|"+o.cat,score:SH.score,got:SH.got,n:SH.list.length,again:()=>shStart([],o)};SH=null;soloEnd(r)}
+  const r={name:o.name||(o.cat==="all"?T_.gn[o.game]:catName(o.cat)),key:o.key||"t|"+o.game+"|"+o.cat,score:SH.score,got:SH.got,n:SH.list.length,max:SH.list.length*3,kind:"t",list:SH.list,vs:SH.vs,again:()=>shStart([],o)};SH=null;soloEnd(r)}
 
 /* ================= SOLO ================= */
 /* One category, one player. Each kind of category plays its own way: typed clues, flip cards, or tap-the-answer trivia. */
@@ -1122,10 +1218,15 @@ function soloMix(){const t=T(),sel=solSel(),tiles=soloTiles().filter(x=>sel.incl
   if(k0.kind==="q")return soloGo({kind:"q",id:"mix",ids:tiles.flatMap(x=>x.ids),n:t.mixName,key});
   soloGo({kind:k0.kind,game:k0.game,cat:"all",cats:tiles.map(x=>x.cat),n:t.mixName,key})}
 function soloGo(x){if(!x)return;SFX.open();howThen(()=>x.kind==="t"?shStart([],{game:x.game,cat:x.cat,cats:x.cats,key:x.key,name:x.n,lvl:0,solo:true}):x.kind==="f"?fcStart(x):sqStart(x))}
-function soloEnd(r){count("finish-solo");const T_=T(),prev=bestOf(r.key),nb=r.score>prev;if(nb){const B=load("fz4-best-"+LANG)||{};B[r.key]=r.score;save("fz4-best-"+LANG,B)}
-  openOv(`<div class="big" style="margin-top:12px">${esc(T_.yourScore)}</div><div class="win" style="--tw:var(--gold)">${r.score} ${esc(r.unit||T_.pts)}</div><p class="evd">${esc(T_.solved(r.got,r.n))}</p><p class="evd" style="color:${nb&&prev?"var(--ok)":"var(--dim)"};font-weight:700">${esc(nb&&prev?T_.newBest:T_.best(Math.max(r.score,prev)))}</p>
-  <div class="acts"><button class="btn" id="again">${esc(T_.playAgain)}</button><button class="btn ok" id="soShare">${esc(T_.share)}</button><button class="btn ghost" id="newg">${esc(T_.newSetup)}</button></div>`);
-  SFX.fan();if(r.got)confetti(nb?260:120);$("#again").onclick=r.again;$("#newg").onclick=goHome;$("#soShare").onclick=()=>shareText(T_.shareSolo(r.score,r.name||""))}
+function soloEnd(r){if(!r.seen)count("finish-solo");const T_=T(),prev=r.vs?0:bestOf(r.key),nb=!r.vs&&r.score>prev,V=r.vs;if(nb){const B=load("fz4-best-"+LANG)||{};B[r.key]=r.score;save("fz4-best-"+LANG,B)}
+  const ids=r.list.map(q=>pad7(h32(q.q))).join(""),known=findQs(ids);if(known)mineSave(ids,r);
+  openOv(`<div class="big" style="margin-top:12px">${esc(V?vsLine(V,r.score,V.score):T_.yourScore)}</div>${V?vsHTML(V,r.score,V.score):`<div class="win" style="--tw:var(--gold)">${r.score} ${esc(T_.pts)}</div>`}<p class="evd">${esc(T_.solved(r.got,r.n))}</p>${V?"":`<p class="evd" style="color:${nb&&prev?"var(--ok)":"var(--dim)"};font-weight:700">${esc(nb&&prev?T_.newBest:T_.best(Math.max(r.score,prev)))}</p>`}
+  ${shareBox(V)}
+  <div class="acts"><button class="btn" id="again">${esc(V?T_.chNew:T_.playAgain)}</button><button class="btn ghost" id="newg">${esc(T_.newSetup)}</button></div>`);
+  SFX.fan();if(r.got)confetti(nb||V&&r.score>V.score?260:120);$("#again").onclick=r.again;$("#newg").onclick=goHome;
+  const nm=r.name||T_.modes.solo[0];
+  shareWire({text:()=>V?vsText(V,r.score,V.score):T_.sSolo(nm,r.score,r.max)+"\n"+T_.sBeat,ch:known&&(me=>["1",r.kind,LANG,ids,r.score,r.got,me]),
+    pic:()=>({title:nm,big:String(r.score),sub:T_.solved(r.got,r.n),puzzle:teaser(r.list)})})}
 /* Flip cards (gibberish): say it out loud, flip, be honest. */
 function fcStart(x){const P=shPool({game:x.game,cat:x.cat,cats:x.cats,lvl:0});let fresh=P.filter(q=>!shUsed.has(h32(q.q)));const n=opt.shn;
   if(fresh.length<n){P.forEach(q=>shUsed.delete(h32(q.q)));fresh=P}if(!fresh.length)return toast(T().needClues);
@@ -1139,16 +1240,16 @@ function fcQ(){const T_=T(),q=FC.list[FC.k];FC.q=q;FC.flipped=false;shUsed.add(h
 function fcFlip(){if(!FC||FC.flipped)return;FC.flipped=true;const T_=T();$("#fc").classList.add("on");SFX.reveal();speak(FC.q.a);
   $("#fcAct").innerHTML=`<button class="btn ok" data-r="1">${esc(T_.gotIt2)}</button><button class="btn coral" data-r="0">${esc(T_.missed)}</button>`;
   $("#fcAct").onclick=e=>{const b=e.target.closest("[data-r]");if(!b||!FC)return;if(b.dataset.r==="1"){FC.got++;SFX.ok();confetti(40)}else SFX.no();
-    FC.k++;if(FC.k<FC.list.length)return fcQ();const x=FC.x,r={name:x.n,key:x.key||"f|"+x.game+"|"+x.cat,score:FC.got,got:FC.got,n:FC.list.length,again:()=>fcStart(x)};FC=null;soloEnd(r)}}
+    FC.k++;if(FC.k<FC.list.length)return fcQ();const x=FC.x,r={name:x.n,key:x.key||"f|"+x.game+"|"+x.cat,score:FC.got,got:FC.got,n:FC.list.length,max:FC.list.length,kind:"f",list:FC.list,vs:FC.vs,again:()=>fcStart(x)};FC=null;soloEnd(r)}}
 /* Solo trivia: tap the answer, streaks earn a bonus. */
-function sqStart(x){SQ={x,n:opt.shn,k:0,score:0,got:0,st:0};inGame();sqQ()}
-function sqQ(){const T_=T(),q=SQ.x.ids&&SQ.x.ids.length>1?drawAny(SQ.x.ids):draw(SQ.x.id);if(!q){SQ=null;return goHome()}SQ.q=q;SQ.done=false;
+function sqStart(x){SQ={x,n:opt.shn,k:0,score:0,got:0,st:0,list:[]};inGame();sqQ()}
+function sqQ(){const T_=T(),q=SQ.qs?SQ.qs[SQ.k]:SQ.x.ids&&SQ.x.ids.length>1?drawAny(SQ.x.ids):draw(SQ.x.id);if(!q){SQ=null;return goHome()}SQ.q=q;SQ.list.push(q);SQ.done=false;
   openOv(`<div class="qhead"><span class="tag g">${esc(T_.qOf(SQ.k+1,SQ.n))}</span><span class="tag">${esc(SQ.x.ids&&SQ.x.ids.length>1&&packOf(q.pack)?packOf(q.pack).n:SQ.x.n)}</span><span class="tag" style="color:var(--ok)">${esc(T_.score)} ${SQ.score}</span><button class="icon xbtn" id="sqX" aria-label="${esc(T_.cancel)}">×</button></div>
   <h2 class="qtext">${qHTML(q.q)}</h2><div class="qmid"><div class="ring" id="ring"><b></b></div><span class="small">${esc(T_.tapAnswer)}</span></div>${choiceHTML(q)}<p class="evd" id="sqMsg" style="margin-top:14px;min-height:1.5em"></p>`);
   $("#sqX").onclick=goHome;$("#chs").onclick=e=>{const c=e.target.closest("[data-c]");if(c&&!c.disabled)sqAns(c.dataset.c)};startTimer(opt.qtime,()=>sqAns(null));speak(say(q.q))}
 function sqAns(p){if(!SQ||SQ.done)return;SQ.done=true;stopTimer();const T_=T(),q=SQ.q,ok=markChoices(p,q.a);
   if(ok){SQ.score++;SQ.got++;SQ.st++;SFX.ok();confetti(40);if(SQ.st%3===0){SQ.score++;$("#sqMsg").textContent=T_.streak(SQ.st)}}else{SQ.st=0;SFX.no();$("#sqMsg").textContent=T_.answerIs+": "+q.a;shakeCard()}
-  setTimeout(()=>{if(!SQ)return;SQ.k++;if(SQ.k<SQ.n)return sqQ();const x=SQ.x,r={name:x.n,key:x.key||"q|"+x.id,score:SQ.score,got:SQ.got,n:SQ.n,again:()=>sqStart(x)};SQ=null;soloEnd(r)},ok?1100:2000)}
+  setTimeout(()=>{if(!SQ)return;SQ.k++;if(SQ.k<SQ.n)return sqQ();const x=SQ.x,r={name:x.n,key:x.key||"q|"+x.id,score:SQ.score,got:SQ.got,n:SQ.n,max:SQ.n+Math.floor(SQ.n/3),kind:"q",list:SQ.list,vs:SQ.vs,again:()=>sqStart(x)};SQ=null;soloEnd(r)},ok?1100:2000)}
 
 /* ================= DAILY 5 ================= */
 /* Same 5 puzzles for everyone on a given day (by the player's local date), built only from the shipped packs so it never differs between players. */
@@ -1160,36 +1261,174 @@ function dailyList(ds){const rng=mulberry(parseInt(h32(LANG+"|"+ds),36)),G=(SHG[
   for(const g of G){byG[g.id]=[];for(const id of g.packs){const p=B.find(x=>x.id===id);if(p)for(const line of p.q){const q=parse(line,id);if(q.w.length===3&&/\{\{.+?\}\}/.test(q.q)){q.g=g.id;q.cat=catOf(q);byG[g.id].push(q)}}}}
   const main=G[0]&&G[0].id,alt=(G[1]||G[0]||{}).id,plan=[[main,1],[alt,1],[main,2],[alt,2],[main,3]],out=[],cats=new Set();
   for(const [g,l] of plan){let c=(byG[g]||[]).filter(q=>q.lvl===l&&!out.includes(q));const fresh=c.filter(q=>!cats.has(q.cat));if(fresh.length)c=fresh;if(!c.length)c=(byG[g]||[]).filter(q=>!out.includes(q));if(!c.length)continue;const q=c[Math.floor(rng()*c.length)];out.push(q);cats.add(q.cat)}
-  const rd=ramDay();if(rd&&LANG==="ar"&&window.FZRAM&&FZRAM[rd-1]){const r=FZRAM[rd-1];out[4]={lvl:2,q:"🌙 فزورة رمضان، إيه هي؟",clue:r.t,a:r.a,alts:r.alts,w:[],pack:"ramadan",g:"rid",cat:"فزورة"}}
+  const rd=ramDayOn(ds);if(rd&&LANG==="ar"&&window.FZRAM&&FZRAM[rd-1]){const r=FZRAM[rd-1];out[4]={lvl:2,q:"🌙 فزورة رمضان، إيه هي؟",clue:r.t,a:r.a,alts:r.alts,w:[],pack:"ramadan",g:"rid",cat:"فزورة"}}
   return out}
 const dState=()=>{const ds=today(),D=load("fz4-daily-"+LANG);return D&&D.date===ds?D:{date:ds,res:[],done:false}};
 const dStats=()=>Object.assign({streak:0,max:0,last:"",played:0},load("fz4-dstats-"+LANG)||{});
 const dGrid=res=>res.map(p=>["⬛","🟧","🟨","🟩"][p]||"⬛").join("");
+const sum=a=>a.reduce((x,y)=>x+y,0);
+/* Day numbers and dates. Every day played is kept as five digits, so "Your days" can show it and a friend's link can be compared with it. */
+const dsOf=n=>new Date(DAY0+(n-1)*864e5).toISOString().slice(0,10);
+const ramDayOn=ds=>{if(ds===today())return ramDay();const [y,m,d]=ds.split("-").map(Number),n=Math.round((Date.UTC(y,m-1,d)-RAM0)/864e5)+1;return n>=1&&n<=30?n:0};
+const dayTitle=ds=>{const r=ramDayOn(ds);return r?T().ramT(r):T().dailyN(dayNo(ds))};
+const dHist=()=>load("fz6-days-"+LANG)||{};
+const dKeep=(n,res)=>{const H=dHist();if(!H[n]){H[n]=res.join("");save("fz6-days-"+LANG,H)}};
+/* A streak is alive while the last day played is today or yesterday, or the day before that if this week's forgiven day is unused. */
+const daysSince=ds=>ds?dayNoRaw(today())-dayNoRaw(ds):999;
+const dayNoRaw=ds=>{const [y,m,d]=ds.split("-").map(Number);return Math.round((Date.UTC(y,m-1,d)-DAY0)/864e5)+1};
+const canForgive=S_=>S_.streak>=2&&daysSince(S_.last)===2&&(!S_.fz||daysSince(S_.fz)>=7);
+const liveStreak=()=>{const S_=dStats();return daysSince(S_.last)<=1||canForgive(S_)?S_.streak:0};
 function untilMidnight(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=Math.max(0,Math.floor((m-n)/1000));return [s/3600|0,(s/60|0)%60,s%60].map(x=>String(x).padStart(2,"0")).join(":")}
-function paintDaily(){const b=$("#dailyBtn");if(!b)return;const t=T(),D=dState(),sc=D.res.reduce((a,x)=>a+x,0),n=dayNo(D.date);b.classList.toggle("done",D.done);
-  b.innerHTML=`<span class="ic">${ICON("cal")}</span><span><b>${esc(ramDay()?t.ramT(ramDay()):t.dailyT+" · #"+n)}</b><span>${esc(D.done?t.dailyDone(sc)+" "+dGrid(D.res)+" · "+t.nextIn(untilMidnight()):ramDay()?t.ramD:t.dailyD)}${SPON&&ramDay()?` <span class="spon">${esc(t.by(SPON.name))}</span>`:""}</span></span><em>${esc(D.done?t.seeRes:D.res.length?t.dailyCont:t.dailyGo)}</em>`}
-setInterval(()=>{if(!$("#setup").hidden&&dState().done)paintDaily()},1000);
-$("#dailyBtn").onclick=()=>{const D=dState();SFX.open();if(D.done)return dailyResult();dailyStart()};
-function dailyStart(){shStop();const D=dState(),list=dailyList(D.date);if(!list.length)return toast(T().needClues);
-  SH={o:{game:"daily",cat:"all",solo:true},daily:true,solo:true,names:[],teams:[],list,k:Math.min(D.res.length,list.length-1),score:D.res.reduce((a,x)=>a+x,0),got:D.res.filter(Boolean).length,sec:45};inGame();shQ()}
+const clueCls=q=>"clue"+(q.g==="nk"||/[؀-ۿ]/.test(clueOfQ(q))?" ar":"")+(q.g==="rid"?" rid":"");
+/* The home screen opens on today's puzzle itself, not on a description of it. */
+let homeDay="";
+function paintDaily(){const b=$("#dailyBox");if(!b)return;const t=T(),D=dState(),list=dailyList(D.date),st=liveStreak();homeDay=D.date;if(!list.length){b.hidden=true;return}b.hidden=false;
+  const q=list[Math.min(D.res.length,list.length-1)];
+  b.innerHTML=`<div class="dh"><b>${esc(ramDay()?t.ramT(ramDay()):t.dailyT)}</b>${st>1?`<span class="tag">${esc(t.streakN(st))}</span>`:""}</div>
+  <button id="dailyBtn">${D.done?`<span class="dres"><strong>${sum(D.res)}/15</strong><i>${dGrid(D.res)}</i><small id="dlNext">${esc(t.nextIn(untilMidnight()))}</small></span><span class="fake" style="margin-top:12px">${esc(t.chT)}<em>${esc(t.seeRes)}</em></span>`
+   :`<span class="shp">${esc(q.q.replace(/\{\{.+?\}\}/,"").trim())}</span><span class="${clueCls(q)}" dir="auto">${esc(shText(q,0))}</span><span class="fake">${esc(t.typePh)}<em>${esc(D.res.length?t.dailyCont:t.dailyGo)}</em></span>`}</button>
+  ${D.done?"":`<p>${esc(ramDay()?t.ramD:t.dailyD)}</p>`}${SPON&&ramDay()?`<p class="spon">${esc(t.by(SPON.name))}</p>`:""}`}
+setInterval(()=>{if($("#setup").hidden)return;if(homeDay&&homeDay!==today())return paintDaily();const e=$("#dlNext");if(e)e.textContent=T().nextIn(untilMidnight())},1000);
+$("#dailyBox").addEventListener("click",e=>{if(!e.target.closest("#dailyBtn"))return;const D=dState();SFX.open();if(D.done)return dayResult({ds:D.date,res:D.res});dailyStart()});
+const daySH=(ds,list,o)=>({o:{game:"daily",cat:"all",solo:true},ds,solo:true,names:[],teams:[],list,k:0,score:0,got:0,sec:45,...o});
+function dailyStart(vs){shStop();const D=dState(),list=dailyList(D.date);if(!list.length)return toast(T().needClues);
+  SH=daySH(D.date,list,{daily:true,vs,k:Math.min(D.res.length,list.length-1),score:sum(D.res),got:D.res.filter(Boolean).length});inGame();shQ()}
 function dailyRecord(pts){const D=dState();D.res[SH.k]=pts;D.res=D.res.slice(0,SH.k+1);save("fz4-daily-"+LANG,D)}
-function dailyFinish(){const D=dState();if(!D.done){D.done=true;save("fz4-daily-"+LANG,D);const S_=dStats(),y=new Date();y.setDate(y.getDate()-1);
-    const yd=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");
-    S_.streak=S_.last===yd?S_.streak+1:S_.last===D.date?S_.streak:1;S_.max=Math.max(S_.max,S_.streak);S_.last=D.date;S_.played++;save("fz4-dstats-"+LANG,S_)}
-  SH=null;dailyResult(true)}
+function dailyFinish(){const D=dState(),vs=SH.vs;if(!D.done){D.done=true;save("fz4-daily-"+LANG,D);dKeep(dayNo(D.date),D.res);const S_=dStats(),gap=daysSince(S_.last);
+    if(gap===1)S_.streak++;else if(canForgive(S_)){S_.streak++;S_.fz=D.date;setTimeout(()=>toast(T().saved),1200)}else if(gap)S_.streak=1;
+    S_.max=Math.max(S_.max,S_.streak);S_.last=D.date;S_.played++;save("fz4-dstats-"+LANG,S_)}
+  SH=null;dayResult({ds:D.date,res:D.res,vs,fresh:true})}
+/* Days gone by: same puzzles as that day, no effect on the streak. */
+function pastStart(ds,vs){shStop();const list=dailyList(ds);if(!list.length)return toast(T().needClues);SH=daySH(ds,list,{vs,res:[]});count("start-past-day");inGame();shQ()}
+function pastFinish(){const {ds,res,vs}=SH;dKeep(dayNoRaw(ds),res);SH=null;dayResult({ds,res,vs,fresh:true})}
 let dTick=0;
-function dailyResult(fresh){const t=T(),D=dState(),S_=dStats(),sc=D.res.reduce((a,x)=>a+x,0),n=dayNo(D.date),g=dGrid(D.res),list=dailyList(D.date);
-  openOv(`<div class="qhead"><span class="tag g">${esc(ramDay()?t.ramT(ramDay()):t.dailyN(n))}</span>${SPON&&ramDay()?`<a class="tag spon" href="${esc(SPON.url)}" target="_blank" rel="sponsored noopener">${esc(t.by(SPON.name))}</a>`:""}<button class="icon xbtn" id="drX" aria-label="${esc(t.cancel)}">×</button></div>
-  <div class="win" style="--tw:var(--ok)">${sc}/15</div><div class="dgrid">${g}</div>
-  <div class="dmeta"><span class="tag" style="color:var(--gold)">${esc(t.streakN(S_.streak||1))}</span><span class="tag" id="dNext">${esc(t.nextIn(untilMidnight()))}</span></div>
-  <div class="rows" style="margin-top:14px">${list.map((q,i)=>`<div class="row" style="--tc:var(--line)"><span>${["⬛","🟧","🟨","🟩"][D.res[i]||0]} <b dir="auto">${esc(q.a)}</b><br><span class="small" dir="auto" style="white-space:pre-line">${esc(clueOfQ(q))}</span></span></div>`).join("")}</div>
-  <div class="acts"><button class="btn ok" id="dShare">${ICON("share").replace("<svg",'<svg style="width:20px;height:20px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:2"')} ${esc(t.share)}</button><button class="btn ghost" id="dHome">${esc(t.newSetup)}</button></div>`);
-  if(fresh){count("finish-daily");SFX.fan();confetti(sc>=12?260:sc>=7?140:60)}
+function dayResult({ds,res,vs,fresh}){const t=T(),now=ds===today(),sc=sum(res),g=dGrid(res),n=dayNoRaw(ds),list=dailyList(ds),ram=ramDayOn(ds),st=liveStreak(),v=vs&&sum(vs.res);
+  openOv(`<div class="qhead"><span class="tag g">${esc(dayTitle(ds))}</span>${SPON&&ram?`<a class="tag spon" href="${esc(SPON.url)}" target="_blank" rel="sponsored noopener">${esc(t.by(SPON.name))}</a>`:""}<button class="icon xbtn" id="drX" aria-label="${esc(t.cancel)}">×</button></div>
+  ${vs?`<div class="big" style="margin-top:0">${esc(vsLine(vs,sc,v))}</div>${vsHTML(vs,sc,v,res)}`:`<div class="win" style="--tw:var(--ok)">${sc}/15</div><div class="dgrid">${g}</div>`}
+  <div class="dmeta">${now?`${st>1?`<span class="tag" style="color:var(--gold)">${esc(t.streakN(st))}</span>`:""}<span class="tag" id="dNext">${esc(t.nextIn(untilMidnight()))}</span>`:`<span class="small">${esc(t.dNote)}</span>`}</div>
+  ${shareBox(vs)}${now?keepHTML():""}
+  <div class="rows" style="margin-top:18px">${list.map((q,i)=>`<div class="row" style="--tc:var(--line)"><span>${["⬛","🟧","🟨","🟩"][res[i]||0]} <b dir="auto">${esc(q.a)}</b><br><span class="small" dir="auto" style="white-space:pre-line">${esc(clueOfQ(q))}</span></span></div>`).join("")}</div>
+  <div class="acts"><button class="btn" id="dDays">${esc(t.dList)}</button><button class="btn ghost" id="dHome">${esc(t.newSetup)}</button></div>`);
+  if(fresh){count("finish-daily");SFX.fan();if(sc)confetti(sc>=12?260:sc>=7?140:60)}
   clearInterval(dTick);dTick=setInterval(()=>{const e=$("#dNext");if(!e)return clearInterval(dTick);e.textContent=t.nextIn(untilMidnight())},1000);
-  $("#drX").onclick=goHome;$("#dHome").onclick=goHome;$("#dShare").onclick=()=>shareText(ramDay()?`${LANG==="ar"?"فوازير":"Fawazeer"} · ${t.ramT(ramDay())} · ${sc}/15\n${g}${SPON?"\n"+t.by(SPON.name):""}`:t.shareDaily(n,sc,g,S_.streak))}
-const siteURL=()=>/^https?:/.test(location.protocol)&&!/claude|localhost/.test(location.host)?location.origin+location.pathname+(LANG==="ar"?"?lang=ar&f=s":"?f=s"):"https://fawazeer.pages.dev/?f=s";
-async function shareText(txt){count("share");const full=txt+"\n"+siteURL();try{if(navigator.share){await navigator.share({text:full});return}}catch(e){if(e&&e.name==="AbortError")return}
+  $("#drX").onclick=goHome;$("#dHome").onclick=goHome;$("#dDays").onclick=openDays;keepWire();
+  const head=ram?`${LANG==="ar"?"فوازير":"Fawazeer"} · ${t.ramT(ram)}: ${sc}/15`:t.sDaily(n,sc);
+  shareWire({text:()=>vs?vsText(vs,sc,v):`${head}\n${g}${now&&st>1?"\n"+t.streakN(st):""}\n${t.sBeat}${SPON&&ram?"\n"+t.by(SPON.name):""}`,ch:me=>["1","d",LANG,n,res.join(""),"",me],
+    pic:()=>({title:dayTitle(ds),big:sc+"/15",grid:res,sub:now&&st>1?t.streakN(st):"",puzzle:teaser(list),spon:SPON&&ram?t.by(SPON.name):""})})}
+/* Your days: streak, scores, and every day you can still catch up on. */
+function openDays(){goHome();const t=T(),H=dHist(),S_=dStats(),n0=dayNo(today()),all=Object.values(H).map(x=>sum([...x].map(Number))),L=LANG==="ar"?"ar-EG-u-nu-latn":"en-GB";
+  const day=n=>new Date(dsOf(n)+"T12:00:00").toLocaleDateString(L,{weekday:"long",day:"numeric",month:"long"}),past=Array.from({length:Math.min(n0-1,90)},(_,i)=>n0-1-i);
+  openOv(`<div class="qhead"><span class="tag g">${esc(t.daysT)}</span><button class="icon xbtn" id="dyX" aria-label="${esc(t.cancel)}">×</button></div>
+  <div class="dst">${[[Math.max(S_.played,all.length),t.dPlayed],[liveStreak(),t.dStreak],[S_.max,t.dBest],[all.length?(sum(all)/all.length).toFixed(1).replace(".0",""):"0",t.dAvg]].map(([a,b])=>`<div><b>${a}</b>${esc(b)}</div>`).join("")}</div>
+  <h3 class="sech">${esc(t.dWeek)}</h3><div class="wk">${Array.from({length:7},(_,i)=>n0-6+i).map(n=>{const x=H[n]&&sum([...H[n]].map(Number));return n<1?`<span style="opacity:.35"></span>`:`<span class="${H[n]?"p":""}${n===n0?" t":""}"${H[n]?` style="--k:${Math.round(x/15*100)}%"`:""}>${H[n]?x:n===n0?(LANG==="ar"?"؟":"?"):""}</span>`}).join("")}</div>
+  ${keepHTML()}
+  <h3 class="sech" style="margin-top:18px">${esc(t.dList)}</h3>${past.length?`<p class="small" style="margin:0 0 10px">${esc(t.dNote)}</p><div class="dl">${past.map(n=>`<button data-day="${n}"><span><b>${esc(dayTitle(dsOf(n)))}</b><small>${esc(day(n))}</small></span>${H[n]?`<i>${dGrid([...H[n]].map(Number))}</i>`:`<em>${esc(t.dNone)}</em>`}</button>`).join("")}</div>`:`<p class="evd">${esc(t.dEmpty)}</p>`}`);
+  keepWire();$("#dyX").onclick=goHome;
+  card.onclick=e=>{const b=e.target.closest("[data-day]");if(!b)return;card.onclick=null;const n=+b.dataset.day,ds=dsOf(n);SFX.open();H[n]?dayResult({ds,res:[...H[n]].map(Number)}):pastStart(ds)}}
+{const D=load("fz4-daily-"+LANG);if(D&&D.done&&D.res)dKeep(dayNo(D.date),D.res)}
+
+/* ================= COME BACK ================= */
+let instEv=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e});
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
+const isApp=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+/* iPhones open a calendar file. Everything else opens a filled-in Google Calendar event. Nothing is sent until the player saves it. */
+const remURL=()=>{if(isIOS)return `remind-${LANG}.ics`;const d=today().replace(/-/g,""),t=T();return "https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:(LANG==="ar"?"فوازير · ":"Fawazeer · ")+t.dailyT,details:"https://fawazeer.pages.dev/?lang="+LANG,dates:d+"T210000/"+d+"T211000",recur:"RRULE:FREQ=DAILY"})};
+function keepHTML(){const t=T();return `<div class="keep"><a href="${esc(remURL())}" target="_blank" rel="noopener" id="kRem">${ICON("bell")}${esc(t.remind)}</a>${!isApp()&&(instEv||isIOS)?`<button id="kIns">${ICON("home")}${esc(t.install)}</button>`:""}</div>`}
+function keepWire(){const a=$("#kRem"),b=$("#kIns");if(a)a.onclick=()=>count("reminder");
+  if(b)b.onclick=async()=>{if(!instEv)return toast(T().installHow);instEv.prompt();try{const c=await instEv.userChoice;if(c.outcome==="accepted"){count("install");b.remove()}}catch(e){}instEv=null}}
+
+/* ================= SHARE ================= */
+const homeURL=()=>"https://fawazeer.pages.dev/";
+const siteURL=()=>homeURL()+(LANG==="ar"?"?lang=ar&f=s":"?f=s");
+const pad7=x=>x.padStart(7,"0");
+const b64=x=>{try{return btoa(String.fromCharCode(...new TextEncoder().encode(x))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}catch(e){return""}};
+const unb64=x=>{try{return new TextDecoder().decode(Uint8Array.from(atob(String(x||"").replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0)))}catch(e){return""}};
+const cleanName=x=>String(x||"").replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,"").trim().slice(0,18);
+const myName=()=>cleanName(load("fz6-name"));
+async function shareText(full){count("share");try{if(navigator.share){await navigator.share({text:full});return}}catch(e){if(e&&e.name==="AbortError")return}
   try{await navigator.clipboard.writeText(full);toast(T().copied)}catch(e){toast(full)}}
+function shareBox(vs){const t=T();return `<div class="shbox"><b>${esc(vs?t.sendRes:t.chT)}</b>${vs?"":`<p>${esc(t.chD)}</p>`}<input class="field" id="chName" maxlength="18" autocomplete="given-name" placeholder="${esc(t.yourName)}" aria-label="${esc(t.yourName)}" value="${esc(myName())}"><div class="sb"><button class="btn ok" id="shWA">${esc(t.chWA)}</button><button class="btn" id="shPic">${esc(t.pic)}</button><button class="btn ghost" id="shAny">${esc(t.chMore)}</button></div></div>`}
+/* o: text() is the message, ch(name) the parts of a challenge link (missing when the puzzles can't be sent, like a pack made with Claude), pic() the picture. */
+function shareWire(o){const full=()=>{const me=cleanName(($("#chName")||{}).value);if($("#chName"))save("fz6-name",me);
+    return o.text()+"\n"+T().sPlay+" "+(o.ch?homeURL()+"?f=s#ch="+o.ch(b64(me)).join("."):siteURL())},sent=()=>{if(o.ch)count("challenge-sent")};
+  const w=$("#shWA"),a=$("#shAny"),p=$("#shPic");
+  w.onclick=()=>{sent();count("share");open("https://wa.me/?text="+encodeURIComponent(full()),"_blank","noopener")};
+  if(a)a.onclick=()=>{sent();shareText(full())};
+  p.onclick=async()=>{if(p.disabled)return;p.disabled=true;try{await showPic(o.pic())}finally{p.disabled=false}}}
+
+/* ================= CHALLENGE ================= */
+/* A challenge is only a link: /#ch=1.<kind>.<lang>.<puzzles>.<score>.<solved>.<name>. The part after # never reaches a server. Kinds: d a daily, t typed clues, f flip cards, q trivia.
+   Puzzles are a day number, or 7 characters per question (h32 of its text), so the friend gets exactly the same ones in the same order. */
+function findQs(ids){if(!ids||ids.length%7||ids.length>280)return null;const want=ids.match(/.{7}/g),need=new Set(want),got=new Map(),G={};for(const g of SHG[LANG]||[])g.packs.forEach(id=>G[id]=g.id);
+  for(const p of builtIn())for(const line of p.q){const f=line.split("|"),k=pad7(h32(f[1]));if(!need.has(k)||got.has(k))continue;const q=parse(line,p.id);if(G[p.id]){q.g=G[p.id];q.cat=catOf(q)}got.set(k,q)}
+  return want.every(k=>got.has(k))?want.map(k=>got.get(k)):null}
+const mineOf=ids=>(load("fz6-mine-"+LANG)||[]).find(x=>x[0]===h32(ids));
+function mineSave(ids,r){const L=(load("fz6-mine-"+LANG)||[]).filter(x=>x[0]!==h32(ids));L.push([h32(ids),r.score,r.got]);save("fz6-mine-"+LANG,L.slice(-60))}
+function chParse(x){const p=String(x||"").split("."),k=p[1];if(p[0]!=="1"||p[2]!==LANG)return null;const C={kind:k,name:cleanName(unb64(p[6]))||T().aFriend};
+  if(k==="d"){const n=+p[3],res=[...(p[4]||"")].map(Number);if(!Number.isInteger(n)||n<1||n>dayNo(today())+1||res.length!==5||res.some(v=>!(v>=0&&v<=3)))return null;return {...C,n,res,score:sum(res),max:15,count:5}}
+  if(!["t","f","q"].includes(k))return null;const list=findQs(p[3]);if(!list||(k==="q"?list.some(q=>q.g):list.some(q=>!q.g)))return null;const c=list.length,max=k==="t"?c*3:k==="f"?c:c+Math.floor(c/3);
+  return {...C,ids:p[3],list,count:c,max,got:Math.min(c,Math.max(0,p[5]|0)),score:Math.min(max,Math.max(0,p[4]|0))}}
+function chTitle(C){const t=T(),L=C.list,q=L[0];if(q.g)return L.every(x=>x.cat===q.cat)?catName(q.cat):t.gn[q.g]||t.modes.solo[0];const p=packOf(q.pack);return L.every(x=>x.pack===q.pack)&&p?p.n:t.mixAll}
+const vsLine=(V,a,b)=>a>b?T().vsWin(V.name):a<b?T().vsLose(V.name):T().vsTie;
+const vsText=(V,a,b)=>a>b?T().sWin(V.name,a,b):a<b?T().sLose(V.name,a,b):T().sTie(V.name,a);
+const vsHTML=(V,a,b,res)=>`<div class="vs"><div class="${a>=b?"w":""}"><small>${esc(T().you)}</small><b>${a}</b>${res?`<i>${dGrid(res)}</i>`:""}</div><div class="${b>=a?"w":""}"><small>${esc(V.name)}</small><b>${b}</b>${V.res?`<i>${dGrid(V.res)}</i>`:""}</div></div>`;
+function chOpen(){addEventListener("hashchange",()=>{if(/^#ch=/.test(location.hash))location.reload()});const x=(location.hash.match(/^#ch=(.+)/)||[])[1];if(!x)return;try{history.replaceState(null,"",location.pathname+"?lang="+LANG)}catch(e){}
+  const C=chParse(x),t=T();if(!C)return toast(t.chOld);count("challenge-open");
+  if(C.kind==="d"){const ds=dsOf(C.n),h=dHist()[C.n];if(h)return dayResult({ds,res:[...h].map(Number),vs:C})}
+  else{const m=mineOf(C.ids);if(m)return soloEnd({name:chTitle(C),score:m[1],got:m[2],n:C.count,max:C.max,kind:C.kind,list:C.list,vs:C,seen:true,again:()=>chAgain(C)})}
+  openOv(`<div class="big">${esc(t.chFrom(C.name))}</div><div class="win" style="--tw:var(--ink);font-size:clamp(26px,7vw,44px)">${esc(C.kind==="d"?dayTitle(dsOf(C.n)):chTitle(C))}</div>
+  <div class="vs"><div><small>${esc(t.you)}</small><b>${LANG==="ar"?"؟":"?"}</b></div><div class="w"><small>${esc(C.name)}</small><b>${C.score}</b></div></div>
+  <p class="evd">${esc(t.chScore(C.score,C.max))}<br>${esc(t.chSame(C.count))}</p>
+  <div class="acts"><button class="btn" id="chGo" style="min-height:60px;font-size:22px;padding-inline:36px">${esc(t.chGo)}</button><button class="btn ghost" id="chNo">${esc(t.chNo)}</button></div>`);
+  $("#chNo").onclick=goHome;$("#chGo").onclick=()=>{SFX.open();chPlay(C)}}
+function chPlay(C){if(C.kind==="d")return dsOf(C.n)===today()?dailyStart(C):pastStart(dsOf(C.n),C);const n=chTitle(C),L=C.list,q=L[0],one=L.every(x=>x.cat===q.cat);C.list.forEach(x=>shUsed.add(h32(x.q)));
+  if(C.kind==="t")SH={o:{game:q.g,cat:one?q.cat:"all",name:n,lvl:0,solo:true},solo:true,names:[],teams:[],list:L,k:0,score:0,got:0,sec:45,vs:C};
+  else if(C.kind==="f")FC={x:chX(C),list:L,k:0,got:0,vs:C};else SQ={x:chX(C),qs:L,list:[],n:L.length,k:0,score:0,got:0,st:0,vs:C};
+  inGame();C.kind==="t"?shQ():C.kind==="f"?fcQ():sqQ()}
+function chX(C){const q=C.list[0],one=C.list.every(x=>x.cat===q.cat),ids=[...new Set(C.list.map(x=>x.pack))];return C.kind==="f"?{kind:"f",game:q.g,cat:one?q.cat:"all",n:chTitle(C)}:{kind:"q",id:ids.length>1?"mix":ids[0],ids,n:chTitle(C)}}
+function chAgain(C){const x=chX(C),q=C.list[0];C.kind==="t"?shStart([],{game:q.g,cat:C.list.every(y=>y.cat===q.cat)?q.cat:"all",name:chTitle(C),lvl:0,solo:true}):C.kind==="f"?fcStart(x):sqStart(x)}
+
+/* ================= PICTURE ================= */
+/* A 1080x1920 card for Stories and WhatsApp status, drawn on the phone. It carries one unsolved puzzle, so people who see it have something to do. */
+const teaser=list=>{const c=list.filter(q=>q.g&&q.g!=="rid"),q=c[c.length-1]||list[list.length-1];return q.g?{text:shText(q,0),ar:q.g==="nk",ask:q.q.replace(/\{\{.+?\}\}/,"").trim()}:{text:say(q.q)+(clueOfQ(q)?"\n"+clueOfQ(q):""),plain:true,ask:""}};
+async function drawPic(o){const W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d"),cs=getComputedStyle(document.documentElement),v=k=>cs.getPropertyValue(k).trim(),t=T(),rtl=LANG==="ar";
+  try{await Promise.all(['80px Lalezar','80px "Lilita One"','700 40px "Readex Pro"'].flatMap(f=>[document.fonts.load(f,"فوازير"),document.fonts.load(f,"Fawazeer 12")]))}catch(e){}
+  const FD=rtl?'Lalezar,"Lilita One",sans-serif':'"Lilita One",Lalezar,sans-serif',FB='"Readex Pro",sans-serif';
+  const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+  const wrap=(s,max)=>s.split("\n").flatMap(l=>{const out=[];let cur="";for(const w of l.split(" ")){const n=cur?cur+" "+w:w;if(cur&&x.measureText(n).width>max){out.push(cur);cur=w}else cur=n}out.push(cur);return out});
+  const fit=(s,font,size,max,lines,min)=>{let L;for(;;size-=4){x.font=font(size);L=wrap(s,max);if(size<=min||L.length<=lines&&L.every(l=>x.measureText(l).width<=max))return {L,size}}};
+  const put=(s,y,font,color)=>{x.font=font;x.fillStyle=color;x.fillText(s,W/2,y)};
+  x.textAlign="center";x.textBaseline="alphabetic";x.direction=rtl?"rtl":"ltr";
+  x.fillStyle=v("--bg");x.fillRect(0,0,W,H);
+  /* the stage: a gold frame with light bulbs, kept inside the part Stories never covers */
+  const X=50,Y=240,FW=980,FH=1370;rr(X,Y,FW,FH,64);x.fillStyle=v("--gold");x.fill();rr(X+44,Y+44,FW-88,FH-88,34);x.fillStyle=v("--deep");x.fill();
+  const dot=(a,b,i)=>{x.beginPath();x.arc(a,b,9,0,7);x.fillStyle=i%2?"#fff7e6":v("--coral");x.fill()};let k=0;
+  for(let i=0;i<=17;i++){const a=X+64+i*(FW-128)/17;dot(a,Y+22,k++);dot(a,Y+FH-22,k)}for(let i=1;i<24;i++){const b=Y+22+i*(FH-44)/24;dot(X+22,b,k++);dot(X+FW-22,b,k)}
+  const CW=FW-200;let y=Y+190;
+  put(rtl?"فوازير":"Fawazeer",y,`120px ${FD}`,v("--gold"));y+=72;
+  {const f=fit(o.title,z=>`700 ${z}px ${FB}`,44,CW,1,26);put(f.L[0],y,`700 ${f.size}px ${FB}`,v("--dim"))}
+  if(o.big){const f=fit(o.big,z=>`${z}px ${o.name?FD:'"Lilita One",sans-serif'}`,o.name?170:230,CW,1,60);y+=o.name?190:220;x.direction=o.name?x.direction:"ltr";put(f.L[0],y,x.font,v("--ok"));x.direction=rtl?"rtl":"ltr"}else y+=60;
+  if(o.grid){const s=104,g=22,w=5*s+4*g;y+=54;o.grid.forEach((p,i)=>{const j=rtl?4-i:i;rr((W-w)/2+j*(s+g),y,s,s,22);x.fillStyle=["#3a3f55","#ff9f43","#ffd43b","#2ecc71"][p]||"#3a3f55";x.fill()});y+=s}
+  if(o.sub){y+=72;put(o.sub,y,`700 40px ${FB}`,v("--ink"))}
+  if(o.rows){y+=56;for(const r of o.rows){rr(X+100,y,FW-200,96,24);x.fillStyle=v("--bg2");x.fill();x.fillStyle=r.c;rr(rtl?X+FW-124:X+100,y,24,96,12);x.fill();
+      x.textAlign=rtl?"right":"left";const nm=fit(r.n,z=>`700 ${z}px ${FB}`,44,560,1,26);x.font=`700 ${nm.size}px ${FB}`;x.fillStyle=v("--ink");x.fillText(nm.L[0],rtl?X+FW-150:X+150,y+63);
+      x.textAlign=rtl?"left":"right";x.font=`52px "Lilita One",sans-serif`;x.fillStyle=r.c;x.fillText(String(r.s),rtl?X+130:X+FW-130,y+67);x.textAlign="center";y+=112}}
+  const P=o.puzzle,foot=Y+FH-190;
+  if(P){const top=y+(o.grid?92:124),ph=foot-70-top-(o.spon?50:0);put(t.pGuess,top,`64px ${FD}`,v("--ink"));let py=top+34,ask=P.ask;if(ask){const a=fit(ask,z=>`700 ${z}px ${FB}`,34,CW,1,24);put(a.L[0],py+26,`700 ${a.size}px ${FB}`,v("--dim"));py+=54}
+    const box=Math.min(380,ph-(ask?88:34)),font=P.plain?z=>`700 ${z}px ${FB}`:P.ar?z=>`${z}px Lalezar,sans-serif`:z=>`${z}px "Lilita One",Lalezar,sans-serif`;
+    if(!P.plain&&!P.ar)try{x.letterSpacing="4px"}catch(e){}
+    let f;for(let z=P.plain?60:140;;z-=6){f=fit(P.text,font,z,CW-60,P.plain?6:2,24);if(f.L.length*f.size*1.25<=box-50||z<30)break}
+    rr(X+100,py,FW-200,box,34);x.fillStyle=v("--bg");x.fill();x.lineWidth=6;x.strokeStyle=v("--gold");x.stroke();
+    x.direction=/[؀-ۿ]/.test(P.text)?"rtl":"ltr";const lh=f.size*1.25,y0=py+box/2-(f.L.length*lh)/2+f.size*.93;f.L.forEach((l,i)=>put(l,y0+i*lh,font(f.size),v("--gold")));try{x.letterSpacing="0px"}catch(e){}x.direction=rtl?"rtl":"ltr"}
+  if(o.spon)put(o.spon,foot-34,`700 34px ${FB}`,v("--dim"));
+  rr(W/2-330,foot,660,104,52);x.fillStyle=v("--ok");x.fill();x.direction="ltr";put("fawazeer.pages.dev",foot+68,`700 48px ${FB}`,"#06261b");
+  return new Promise(ok=>cv.toBlob(ok,"image/png"))}
+async function showPic(o){const t=T(),blob=await drawPic(o);if(!blob)return;count("picture");const url=URL.createObjectURL(blob),file=new File([blob],"fawazeer.png",{type:"image/png"}),can=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+  const d=document.createElement("div");d.className="ov pic";d.innerHTML=`<div class="card"><img src="${url}" alt="${esc(t.pic)}"><p class="small" style="text-align:center;margin:10px 0 0">${esc(t.picHold)}</p><div class="acts" style="margin-top:12px"><button class="btn ok" data-a="go">${esc(can?t.share:t.save)}</button><button class="btn ghost" data-a="x">${esc(t.cancel)}</button></div></div>`;
+  const bye=()=>{d.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)};document.body.append(d);
+  d.onclick=async e=>{const a=e.target===d?"x":(e.target.closest("[data-a]")||{dataset:{}}).dataset.a;if(a==="x")return bye();if(a!=="go")return;
+    if(can){try{await navigator.share({files:[file]});return}catch(err){if(err&&err.name==="AbortError")return}}
+    const l=document.createElement("a");l.href=url;l.download="fawazeer.png";document.body.append(l);l.click();l.remove();toast(t.picSaved)}}
 
 /* ================= HAPTICS ================= */
 const buzz=pat=>{try{if(!muted&&navigator.vibrate)navigator.vibrate(pat)}catch(e){}};
@@ -1232,8 +1471,8 @@ function hpBoom(q){potatoStop();hush();const T_=T(),p=HP.pl[HP.cur];p.l--;
 
 document.addEventListener("keydown",e=>{if(ov.hidden||e.target.tagName==="INPUT")return;if(e.key===" "||e.key==="Enter"){const r=$("#revBtn")||$("#fRevBtn")||$("#shNext")||$("#fcFlip");if(r&&r.offsetParent){e.preventDefault();r.click()}}});
 {const m=QP.get("mode");if(m==="gib"||m==="shout"){MODE="shout";shLoad();SHO.game=m==="gib"?"gb":(shGames()[0]||{}).id||"mix";SHO.cat="all";save("fz4-shout-"+LANG,SHO)}else if(m&&T().modes[m])MODE=m}
-applyLang();paintMute();applyTheme();resetForLang();renderSetup();
-try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|anthropic/.test(location.host))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+applyLang();paintMute();applyTheme();resetForLang();renderSetup();chOpen();
+try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|anthropic/.test(location.host))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}catch(e){}
 }
 </script>
 <!-- build:foot -->

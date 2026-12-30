@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Fawazeer//Daily reminder//EN
+BEGIN:VEVENT
+UID:daily-ar@fawazeer.pages.dev
+DTSTAMP:20261230T000000Z
+DTSTART:20261230T210000
+DTEND:20261230T211000
+RRULE:FREQ=DAILY
+SUMMARY:فوازير · فزورة اليوم
+DESCRIPTION:https://fawazeer.pages.dev/?lang=ar
+URL:https://fawazeer.pages.dev/?lang=ar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:فوازير · فزورة اليوم
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

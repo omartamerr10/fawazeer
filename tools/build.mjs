@@ -36,9 +36,7 @@ const all = pages(cfg), L = { en: 0, ar: 1 };
 const rel = (p, l) => { const s = typeof p.slug === "string" ? p.slug : p.slug[l]; return `${l}/${s ? s + "/" : ""}`; };
 const beacon = cfg.cloudflareAnalyticsToken ? `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${cfg.cloudflareAnalyticsToken}"}'></script>\n` : "";
 const adsMeta = cfg.adsensePublisherId ? `<meta name="google-adsense-account" content="ca-${cfg.adsensePublisherId}">\n` : "";
-const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Lilita+One&family=Noto+Naskh+Arabic:wght@700&family=Readex+Pro:wght@400;700&display=swap">`;
+const FONTS = "";
 
 for (const p of all) for (const l of ["en", "ar"]) {
   const t = p[l], me = rel(p, l), up = "../".repeat(me.split("/").length - 1), o = l === "en" ? "ar" : "en";
@@ -82,11 +80,17 @@ ${beacon}</body>
 }
 
 /* Counter pages: one empty page per step, holding only the visitor counter. index.html opens them out of sight, and the clinic demo uses the clinic-* ones. */
-const steps = [..."shout gib solo quiz board rapid potato daily".split(" ").map(m => "start-" + m), "finish-party", "finish-solo", "finish-daily", "share", ..."tiktok instagram whatsapp youtube facebook shared-result".split(" ").map(m => "from-" + m), "clinic-open", "clinic-roof", "clinic-book", "clinic-owner"];
+const steps = [..."shout gib solo quiz board rapid potato daily".split(" ").map(m => "start-" + m), "start-past-day", "finish-party", "finish-solo", "finish-daily", "share", "picture", "challenge-sent", "challenge-open", "reminder", "install", ..."tiktok instagram whatsapp youtube facebook shared-result".split(" ").map(m => "from-" + m), "clinic-open", "clinic-roof", "clinic-book", "clinic-owner"];
 fs.rmSync(path.join(root, "c"), { recursive: true, force: true });
 if (beacon) for (const s of steps) write(`c/${s}.html`, `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>${s}</title>${beacon.trim()}</head><body></body></html>\n`);
 /* Short links for bios and messages: /tt, /ig, /wa, /yt, /fb. */
 write("_redirects", ["tt", "ig", "wa", "yt", "fb"].map(k => `/${k} /?lang=ar&f=${k} 302`).join("\n") + "\n");
+
+/* Fonts never change, so phones may keep them. */
+write("_headers", "/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n");
+/* The daily reminder for iPhones: 9 pm in the player's own time, every day. */
+for (const [l, sum, note] of [["ar", "فوازير · فزورة اليوم", "https://fawazeer.pages.dev/?lang=ar"], ["en", "Fawazeer · Daily 5", "https://fawazeer.pages.dev/?lang=en"]])
+  write(`remind-${l}.ics`, ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Fawazeer//Daily reminder//EN", "BEGIN:VEVENT", `UID:daily-${l}@fawazeer.pages.dev`, "DTSTAMP:20261230T000000Z", "DTSTART:20261230T210000", "DTEND:20261230T211000", "RRULE:FREQ=DAILY", `SUMMARY:${sum}`, `DESCRIPTION:${note}`, `URL:${note}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${sum}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n"));
 
 write("404.html", `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | Fawazeer</title>${FONTS}<link rel="stylesheet" href="${cfg.url}site.css"></head>
@@ -103,10 +107,21 @@ else fs.rmSync(path.join(root, "ads.txt"), { force: true });
 
 /* index.html: site address, ids and footer links. */
 let html = read("index.html");
+/* How many questions there are in both languages. A page only loads one language, so it can't count them itself. */
+const files = Object.assign({}, JSON.parse(html.match(/window\.FZFILES=(\{.*?\});/)[1].replace(/(en|ar):/g, '"$1":')));
+const total = Object.entries(files).reduce((n, [l, fs_]) => {
+  const w = {}, X = { en: {}, ar: {} }, FZ = (k, id, _, t) => (X[k][id] = X[k][id] || []).push(...t.trim().split("\n").map(x => x.trim()).filter(Boolean));
+  for (const f of fs_) new Function("window", "FZ", read(f))(w, FZ);
+  const packs = new Map((w["PACKS_" + l.toUpperCase()] || []).map(p => [p.id, p.q.slice()]));
+  for (const id in X[l]) packs.set(id, (packs.get(id) || []).concat(X[l][id]));
+  const seen = new Set();
+  for (const q of packs.values()) for (const x of q) { const f = x.split("|"); if (f.length === 4 || f.length === 6) seen.add(f[1].trim().toLowerCase()); }
+  return n + seen.size;
+}, 0);
 const old = html.match(/<meta property="og:url" content="([^"]+)">/)[1];
 html = html.replaceAll(old, cfg.url);
 const block = (name, inner) => { const a = `<!-- build:${name} -->`, z = `<!-- /build:${name} -->`, i = html.indexOf(a), j = html.indexOf(z); if (i < 0 || j < 0) throw new Error("missing marker " + name); html = html.slice(0, i + a.length) + "\n" + inner + html.slice(j); };
-block("head", `<link rel="canonical" href="${cfg.url}">\n<meta name="fz-ramadan" content="${cfg.ramadanStart}">\n${cfg.sponsor && cfg.sponsor.name ? `<meta name="fz-sponsor" content="${esc(JSON.stringify(cfg.sponsor))}">\n` : ""}${adsMeta}`);
+block("head", `<link rel="canonical" href="${cfg.url}">\n<meta name="fz-ramadan" content="${cfg.ramadanStart}">\n<meta name="fz-total" content="${total}">\n${cfg.sponsor && cfg.sponsor.name ? `<meta name="fz-sponsor" content="${esc(JSON.stringify(cfg.sponsor))}">\n` : ""}${adsMeta}`);
 block("links", ["en", "ar"].map(l => `<nav lang="${l}">${all.map(x => `<a href="${rel(x, l)}">${x.nav[L[l]]}</a>`).join("")}<a href="${cfg.shebbakUrl}">${l === "ar" ? "شبّاك: خمّن الفيلم المصري" : "Shebbak: guess the Egyptian film"}</a></nav>\n`).join(""));
 block("foot", beacon);
 write("index.html", html);

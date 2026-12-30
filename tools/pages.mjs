@@ -264,7 +264,8 @@ ${WIPE}
 <h2>Other companies involved</h2>
 <ul>
 <li><strong>Hosting.</strong> The company that hosts the site receives your IP address and browser details, as every website’s host does, and may log them for security.</li>
-<li><strong>Google Fonts and jsDelivr.</strong> Fonts load from these services, which receive your IP address when they do.</li>${c.cloudflareAnalyticsToken ? `
+<li><strong>Daily reminder.</strong> If you tap it, your own calendar app opens with the event filled in. We don’t see it.</li>
+<li><strong>Challenges.</strong> A challenge link holds the puzzles, your score and the name you typed, so whoever has the link can see them. That part of the link is never sent to our server.</li>${c.cloudflareAnalyticsToken ? `
 <li><strong>Cloudflare Web Analytics.</strong> This counts visits, page speed, and how many games are started, finished and shared. It uses no cookies, and we can’t see who played or what they answered.</li>` : ""}
 </ul>
 <h2>Advertising</h2>
@@ -294,7 +295,8 @@ ${WIPE}
 <h2>شركات تانية</h2>
 <ul>
 <li><strong>الاستضافة.</strong> الشركة اللي مستضيفة الموقع بيوصلها عنوان IP وبيانات المتصفح، زي أي موقع، وممكن تسجلها للحماية.</li>
-<li><strong>Google Fonts وjsDelivr.</strong> الخطوط بتتحمل منهم، وساعتها بيوصلهم عنوان IP بتاعك.</li>${c.cloudflareAnalyticsToken ? `
+<li><strong>التذكير اليومي.</strong> لو دوست عليه، تطبيق التقويم بتاعك بيفتح والميعاد مكتوب جاهز. إحنا مش بنشوفه.</li>
+<li><strong>التحدّيات.</strong> لينك التحدّي فيه الألغاز ونتيجتك والاسم اللي كتبته، فأي حد معاه اللينك يقدر يشوفهم. الجزء ده من اللينك عمره ما بيتبعت للسيرفر بتاعنا.</li>${c.cloudflareAnalyticsToken ? `
 <li><strong>Cloudflare Web Analytics.</strong> بتعد الزيارات وسرعة الصفحات، وكام لعبة بدأت وخلصت واتشاركت. من غير كوكيز، ومش بنعرف مين لعب ولا جاوب إيه.</li>` : ""}
 </ul>
 <h2>الإعلانات</h2>
