@@ -256,7 +256,7 @@ en: { title: "Privacy policy", desc: "What Fawazeer stores on your device, which
 <h1>Privacy policy</h1>
 <p>Last updated: ${DATE}. Fawazeer is run by Omar Tamer in Cairo, Egypt.</p>
 <h2>In short</h2>
-${c.accounts ? `<p>You can play everything without an account. Fawazeer never asks for your email, phone number or real name. Without an account, names, scores and settings stay in your browser.</p>` : `<p>There are no accounts. Fawazeer doesn’t ask for your email or phone number. Names, scores and settings stay in your browser.</p>`}
+${c.accounts ? `<p>You can play everything without an account. Fawazeer never asks for your phone number or real name${c.signin ? ", and an email is optional" : " or email"}. Without an account, names, scores and settings stay in your browser.</p>` : `<p>There are no accounts. Fawazeer doesn’t ask for your email or phone number. Names, scores and settings stay in your browser.</p>`}
 <h2>What is stored on your device</h2>
 <p>The game uses your browser’s local storage to remember your language, settings, player and team names, best scores, daily streak and which questions you’ve seen. It also saves a copy of the game so it works offline. ${c.accounts ? "Without an account, this data isn’t sent to us." : "This data isn’t sent to us."} Clearing the site’s data in your browser deletes it.</p>
 <p><button class="btn" id="wipe" type="button" data-ask="Delete names, scores and streak from this device?" data-done="Deleted from this device.">Delete my data now</button></p>
@@ -265,7 +265,8 @@ ${c.accounts ? `<h2>If you create an account</h2>
 <p>An account is optional. We store, in a database hosted by Cloudflare:</p>
 <ul>
 <li>the player name you choose, and when the account was made</li>
-<li>scrambled versions of your password and recovery code, so we can check them but can’t read them</li>
+${c.signin ? `<li>your email, if you sign in with it or with Google. We use it only to let you in. Nobody else sees it, and we don’t send ads</li>
+` : ""}<li>scrambled versions of your password and recovery code, so we can check them but can’t read them</li>
 <li>your daily results and how long they took, your streak, your best scores, and the groups you are in</li>
 </ul>
 <p>Your player name and daily scores appear on the public leaderboard. Don’t use your full name. People in your groups can see whether you played. A cookie keeps you signed in for up to 180 days and does nothing else. To stop abuse, we count sign-up and sign-in attempts for a short time against a scrambled form of the IP address.</p>
@@ -274,7 +275,9 @@ ${c.accounts ? `<h2>If you create an account</h2>
 ` : ""}<h2>Other companies involved</h2>
 <ul>
 <li><strong>Hosting.</strong> The company that hosts the site receives your IP address and browser details, as every website’s host does, and may log them for security.</li>
-<li><strong>Daily reminder.</strong> If you tap it, your own calendar app opens with the event filled in. We don’t see it.</li>
+${/e/.test(c.signin || "") ? `<li><strong>Email service.</strong> When you ask for a sign-in code, the company that sends our email receives your address.</li>
+` : ""}${/g/.test(c.signin || "") ? `<li><strong>Google sign-in.</strong> If you choose Continue with Google, Google tells us your email address and nothing else from your account.</li>
+` : ""}<li><strong>Daily reminder.</strong> If you tap it, your own calendar app opens with the event filled in. We don’t see it.</li>
 <li><strong>Challenges.</strong> A challenge link holds the puzzles, your score and the name you typed, so whoever has the link can see them. That part of the link is never sent to our server.</li>${c.cloudflareAnalyticsToken ? `
 <li><strong>Cloudflare Web Analytics.</strong> This counts visits, page speed, and how many games are started, finished and shared. It uses no cookies, and we can’t see who played or what they answered.</li>` : ""}
 </ul>
@@ -297,7 +300,7 @@ ar: { title: "سياسة الخصوصية", desc: "فوازير بتحفظ إي�
 <h1>سياسة الخصوصية</h1>
 <p>آخر تحديث: ${DATE_AR}. فوازير بيديرها عمر تامر في القاهرة، مصر.</p>
 <h2>باختصار</h2>
-${c.accounts ? `<p>تقدر تلعب كل حاجة من غير حساب. فوازير عمرها ما بتطلب إيميلك ولا رقمك ولا اسمك الحقيقي. من غير حساب، الأسامي والنتايج والإعدادات بتفضل في المتصفح بتاعك.</p>` : `<p>مفيش حسابات. فوازير مش بتطلب إيميلك ولا رقمك. الأسامي والنتايج والإعدادات بتفضل في المتصفح بتاعك.</p>`}
+${c.accounts ? `<p>تقدر تلعب كل حاجة من غير حساب. فوازير عمرها ما بتطلب رقمك ولا اسمك الحقيقي${c.signin ? "، والإيميل اختياري" : " ولا إيميلك"}. من غير حساب، الأسامي والنتايج والإعدادات بتفضل في المتصفح بتاعك.</p>` : `<p>مفيش حسابات. فوازير مش بتطلب إيميلك ولا رقمك. الأسامي والنتايج والإعدادات بتفضل في المتصفح بتاعك.</p>`}
 <h2>إيه اللي بيتحفظ على جهازك</h2>
 <p>اللعبة بتستخدم التخزين المحلي في المتصفح عشان تفتكر اللغة والإعدادات وأسامي اللعيبة والفرق وأحسن نتايج وسلسلة فزورة اليوم والأسئلة اللي شفتها. وبتحفظ نسخة من اللعبة عشان تشتغل من غير نت. ${c.accounts ? "من غير حساب، " : ""}البيانات دي مش بتتبعت لينا، ولو مسحت بيانات الموقع من المتصفح بتتمسح.</p>
 <p><button class="btn" id="wipe" type="button" data-ask="نمسح الأسامي والنتايج والسلسلة من الجهاز ده؟" data-done="اتمسحت من الجهاز ده.">امسح بياناتي دلوقتي</button></p>
@@ -306,7 +309,8 @@ ${c.accounts ? `<h2>لو عملت حساب</h2>
 <p>الحساب اختياري. بنحفظ في قاعدة بيانات عند Cloudflare:</p>
 <ul>
 <li>اسم اللاعب اللي اخترته، وإمتى اتعمل الحساب</li>
-<li>كلمة السر وكود الرجوع بشكل متشفّر، نقدر نتأكد منهم بس منقدرش نقراهم</li>
+${c.signin ? `<li>إيميلك، لو دخلت بيه أو بـGoogle. بنستخدمه عشان تدخل على حسابك وبس. محدش تاني بيشوفه، ومش بنبعت إعلانات</li>
+` : ""}<li>كلمة السر وكود الرجوع بشكل متشفّر، نقدر نتأكد منهم بس منقدرش نقراهم</li>
 <li>نتايجك في فزورة اليوم وخدت وقت قد إيه، والسلسلة، وأحسن نتايجك، والشلل اللي إنت فيها</li>
 </ul>
 <p>اسم اللاعب ونتايج فزورة اليوم بيظهروا في الترتيب قدام الكل، فمتكتبش اسمك بالكامل. اللي معاك في الشلة بيشوفوا لعبت ولا لأ. فيه كوكي واحدة بتخليك داخل على حسابك لحد 180 يوم ومش بتعمل حاجة تانية. وعشان نمنع إساءة الاستخدام، بنعدّ محاولات التسجيل والدخول لوقت قصير على شكل متشفّر من عنوان IP.</p>
@@ -315,7 +319,9 @@ ${c.accounts ? `<h2>لو عملت حساب</h2>
 ` : ""}<h2>شركات تانية</h2>
 <ul>
 <li><strong>الاستضافة.</strong> الشركة اللي مستضيفة الموقع بيوصلها عنوان IP وبيانات المتصفح، زي أي موقع، وممكن تسجلها للحماية.</li>
-<li><strong>التذكير اليومي.</strong> لو دوست عليه، تطبيق التقويم بتاعك بيفتح والميعاد مكتوب جاهز. إحنا مش بنشوفه.</li>
+${/e/.test(c.signin || "") ? `<li><strong>خدمة الإيميل.</strong> لما تطلب كود دخول، الشركة اللي بتبعت الإيميلات بيوصلها عنوانك.</li>
+` : ""}${/g/.test(c.signin || "") ? `<li><strong>الدخول بـGoogle.</strong> لو اخترت «كمّل بحساب Google»، جوجل بتقولنا إيميلك بس، ومفيش حاجة تانية من حسابك.</li>
+` : ""}<li><strong>التذكير اليومي.</strong> لو دوست عليه، تطبيق التقويم بتاعك بيفتح والميعاد مكتوب جاهز. إحنا مش بنشوفه.</li>
 <li><strong>التحدّيات.</strong> لينك التحدّي فيه الألغاز ونتيجتك والاسم اللي كتبته، فأي حد معاه اللينك يقدر يشوفهم. الجزء ده من اللينك عمره ما بيتبعت للسيرفر بتاعنا.</li>${c.cloudflareAnalyticsToken ? `
 <li><strong>Cloudflare Web Analytics.</strong> بتعد الزيارات وسرعة الصفحات، وكام لعبة بدأت وخلصت واتشاركت. من غير كوكيز، ومش بنعرف مين لعب ولا جاوب إيه.</li>` : ""}
 </ul>

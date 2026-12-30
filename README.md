@@ -61,3 +61,10 @@ Optional, and off unless `site.config.json` has `"accounts": true`. The code is 
 - Players pick a name and a password. No email. The browser stretches the password (PBKDF2, 310,000 rounds) before sending it, and the server salts and hashes the result again. A recovery code, shown once, resets the password.
 - One ranked daily per account per day, only while that day is running somewhere in the world. Puzzles run in the browser, so scores can be faked by someone determined. To take an account off every board, run `UPDATE users SET hidden = 1 WHERE key = 'name'` in the D1 console.
 - Test locally from this folder: `npx wrangler pages dev . --d1 DB=test --compatibility-date 2026-06-01`.
+
+### Email and Google sign-in
+
+`"signin"` in `site.config.json` says which ways are offered: `"e"` an email with a 6-digit code, `"g"` Google, `"eg"` both, `""` only a name with a password. Secrets go in Cloudflare (Workers & Pages, fawazeer, Settings, Variables and secrets), never in this repo:
+
+- Email: `RESEND_KEY` (or `BREVO_KEY`) and `MAIL_FROM`, such as `Fawazeer <login@your-domain>`. `MAIL_MAX` is the most codes sent in a day (95 if not set).
+- Google: `GOOGLE_ID` and `GOOGLE_SECRET` from an OAuth web client whose redirect address is `https://fawazeer.pages.dev/api/google-done`.

@@ -11,5 +11,12 @@ export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS groups (id INTEGER PRIMARY KEY, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, owner INTEGER NOT NULL, made INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS members (gid INTEGER NOT NULL, uid INTEGER NOT NULL, PRIMARY KEY (gid, uid)) WITHOUT ROWID`,
   `CREATE INDEX IF NOT EXISTS members_uid ON members (uid)`,
+  `CREATE TABLE IF NOT EXISTS codes (k TEXT PRIMARY KEY, email TEXT NOT NULL, hash TEXT NOT NULL, tries INTEGER NOT NULL, until INTEGER NOT NULL) WITHOUT ROWID`,
   `CREATE TABLE IF NOT EXISTS hits (k TEXT PRIMARY KEY, n INTEGER NOT NULL, until INTEGER NOT NULL) WITHOUT ROWID`
+];
+/* Added after the first release. Each one fails harmlessly when it is already there. ekey is the email with the tricks removed (dots and +tags in Gmail), so one inbox is one account. */
+export const LATER = [
+  "ALTER TABLE users ADD COLUMN email TEXT",
+  "ALTER TABLE users ADD COLUMN ekey TEXT",
+  "CREATE UNIQUE INDEX IF NOT EXISTS users_ekey ON users (ekey)"
 ];

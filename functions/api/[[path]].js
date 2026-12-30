@@ -1,8 +1,10 @@
 /* Accounts, leaderboards and friend groups. Runs on Cloudflare Pages Functions with one D1 database bound as DB.
-   - No email and no real name. A password never reaches this file: the browser stretches it first (PBKDF2) and sends the result, which is salted and hashed again here.
+   - Three ways in: an email with a 6-digit code, Google, or a player name with a password. No real name is ever asked for.
+   - A password never reaches this file: the browser stretches it first (PBKDF2) and sends the result, which is salted and hashed again here. Codes are stored hashed, work once, and die after 5 wrong tries.
    - The session is a random token in an HttpOnly cookie; only its hash is stored.
    - Scores are casual: the puzzles run in the browser, so a determined cheat can send a perfect day. One ranked result per account per day, impossible times don't rank, and "hidden" takes an account off every board. */
-import { SCHEMA } from "./_schema.js";
+import { SCHEMA, LATER } from "./_schema.js";
+import { canMail, sendCode } from "./_mail.js";
 import { nameKey, nameOK, nameBad, groupName } from "./_names.js";
 
 const topCache = new Map(); /* the public top 50, kept a few seconds */
@@ -19,18 +21,20 @@ const dayAt = (t, h) => Math.floor((t + h * H - DAY0) / 864e5) + 1;
 const weekOf = n => "w" + Math.floor((n - 4) / 7); /* weeks start on Saturday */
 const sum = r => [...r].reduce((a, x) => a + +x, 0);
 class Err extends Error { constructor(status, id) { super(id); this.status = status; this.id = id; } }
-const out = (data, status = 200, head = {}) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff", ...head } });
-const cookie = (v, age) => ({ "set-cookie": `fzs=${v}; Path=/api; HttpOnly; Secure; SameSite=Lax; Max-Age=${age}` });
+const out = (data, status = 200, ck = []) => { const h = new Headers({ "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" }); for (const c of [ck].flat()) h.append("set-cookie", c); return new Response(JSON.stringify(data), { status, headers: h }); };
+const go = (to, ck = []) => { const h = new Headers({ location: to, "cache-control": "no-store" }); for (const c of [ck].flat()) h.append("set-cookie", c); return new Response(null, { status: 302, headers: h }); };
+const setck = (n, v, age) => `${n}=${v}; Path=/api; HttpOnly; Secure; SameSite=Lax; Max-Age=${age}`, cookie = (v, age) => setck("fzs", v, age);
+const getck = (req, n) => ((req.headers.get("cookie") || "").match(new RegExp("(?:^|;\\s*)" + n + "=([0-9a-f]{64})")) || [])[1];
 
 /* Counts tries for a key inside a time window. */
 async function limit(db, k, max, mins) {
   const now = Date.now(), r = await db.prepare(`INSERT INTO hits (k, n, until) VALUES (?1, 1, ?2) ON CONFLICT (k) DO UPDATE SET n = CASE WHEN until < ?3 THEN 1 ELSE n + 1 END, until = CASE WHEN until < ?3 THEN ?2 ELSE until END RETURNING n`).bind(k, now + mins * 6e4, now).first();
   if (r.n > max) throw new Err(429, "slow");
-  if (Math.random() < .01) await db.batch([db.prepare("DELETE FROM hits WHERE until < ?").bind(now), db.prepare("DELETE FROM sessions WHERE until < ?").bind(now)]);
+  if (Math.random() < .01) await db.batch([db.prepare("DELETE FROM hits WHERE until < ?").bind(now), db.prepare("DELETE FROM sessions WHERE until < ?").bind(now), db.prepare("DELETE FROM codes WHERE until < ?").bind(now)]);
 }
 async function who(db, req) {
-  const t = (req.headers.get("cookie") || "").match(/(?:^|;\s*)fzs=([0-9a-f]{64})/); if (!t) return null;
-  return db.prepare("SELECT u.id, u.name, u.key, u.salt, u.pass, u.hidden, s.hash FROM sessions s JOIN users u ON u.id = s.uid WHERE s.hash = ? AND s.until > ?").bind(await sha(t[1]), Date.now()).first();
+  const t = getck(req, "fzs"); if (!t) return null;
+  return db.prepare("SELECT u.id, u.name, u.key, u.salt, u.pass, u.hidden, u.email, s.hash FROM sessions s JOIN users u ON u.id = s.uid WHERE s.hash = ? AND s.until > ?").bind(await sha(t), Date.now()).first();
 }
 async function open(db, uid) { const t = rnd(32); await db.prepare("INSERT INTO sessions (hash, uid, until) VALUES (?, ?, ?)").bind(await sha(t), uid, Date.now() + KEEP).run(); return cookie(t, KEEP / 1000); }
 const needKey = pk => { if (typeof pk !== "string" || !/^[0-9a-f]{64}$/.test(pk)) throw new Err(400, "bad"); return pk; };
@@ -69,7 +73,63 @@ async function push(db, u, lang, b) {
 const periodOf = (p, day) => p === "w" ? weekOf(day) : p === "a" ? "all" : "d" + day;
 const MINE = "SELECT pts, days, ms FROM board WHERE lang = ? AND period = ? AND uid = ?";
 async function rankOf(db, lang, period, me) { const r = await db.prepare("SELECT COUNT(*) AS n FROM (SELECT 1 FROM board b JOIN users u ON u.id = b.uid WHERE b.lang = ?1 AND b.period = ?2 AND u.hidden = 0 AND (b.pts > ?3 OR b.pts = ?3 AND b.ms < ?4) LIMIT 2000)").bind(lang, period, me.pts, me.ms).first(); return r.n + 1; }
+/* ---- email and Google ---- */
+const mailOK = s => typeof s === "string" && s.length <= 120 && /^[^\s@"'<>(),;:\\]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(s);
+const mailKey = s => { let [u, d] = s.trim().toLowerCase().split("@"); if (d === "googlemail.com") d = "gmail.com"; u = u.split("+")[0]; if (d === "gmail.com") u = u.replace(/\./g, ""); return u + "@" + d; };
+const TEN = 6e5;
+/* Someone has just proved that an email is theirs. Signed in already: it is added to their account. Known email: they are in. New: a short-lived ticket in a cookie lets them pick a player name. */
+async function arrive(db, email, me) {
+  const k = mailKey(email), u = await db.prepare("SELECT id, name, email FROM users WHERE ekey = ?").bind(k).first();
+  if (me) { if (u && u.id !== me.id) throw new Err(409, "emailused"); await db.prepare("UPDATE users SET email = ?, ekey = ? WHERE id = ?").bind(email, k, me.id).run(); return { id: me.id, name: me.name, email, ck: [] }; }
+  if (u) return { ...u, ck: [await open(db, u.id)] };
+  const t = rnd(32); await db.prepare("INSERT INTO codes (k, email, hash, tries, until) VALUES (?, ?, '', 0, ?)").bind("t:" + await sha(t), email, Date.now() + 2 * TEN).run(); return { ck: [setck("fzt", t, 1200)] };
+}
+const G = env => env.GOOGLE_ID && env.GOOGLE_SECRET;
+
 const API = {
+  async "POST code"({ env, db, b, ip }) {
+    if (!canMail(env)) throw new Err(503, "nomail"); const email = String(b.email || "").trim(); if (!mailOK(email)) throw new Err(400, "email"); const lang = needLang(b.lang), k = mailKey(email), now = Date.now();
+    await limit(db, "ci:" + ip, 40, 60); await limit(db, "ce:" + await sha(k), 5, 60);
+    const old = await db.prepare("SELECT until FROM codes WHERE k = ?").bind("e:" + k).first(); if (old && old.until - TEN > now - 3e4) throw new Err(429, "wait");
+    /* The free mail plans stop at a daily number, so the last few are never burned on a flood. */
+    try { await limit(db, "mail:" + new Date(now).toISOString().slice(0, 10), +env.MAIL_MAX || 95, 1440); } catch (e) { throw new Err(503, "mailfull"); }
+    let n; do n = crypto.getRandomValues(new Uint32Array(1))[0]; while (n >= 4294000000); const c = String(n % 1e6).padStart(6, "0");
+    await db.prepare("INSERT INTO codes (k, email, hash, tries, until) VALUES (?1, ?2, ?3, 0, ?4) ON CONFLICT (k) DO UPDATE SET email = ?2, hash = ?3, tries = 0, until = ?4").bind("e:" + k, email, await sha(k + c), now + TEN).run();
+    if (!await sendCode(env, email, c, lang)) { await db.prepare("DELETE FROM codes WHERE k = ?").bind("e:" + k).run(); throw new Err(502, "mailfail"); }
+    return out({ ok: true });
+  },
+  async "POST verify"({ db, b, ip, me }) {
+    const email = String(b.email || "").trim(); if (!mailOK(email)) throw new Err(400, "email"); const k = mailKey(email); await limit(db, "vi:" + ip, 100, 60);
+    /* The try is counted before the check, so sending many at once doesn't buy extra guesses. */
+    const r = await db.prepare("UPDATE codes SET tries = tries + 1 WHERE k = ? AND until > ? AND tries < 5 RETURNING hash, email").bind("e:" + k, Date.now()).first();
+    if (!r) throw new Err(401, "oldcode"); if (!same(await sha(k + String(b.code || "").replace(/\D/g, "")), r.hash)) throw new Err(401, "badcode");
+    if (!(await db.prepare("DELETE FROM codes WHERE k = ? AND hash = ?").bind("e:" + k, r.hash).run()).meta.changes) throw new Err(401, "oldcode");
+    const a = await arrive(db, r.email, me); return a.id ? out({ name: a.name, email: a.email, groups: await groupsOf(db, a.id), ...await pull(db, a.id) }, 200, a.ck) : out({ fresh: true }, 200, a.ck);
+  },
+  async "POST finish"({ db, b, req, ip }) {
+    if (!nameOK(b.name)) throw new Err(400, "name"); if (nameBad(b.name)) throw new Err(400, "badname"); await limit(db, "su:" + ip, 100, 60);
+    const t = getck(req, "fzt"), k = t && "t:" + await sha(t), r = t && await db.prepare("SELECT email FROM codes WHERE k = ? AND until > ?").bind(k, Date.now()).first(); if (!r) throw new Err(401, "late");
+    const u = await db.prepare("INSERT INTO users (name, key, salt, pass, rec, made, email, ekey) VALUES (?, ?, ?, '', ?, ?, ?, ?) ON CONFLICT DO NOTHING RETURNING id").bind(b.name, nameKey(b.name), rnd(16), rnd(32), Date.now(), r.email, mailKey(r.email)).first();
+    if (!u) throw new Err(409, "taken"); await db.prepare("DELETE FROM codes WHERE k = ?").bind(k).run();
+    return out({ name: b.name, email: r.email, groups: [] }, 200, [await open(db, u.id), setck("fzt", "", 0)]);
+  },
+  /* Google: off to its own page and back. SameSite=Lax lets the state cookie come back with the visitor, and nobody else's link can carry it. */
+  async "GET google"({ env, url, q }) {
+    if (!G(env)) throw new Err(503, "nomail"); const st = rnd(32), l = q.get("lang") === "en" ? "en" : "ar";
+    return go((env.GOOGLE_AUTH || "https://accounts.google.com/o/oauth2/v2/auth") + "?" + new URLSearchParams({ client_id: env.GOOGLE_ID, redirect_uri: url.origin + "/api/google-done", response_type: "code", scope: "openid email", state: st + l, prompt: "select_account", hl: l }), setck("fzo", st, 900));
+  },
+  async "GET google-done"({ env, db, url, q, req, me }) {
+    const st = String(q.get("state") || ""), l = st.slice(64) === "en" ? "en" : "ar", back = h => go(`${url.origin}/?lang=${l}#${h}`, [setck("fzo", "", 0)]), ck = getck(req, "fzo");
+    if (!G(env) || !ck || !same(ck, st.slice(0, 64)) || !q.get("code")) return back("auth=no");
+    try {
+      const r = await fetch(env.GOOGLE_TOKEN || "https://oauth2.googleapis.com/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ code: q.get("code"), client_id: env.GOOGLE_ID, client_secret: env.GOOGLE_SECRET, redirect_uri: url.origin + "/api/google-done", grant_type: "authorization_code" }) });
+      if (!r.ok) { console.error("google", r.status); return back("auth=no"); }
+      /* The token comes straight from Google over TLS, so its contents can be read without checking the signature. */
+      const p = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob((await r.json()).id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0))));
+      if (p.aud !== env.GOOGLE_ID || !/^(https:\/\/)?accounts\.google\.com$/.test(p.iss) || p.exp * 1000 < Date.now() || p.email_verified !== true || !mailOK(p.email)) return back("auth=no");
+      const a = await arrive(db, p.email, me), x = back(a.id ? "auth=in" : "auth=new"); for (const c of a.ck) x.headers.append("set-cookie", c); return x;
+    } catch (e) { if (e instanceof Err) return back("auth=" + (e.id === "emailused" ? "used" : "no")); throw e; }
+  },
   async "POST signup"({ db, b, ip }) {
     if (!nameOK(b.name)) throw new Err(400, "name"); if (nameBad(b.name)) throw new Err(400, "badname"); needKey(b.pk);
     /* Whole neighbourhoods share one address on Egyptian mobile networks, so this only stops a flood. */
@@ -81,9 +141,9 @@ const API = {
   async "POST login"({ db, b, ip }) {
     if (!nameOK(b.name)) throw new Err(401, "wrong"); needKey(b.pk); const key = nameKey(b.name);
     await limit(db, "li:" + ip, 120, 15); await limit(db, "ln:" + key + ":" + ip, 10, 15); await limit(db, "lk:" + key, 300, 60);
-    const u = await db.prepare("SELECT id, name, salt, pass FROM users WHERE key = ?").bind(key).first();
-    if (!u || !same(await sha(u.salt + b.pk), u.pass)) throw new Err(401, "wrong");
-    return out({ name: u.name, groups: await groupsOf(db, u.id), ...await pull(db, u.id) }, 200, await open(db, u.id));
+    const u = await db.prepare("SELECT id, name, salt, pass, email FROM users WHERE key = ?").bind(key).first();
+    if (!u || !u.pass || !same(await sha(u.salt + b.pk), u.pass)) throw new Err(401, "wrong");
+    return out({ name: u.name, email: u.email || "", groups: await groupsOf(db, u.id), ...await pull(db, u.id) }, 200, await open(db, u.id));
   },
   async "POST reset"({ db, b, ip }) {
     if (!nameOK(b.name)) throw new Err(401, "wrongcode"); needKey(b.pk); const key = nameKey(b.name), c = String(b.code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -96,14 +156,15 @@ const API = {
   },
   async "POST logout"({ db, me }) { if (me) await db.prepare("DELETE FROM sessions WHERE hash = ?").bind(me.hash).run(); return out({ ok: true }, 200, cookie("", 0)); },
   async "POST delete"({ db, b, me }) {
-    if (!me) throw new Err(401, "out"); needKey(b.pk); await limit(db, "dl:" + me.id, 10, 15);
-    if (!same(await sha(me.salt + b.pk), me.pass)) throw new Err(401, "wrong");
+    if (!me) throw new Err(401, "out"); await limit(db, "dl:" + me.id, 10, 15);
+    /* Accounts made with an email or Google have no password: they confirm by typing the player name. */
+    if (me.pass ? !same(await sha(me.salt + needKey(b.pk)), me.pass) : nameKey(b.name || "") !== me.key) throw new Err(401, me.pass ? "wrong" : "nomatch");
     const x = q => db.prepare(q).bind(me.id);
     /* A group outlives the person who made it: the next member takes it over, and an empty one goes. */
     await db.batch([x("DELETE FROM members WHERE uid = ?"), x("UPDATE groups SET owner = COALESCE((SELECT MIN(uid) FROM members WHERE gid = groups.id), 0) WHERE owner = ?"), db.prepare("DELETE FROM groups WHERE owner = 0"), x("DELETE FROM board WHERE uid = ?"), x("DELETE FROM days WHERE uid = ?"), x("DELETE FROM saves WHERE uid = ?"), x("DELETE FROM sessions WHERE uid = ?"), x("DELETE FROM users WHERE id = ?")]);
     topCache.clear(); return out({ ok: true }, 200, cookie("", 0));
   },
-  async "GET me"({ db, me }) { if (!me) throw new Err(401, "out"); return out({ name: me.name, groups: await groupsOf(db, me.id), ...await pull(db, me.id) }); },
+  async "GET me"({ db, me }) { if (!me) throw new Err(401, "out"); return out({ name: me.name, email: me.email || "", nopass: !me.pass, groups: await groupsOf(db, me.id), ...await pull(db, me.id) }); },
   async "POST sync"({ db, b, me }) {
     if (!me) throw new Err(401, "out"); const lang = needLang(b.lang); await limit(db, "sy:" + me.id, 120, 60);
     const ranked = await push(db, me, lang, b); let rank = 0;
@@ -155,10 +216,10 @@ export async function onRequest({ request, env }) {
       if (request.headers.get("origin") !== url.origin || !/^application\/json/.test(request.headers.get("content-type") || "")) throw new Err(403, "origin");
       const raw = await request.text(); if (raw.length > 40000) throw new Err(413, "big"); try { b = JSON.parse(raw); } catch (e) { throw new Err(400, "bad"); } if (!b || typeof b !== "object") throw new Err(400, "bad");
     }
-    const run = async () => { const ip = (await sha("ip" + new Date().toISOString().slice(0, 10) + (request.headers.get("cf-connecting-ip") || ""))).slice(0, 24); return fn({ db: env.DB, b, q: url.searchParams, ip, me: await who(env.DB, request) }); };
-    try { return await run(); } catch (e) { if (!/no such table/i.test(e.message + (e.cause ? e.cause.message : ""))) throw e; await env.DB.batch(SCHEMA.map(q => env.DB.prepare(q))); return await run(); }
+    const run = async () => { const ip = (await sha("ip" + new Date().toISOString().slice(0, 10) + (request.headers.get("cf-connecting-ip") || ""))).slice(0, 24); return fn({ env, url, req: request, db: env.DB, b, q: url.searchParams, ip, me: await who(env.DB, request) }); };
+    try { return await run(); } catch (e) { if (!/no such (table|column)|has no column/i.test(e.message + (e.cause ? e.cause.message : ""))) throw e; await env.DB.batch(SCHEMA.map(q => env.DB.prepare(q))); for (const q of LATER) try { await env.DB.prepare(q).run(); } catch (x) {} return await run(); }
   } catch (e) {
-    if (e instanceof Err) return out({ error: e.id }, e.status, e.id === "out" ? cookie("", 0) : {});
+    if (e instanceof Err) return out({ error: e.id }, e.status, e.id === "out" ? cookie("", 0) : []);
     console.error(e); return out({ error: "server" }, 500);
   }
 }
