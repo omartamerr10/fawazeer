@@ -700,7 +700,7 @@ $("#homeBtn").onclick=goHome;
 function goHome(){closeOv();shStop();SH=null;FC=null;SQ=null;stopTimer();potatoStop();rfStop();QZ=null;$("#board").hidden=true;$("#setup").hidden=false;$("#homeBtn").hidden=true;$("#undoBtn").hidden=true;$("#langBtn").hidden=false;renderSetup()}
 /* Counting: each step opens a tiny empty page (c/…) that holds only the visitor counter, so Cloudflare lists starts, finishes, shares and traffic sources as pages. No names, no ids. */
 const CSRC={tt:"tiktok",ig:"instagram",wa:"whatsapp",yt:"youtube",fb:"facebook",s:"shared-result"};
-function count(n){try{if(location.host!=="fawazeer.pages.dev"||!navigator.onLine||window.top!==window.self)return;const f=document.createElement("iframe");f.src="/c/"+n;f.title="";f.tabIndex=-1;f.setAttribute("aria-hidden","true");f.style.cssText="position:absolute;width:1px;height:1px;left:-9px;top:0;border:0;opacity:0;pointer-events:none";document.body.append(f);setTimeout(()=>f.remove(),20000)}catch(e){}}
+function count(n){try{if(location.host!=="fawazeer.pages.dev"||!navigator.onLine||window.top!==window.self)return;const f=document.createElement("iframe");f.src="/c/"+n;f.title="";f.tabIndex=-1;f.setAttribute("aria-hidden","true");f.style.cssText="position:fixed;width:1px;height:1px;left:0;top:0;border:0;opacity:0;pointer-events:none";document.body.append(f);setTimeout(()=>f.remove(),20000)}catch(e){}}
 {const f=CSRC[QP.get("f")];if(f)addEventListener("load",()=>count("from-"+f))}
 function inGame(){count("start-"+(SH?(SH.daily?"daily":SH.solo?"solo":SHO.game==="gb"?"gib":"shout"):FC||SQ?"solo":MODE));$("#setup").hidden=true;$("#homeBtn").hidden=false;$("#langBtn").hidden=true}
 function howThen(fn){const t=T();if(load("fz3-how-"+MODE))return fn();
