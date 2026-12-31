@@ -35,9 +35,9 @@
 <meta name="claude:search" content="Fawazeer is a party trivia and puzzle game for friends sharing one screen, in English and Egyptian Arabic. Modes: Shout It Out (big puzzle clues: No Vowels, Gibberish, dotless Arabic, shout the answer), Solo (pick any category or mix several; type, flip cards or tap), Quick Quiz, Board Battle (Jeopardy-style with lifelines), Rapid Fire and Hot Potato, plus a Daily 5 with a shareable result and streak. Almost 10,000 questions and puzzles.">
 <!-- The language is chosen here, before anything loads: a challenge link, then ?lang=, then the last choice, then the phone's language. -->
 <script>/* Which language to open in. A challenge, group or room link is in its sender's language for that visit only. A plain ?lang= is a choice. A shared link (it has f=) only decides for someone who hasn't chosen yet. Then the choice is kept. */
-window.FZLANG=(()=>{const q=new URLSearchParams(location.search),h=location.hash.match(/^#(ch|g|r)=(.+)/)||["","",""],c=h[2].split(".")[h[1]==="ch"?2:1],ok=x=>x==="ar"||x==="en",l=q.get("lang"),f=q.get("f");let s=null;try{s=JSON.parse(localStorage.getItem("fz2-lang"))}catch(e){}if(!ok(s))s=null;window.FZNEW=!s;
+window.FZLANG=(()=>{const q=new URLSearchParams(location.search),h=location.hash.match(/^#(ch|g|r)=(.+)/)||["","",""],c=h[2].split(".")[h[1]==="ch"?2:1],ok=x=>x==="ar"||x==="en",l=(m=>m?m[1].toLowerCase():null)((q.get("lang")||"").match(/^(ar|en)/i)),f=q.get("f");let s=null;try{s=JSON.parse(localStorage.getItem("fz2-lang"))}catch(e){}if(!ok(s))s=null;/* The bare address, on a first visit, keeps the title with both names (search engines see that one). */window.FZNEW=!s&&!l&&!c;
 const r=ok(c)?c:ok(l)&&(!s||!f)?l:s||(/^ar/i.test(navigator.language||"")?"ar":"en");try{if(!s||ok(l)&&!f&&!location.hash)localStorage.setItem("fz2-lang",JSON.stringify(r))}catch(e){}return r})();
-document.documentElement.lang=FZLANG;document.documentElement.dir=FZLANG==="ar"?"rtl":"ltr";</script>
+window.FZTITLE={ar:"فوازير: لعبة أسئلة وألغاز للقعدات",en:"Fawazeer: party trivia game"};if(!FZNEW)document.title=FZTITLE[FZLANG];document.documentElement.lang=FZLANG;document.documentElement.dir=FZLANG==="ar"?"rtl":"ltr";</script>
 <link rel="preload" href="fonts/lalezar-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* A night-time TV game-show studio: royal blue ground, gold marquee bulbs, coral for danger. One palette in both themes. */
@@ -593,7 +593,7 @@ en:{h1:"Game night, but make it a TV show.",lead:"Almost 10,000 questions on eve
  autoTip:"No need to press Go. A right answer counts when you stop typing.",
  daysT:"Your days",daysD:"Your streak, badges and days you missed",dPlayed:"Played",dStreak:"Streak",dBest:"Longest",dAvg:"Average",dNone:"Play",dWeek:"Last 7 days",dList:"Catch up",dEmpty:"The first daily was yesterday's. Come back tomorrow for one to catch up on.",dNote:"Catching up doesn't change your streak.",
  saved:"We forgave one missed day. Your streak lives.",
- title:"Fawazeer: party trivia game",sOn:"Sound on",sOff:"Sound off",homeL:"Home",undoL:"Undo",rmL:"Remove",qrL:"Code to scan",
+ sOn:"Sound on",sOff:"Sound off",homeL:"Home",undoL:"Undo",rmL:"Remove",qrL:"Code to scan",
  bdT:"Badges",bdNew:"New badge",bdNews:n=>n+" new badges",bdN:(a,b)=>`${a} of ${b}`,bdTap:"Tap one to see how to get it.",
  bd:{first:["First day","Finish one daily"],s3:["On a roll","Play 3 days in a row"],s7:["Full week","Play 7 days in a row"],s30:["Unstoppable","Play 30 days in a row"],d10:["Regular","Finish 10 dailies"],d50:["Part of the family","Finish 50 dailies"],perf:["Perfect","Score 15/15 in a daily"],perf5:["Show-off","Score 15/15 five times"],win:["Friendly fire","Beat a friend's challenge"],live:["Life of the party","Win a live room"],top:["Number one","Be first on the leaderboard after your daily"],ram:["Ramadan regular","Finish 20 Ramadan dailies"]},
  beOn:"Notify me daily",beIs:h=>"Notifications: "+h,beT:"Daily notification",beH:"Pick your hour",beD:"One a day, only if you haven't played yet. It stops by itself if you ignore it 10 days in a row.",beGo:"Turn on",beSave:"Save",beOff:"Turn off",beOk:h=>"Done. See you at "+h,beOffOk:"Notifications are off",beNo:"Your browser is blocking notifications. Allow them for this site in its settings, then try again.",beErr:"Couldn't turn it on. Try again in a minute.",beIOS:"On iPhone, add the game to your home screen first, then open it from there.",
@@ -653,7 +653,7 @@ ar:{h1:"سهرة الصحاب، بس على طريقة برامج المسابق
  autoTip:"مش لازم تدوس يلا. الإجابة الصح بتتحسب لما تبطّل كتابة.",
  daysT:"أيامك",daysD:"السلسلة والأوسمة، وأيام فاتتك",dPlayed:"لعبت",dStreak:"السلسلة",dBest:"أطول سلسلة",dAvg:"المتوسط",dNone:"العب",dWeek:"آخر 7 أيام",dList:"الحق اللي فاتك",dEmpty:"لسه مفيش أيام فاتت. تعالى بكرة.",dNote:"اللي فات مش بيغيّر السلسلة.",
  saved:"سامحناك في يوم واحد. السلسلة لسه شغالة.",
- title:"فوازير: لعبة أسئلة وألغاز للقعدات",sOn:"الصوت شغال",sOff:"الصوت مقفول",homeL:"الرئيسية",undoL:"رجّع خطوة",rmL:"امسح",qrL:"كود للمسح بالكاميرا",
+ sOn:"الصوت شغال",sOff:"الصوت مقفول",homeL:"الرئيسية",undoL:"رجّع خطوة",rmL:"امسح",qrL:"كود للمسح بالكاميرا",
  bdT:"الأوسمة",bdNew:"وسام جديد",bdNews:n=>n===2?"وسامين جداد":n<=10?n+" أوسمة جديدة":n+" وسام جديد",bdN:(a,b)=>`${a} من ${b}`,bdTap:"دوس على أي وسام تعرف بيتاخد إزاي.",
  bd:{first:["أول يوم","خلّص فزورة يوم واحد"],s3:["ماشي حلو","العب 3 أيام ورا بعض"],s7:["أسبوع كامل","العب 7 أيام ورا بعض"],s30:["محدش يوقفك","العب 30 يوم ورا بعض"],d10:["زبون دايم","خلّص 10 أيام"],d50:["من أهل البيت","خلّص 50 يوم"],perf:["العلامة الكاملة","هات 15/15 في يوم"],perf5:["ده عادي عنده","هات 15/15 خمس مرات"],win:["كسبت صاحبك","اكسب تحدي من واحد صاحبك"],live:["نجم القعدة","اكسب أوضة لايف"],top:["الأول","تبقى الأول في الترتيب بعد فزورة اليوم"],ram:["مسحراتي","خلّص 20 يوم من رمضان"]},
  beOn:"ابعتلي إشعار كل يوم",beIs:h=>"الإشعار: "+h,beT:"إشعار كل يوم",beH:"الساعة كام؟",beD:"إشعار واحد في اليوم، وبس لو لسه ملعبتش. ولو سبته 10 أيام ورا بعض بيقف لوحده.",beGo:"شغّله",beSave:"احفظ",beOff:"اقفله",beOk:h=>"تمام. نشوفك "+h,beOffOk:"الإشعارات اتقفلت",beNo:"المتصفح مانع الإشعارات. اسمح بيها للموقع من الإعدادات وجرّب تاني.",beErr:"معرفناش نشغّله. جرّب كمان دقيقة.",beIOS:"على الأيفون، حط اللعبة على الشاشة الرئيسية الأول، وافتحها من هناك.",
@@ -709,9 +709,11 @@ const rnd=a=>a[Math.random()*a.length|0];
 
 /* Links can open a language and a game: ?lang=ar&mode=gib. A first visit without a link follows the browser's language. */
 const QP=new URLSearchParams(location.search);
-/* The address is cleaned once it has been read, so a reload or the Back button can't bring an old language back. */
-try{if(location.search){const v=QP.get("season");history.replaceState(null,"",location.pathname+(v?"?season="+encodeURIComponent(v):"")+location.hash)}}catch(e){}
-let LANG=window.FZLANG;const T=()=>TX[LANG];
+/* The address says the language when the player chose one, by link or by the button, and always the one on screen. Somebody else's challenge or room doesn't count as a choice, so it isn't written there. */
+const hashGone=()=>{try{history.replaceState(history.state,"",location.pathname+location.search)}catch(e){}};
+let urlSays=/^(ar|en)/i.test(QP.get("lang")||"");
+function urlLang(){try{const v=QP.get("season"),q=new URLSearchParams();if(urlSays&&load("fz2-lang")===LANG)q.set("lang",LANG);if(v)q.set("season",v);const u=location.pathname+(q+""?"?"+q:"")+location.hash;if(u!==location.pathname+location.search+location.hash)history.replaceState(history.state,"",u)}catch(e){}}
+let LANG=window.FZLANG;urlLang();const T=()=>TX[LANG];
 let MODE=load("fz2-mode")||"quiz";
 
 /* ================= PACKS ================= */
@@ -876,7 +878,7 @@ function applyTheme(){document.documentElement.classList.toggle("xmas",XMAS);doc
   if(XMAS&&!snowRaf&&!calm){flakes=Array.from({length:Math.min(110,Math.round(innerWidth/12))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.4+.8,v:Math.random()*.8+.35,p:Math.random()*300}));snowRaf=requestAnimationFrame(snowStep)}}
 $("#xmasBtn").onclick=()=>{if(SEASON==="ramadan"){RAM=!RAM;save("fz5-ram",RAM);applyTheme();toast(RAM?T().ramOn:T().ramOff)}else{XMAS=!XMAS;save("fz3-xmas",XMAS);applyTheme();toast(XMAS?T().xmasOn:T().xmasOff)}if(!$("#setup").hidden){relang();renderSetup()}SFX.up()};
 function applyLang(first){document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr";const b=$("#langBtn"),t=T();b.textContent=LANG==="ar"?"English":"عربي";b.lang=LANG==="ar"?"en":"ar";$("#homeBtn").setAttribute("aria-label",t.homeL);$("#undoBtn").setAttribute("aria-label",t.undoL);paintRead();paintMute();applyTheme();
-  /* The page arrives with both names in its title, for search engines. */if(!first||!window.FZNEW)document.title=t.title}
+  /* The page arrives with both names in its title, for search engines. */if(!first||!window.FZNEW)document.title=FZTITLE[LANG];urlLang()}
 function renderSetup(){
   paintDaily();const t=T(),list=allPacks(),total=list.reduce((s,p)=>s+pool(p.id).length,0);
   $("#h1").textContent=XMAS?t.hX:RAM?t.hR:t.h1;$("#lead").textContent=t.lead;
@@ -942,13 +944,13 @@ async function setLang(l){const my=++langTry,b=$("#langBtn");if(l===LANG)return 
   if(bell())bellNote().catch(()=>{});return true}
 /* Back from somebody else's link or room, to the player's own language. */
 function homeLang(){if(LV||!ov.hidden||$("#setup").hidden)return;const s=load("fz2-lang");if((s==="ar"||s==="en")&&s!==LANG)setLang(s)}
-$("#langBtn").onclick=async()=>{const was=load("fz2-lang"),l=LANG==="ar"?"en":"ar";save("fz2-lang",l);SFX.up();if(!await setLang(l)&&!loaded.has(l))save("fz2-lang",was)};
+$("#langBtn").onclick=async()=>{const was=load("fz2-lang"),l=LANG==="ar"?"en":"ar";save("fz2-lang",l);urlSays=true;SFX.up();if(!await setLang(l)&&!loaded.has(l))save("fz2-lang",was)};
 $("#homeBtn").onclick=goHome;
 /* On a phone, choosing a game opens its setup as a screen of its own. The phone's Back button returns home from there, and from any game, instead of leaving the site. */
 let away=false,quiet=false;
 function pick(on){$("#setup").classList.toggle("insetup",on);if(innerWidth<=900){$("#homeBtn").hidden=!on;if(on){goAway();scrollTo(0,0)}}}
 function goAway(){if(away)return;away=true;try{history.pushState({fz:1},"")}catch(e){away=false}}
-addEventListener("popstate",()=>{if(quiet){quiet=false;return}if(!away)return;away=false;if(LV){goAway();const x=$("#lvX");if(x)x.click();return}goHome()});
+addEventListener("popstate",()=>{urlLang();if(quiet){quiet=false;return}if(!away)return;away=false;if(LV){goAway();const x=$("#lvX");if(x)x.click();return}goHome()});
 function atHome(){if(!away||!ov.hidden||$("#setup").hidden||$("#setup").classList.contains("insetup"))return;away=false;quiet=true;try{history.back()}catch(e){quiet=false}}
 function goHome(){pick(false);setTimeout(()=>{atHome();homeLang()},60);if(LV)liveStop();closeOv();shStop();SH=null;FC=null;SQ=null;stopTimer();potatoStop();rfStop();QZ=null;$("#board").hidden=true;$("#setup").hidden=false;$("#homeBtn").hidden=true;$("#undoBtn").hidden=true;langVis();renderSetup()}
 /* Counting: each step opens a tiny empty page (c/…) that holds only the visitor counter, so Cloudflare lists starts, finishes, shares and traffic sources as pages. No names, no ids. */
@@ -1578,7 +1580,7 @@ function chTitle(C){const t=T(),L=C.list,q=L[0];if(q.g)return L.every(x=>x.cat==
 const vsLine=(V,a,b)=>a>b?T().vsWin(V.name):a<b?T().vsLose(V.name):T().vsTie;
 const vsText=(V,a,b)=>a>b?T().sWin(V.name,a,b):a<b?T().sLose(V.name,a,b):T().sTie(V.name,a);
 const vsHTML=(V,a,b,res)=>`<div class="vs"><div class="${a>=b?"w":""}"><small>${esc(T().you)}</small><b>${a}</b>${res?`${dTiles(res)}`:""}</div><div class="${b>=a?"w":""}"><small>${esc(V.name)}</small><b>${b}</b>${V.res?`${dTiles(V.res)}`:""}</div></div>`;
-function chOpen(){addEventListener("hashchange",()=>{if(/^#(ch|g|r|auth)=/.test(location.hash))location.reload()});if(liveBoot())return;const au=(location.hash.match(/^#auth=(in|new|used|no)$/)||[])[1];if(au&&ACC){try{history.replaceState(null,"",location.pathname)}catch(e){}return authBack(au)}const gi=(location.hash.match(/^#g=([A-Za-z0-9]{8})(?:\.|$)/)||[])[1];if(gi&&ACC){try{history.replaceState(null,"",location.pathname)}catch(e){}return openInvite(gi.toUpperCase())}const x=(location.hash.match(/^#ch=(.+)/)||[])[1];if(!x)return;try{history.replaceState(null,"",location.pathname)}catch(e){}
+function chOpen(){addEventListener("hashchange",()=>{if(/^#(ch|g|r|auth)=/.test(location.hash))location.reload()});if(liveBoot())return;const au=(location.hash.match(/^#auth=(in|new|used|no)$/)||[])[1];if(au&&ACC){hashGone();return authBack(au)}const gi=(location.hash.match(/^#g=([A-Za-z0-9]{8})(?:\.|$)/)||[])[1];if(gi&&ACC){hashGone();return openInvite(gi.toUpperCase())}const x=(location.hash.match(/^#ch=(.+)/)||[])[1];if(!x)return;hashGone();
   const C=chParse(x),t=T();if(!C)return toast(t.chOld);count("challenge-open");
   if(C.kind==="d"){const ds=dsOf(C.n),h=dHist()[C.n];if(h)return dayResult({ds,res:[...h].map(Number),vs:C})}
   else{const m=mineOf(C.ids);if(m)return soloEnd({name:chTitle(C),score:m[1],got:m[2],n:C.count,max:C.max,kind:C.kind,list:C.list,vs:C,seen:true,again:()=>chAgain(C)})}
@@ -1829,7 +1831,7 @@ function liveEnd(s,t,fresh){if(!fresh&&$("#lvPod")){if(s.host&&!$("#lvAgain"))LV
   if(fresh){count("finish-live");SFX.fan();confetti(i===0||LV.tv?320:160);if(i===0&&L.length>1&&w.score>0)badgeFlag("!live")}}
 $("#setup").addEventListener("click",e=>{if(e.target.closest("#lvNew")){SFX.open();liveForm(false)}else if(e.target.closest("#lvJoin")){SFX.open();liveForm(true)}});
 /* A refresh in the middle of a game goes straight back to the seat. */
-function liveBoot(){if(!liveOn)return false;const m=location.hash.match(/^#r=([A-Za-z]{4})(?:\.|$)/),r=ssGet("fz8-room");if(m){try{history.replaceState(null,"",location.pathname)}catch(e){}const c=m[1].toUpperCase();if(r&&r.code===c){liveConnect(r);return true}liveForm(true,c);return true}if(r&&r.code){liveConnect(r);return true}return false}
+function liveBoot(){if(!liveOn)return false;const m=location.hash.match(/^#r=([A-Za-z]{4})(?:\.|$)/),r=ssGet("fz8-room");if(m){hashGone();const c=m[1].toUpperCase();if(r&&r.code===c){liveConnect(r);return true}liveForm(true,c);return true}if(r&&r.code){liveConnect(r);return true}return false}
 
 /* ================= PICTURE ================= */
 /* A 1080x1920 card for Stories and WhatsApp status, drawn on the phone. It carries one unsolved puzzle, so people who see it have something to do. */
