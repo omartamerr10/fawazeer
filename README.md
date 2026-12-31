@@ -87,3 +87,9 @@ On iPhone it only works after "Add to Home Screen". That is Apple's rule.
 ## Badges and the Ramadan league
 
 Badges are worked out in `index.html` (`BADGES`, `badgesOn`) from days, streaks and bests, so an account carries them. The Ramadan board counts the 30 days from `ramadanStart` in `site.config.json`. If the moon sighting moves the date, change it **before the first day** and run the build: points already counted are not recounted. Preview with `?season=ramadan`.
+
+## Languages
+
+Every change of language goes through `setLang` in `index.html`. The language button shows on the home page and on screens that can redraw themselves (they call `re(...)` after `openOv`). A new screen that doesn't call `re` simply has no language button. A game under way keeps its language.
+
+The language opened is, in order: the sender's, for challenge, group and room links (that visit only); `?lang=` on a plain link; the player's own last choice; the browser's. Links with `f=` (shared links and `/wa`, `/tt`...) don't override a choice already made.
