@@ -6,6 +6,7 @@
 import { SCHEMA, LATER } from "./_schema.js";
 import { canMail, sendCode } from "./_mail.js";
 import { RAM } from "./_season.js";
+import { GOOGLE_ID } from "./_google.js";
 import { door } from "../../live/door.js";
 import { nameKey, nameOK, nameBad, groupName } from "./_names.js";
 
@@ -86,7 +87,22 @@ async function arrive(db, email, me) {
   if (u) return { ...u, ck: [await open(db, u.id)] };
   const t = rnd(32); await db.prepare("INSERT INTO codes (k, email, hash, tries, until) VALUES (?, ?, '', 0, ?)").bind("t:" + await sha(t), email, Date.now() + 2 * TEN).run(); return { ck: [setck("fzt", t, 1200)] };
 }
-const G = env => env.GOOGLE_ID && env.GOOGLE_SECRET;
+const gid = env => env.GOOGLE_ID || GOOGLE_ID;
+/* Google's public keys change every few weeks. They are kept as long as Google says, and looked up again for a key we haven't seen, at most once a minute. */
+let certs = { keys: [], until: 0, at: 0 };
+async function googleKey(env, kid) {
+  const now = Date.now(), have = () => certs.keys.find(k => k.kid === kid); if (certs.until > now && have()) return have(); if (now - certs.at < 6e4 && certs.until > now) return null;
+  const r = await fetch(env.GOOGLE_CERTS || "https://www.googleapis.com/oauth2/v3/certs"); if (!r.ok) { console.error("google keys", r.status); return null; }
+  const age = +((r.headers.get("cache-control") || "").match(/max-age=(\d+)/) || [])[1] || 3600; certs = { keys: (await r.json()).keys || [], until: now + age * 1000, at: now }; return have() || null;
+}
+async function googleToken(env, t) {
+  try {
+    const [h, p, s, x] = t.split("."); if (!s || x !== undefined || t.length > 5000) return null; const bytes = v => Uint8Array.from(atob(v.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)), read = v => JSON.parse(new TextDecoder().decode(bytes(v)));
+    const H = read(h); if (H.alg !== "RS256" || typeof H.kid !== "string") return null; const k = await googleKey(env, H.kid); if (!k || k.kty !== "RSA") return null;
+    const key = await crypto.subtle.importKey("jwk", { kty: "RSA", n: k.n, e: k.e }, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]); if (!await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, bytes(s), enc.encode(h + "." + p))) return null;
+    const c = read(p); return c.aud === gid(env) && /^(https:\/\/)?accounts\.google\.com$/.test(c.iss) && c.exp * 1000 > Date.now() && c.email_verified === true && mailOK(c.email) ? c : null;
+  } catch (e) { return null; }
+}
 
 const API = {
   async "POST code"({ env, db, b, ip }) {
@@ -115,22 +131,22 @@ const API = {
     if (!u) throw new Err(409, "taken"); await db.prepare("DELETE FROM codes WHERE k = ?").bind(k).run();
     return out({ name: b.name, email: r.email, groups: [] }, 200, [await open(db, u.id), setck("fzt", "", 0)]);
   },
-  /* Google: off to its own page and back. SameSite=Lax lets the state cookie come back with the visitor, and nobody else's link can carry it. */
+  /* Google, without a secret: it sends the player back with a token it has signed, and google-in checks that signature. The state ties the answer to this browser, the nonce ties the token to it. */
   async "GET google"({ env, url, q }) {
-    if (!G(env)) throw new Err(503, "nomail"); const st = rnd(32), l = q.get("lang") === "en" ? "en" : "ar";
-    return go((env.GOOGLE_AUTH || "https://accounts.google.com/o/oauth2/v2/auth") + "?" + new URLSearchParams({ client_id: env.GOOGLE_ID, redirect_uri: url.origin + "/api/google-done", response_type: "code", scope: "openid email", state: st + l, prompt: "select_account", hl: l }), setck("fzo", st, 900));
+    if (!gid(env)) throw new Err(503, "nomail"); const st = rnd(32), l = q.get("lang") === "en" ? "en" : "ar";
+    return go((env.GOOGLE_AUTH || "https://accounts.google.com/o/oauth2/v2/auth") + "?" + new URLSearchParams({ client_id: gid(env), redirect_uri: url.origin + "/api/google-done", response_type: "id_token", scope: "openid email", state: st + l, nonce: await sha("nonce" + st), prompt: "select_account", hl: l }), setck("fzo", st, 900));
   },
-  async "GET google-done"({ env, db, url, q, req, me }) {
-    const st = String(q.get("state") || ""), l = st.slice(64) === "en" ? "en" : "ar", back = h => go(`${url.origin}/?lang=${l}#${h}`, [setck("fzo", "", 0)]), ck = getck(req, "fzo");
-    if (!G(env) || !ck || !same(ck, st.slice(0, 64)) || !q.get("code")) return back("auth=no");
-    try {
-      const r = await fetch(env.GOOGLE_TOKEN || "https://oauth2.googleapis.com/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ code: q.get("code"), client_id: env.GOOGLE_ID, client_secret: env.GOOGLE_SECRET, redirect_uri: url.origin + "/api/google-done", grant_type: "authorization_code" }) });
-      if (!r.ok) { console.error("google", r.status); return back("auth=no"); }
-      /* The token comes straight from Google over TLS, so its contents can be read without checking the signature. */
-      const p = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob((await r.json()).id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0))));
-      if (p.aud !== env.GOOGLE_ID || !/^(https:\/\/)?accounts\.google\.com$/.test(p.iss) || p.exp * 1000 < Date.now() || p.email_verified !== true || !mailOK(p.email)) return back("auth=no");
-      const a = await arrive(db, p.email, me), x = back(a.id ? "auth=in" : "auth=new"); for (const c of a.ck) x.headers.append("set-cookie", c); return x;
-    } catch (e) { if (e instanceof Err) return back("auth=" + (e.id === "emailused" ? "used" : "no")); throw e; }
+  /* The token is in the part of the address after #, which browsers never send to a server. This page takes it out of the address and hands it over. */
+  async "GET google-done"() {
+    const n = rnd(12);
+    return new Response(`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Fawazeer</title></head><body style="background:#1c1033"><script nonce="${n}">const p=new URLSearchParams(location.hash.slice(1)),no="/?lang="+(/en$/.test(p.get("state")||"")?"en":"ar")+"#auth=no";history.replaceState(null,"",location.pathname);fetch("/api/google-in",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({t:p.get("id_token")||"",s:p.get("state")||""})}).then(r=>r.json()).then(j=>location.replace(String(j.to).startsWith("/?lang=")?j.to:no)).catch(()=>location.replace(no))</script></body></html>`,
+      { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "referrer-policy": "no-referrer", "x-content-type-options": "nosniff", "content-security-policy": `default-src 'none'; script-src 'nonce-${n}'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'` } });
+  },
+  async "POST google-in"({ env, db, b, req, me }) {
+    const st = String(b.s || ""), l = st.slice(64) === "en" ? "en" : "ar", back = (h, ck = []) => out({ to: `/?lang=${l}#${h}` }, 200, [setck("fzo", "", 0), ...ck]), ck = getck(req, "fzo");
+    if (!gid(env) || !ck || !same(ck, st.slice(0, 64))) return back("auth=no");
+    const p = await googleToken(env, String(b.t || "")); if (!p || p.nonce !== await sha("nonce" + ck)) return back("auth=no");
+    try { const a = await arrive(db, p.email, me); return back(a.id ? "auth=in" : "auth=new", a.ck); } catch (e) { if (e instanceof Err) return back("auth=" + (e.id === "emailused" ? "used" : "no")); throw e; }
   },
   async "POST signup"({ db, b, ip }) {
     if (!nameOK(b.name)) throw new Err(400, "name"); if (nameBad(b.name)) throw new Err(400, "badname"); needKey(b.pk);

@@ -6,7 +6,8 @@
   "adsensePublisherId": "",
   "cloudflareAnalyticsToken": "b65d9cf851fe44ee9ac57db5269fd5d2",
   "accounts": true,
-  "signin": "",
+  "signin": "g",
+  "googleId": "483389539397-elku0glfiq11tj4312cihiqg7a0gi4db.apps.googleusercontent.com",
   "live": true,
   "ramadanStart": "2027-02-08",
   "sponsor": { "name": "", "url": "" }

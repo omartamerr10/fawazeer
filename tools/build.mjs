@@ -111,6 +111,7 @@ else fs.rmSync(path.join(root, "ads.txt"), { force: true });
 let html = read("index.html");
 /* The live server checks typed answers with the same code as the page, copied from it here so the two can't drift apart. */
 { const n = Math.round((Date.parse(cfg.ramadanStart) - Date.UTC(2026, 11, 16)) / 864e5) + 1; write("functions/api/_season.js", `/* Written by tools/build.mjs from ramadanStart. The first day of Ramadan as a puzzle number. */\nexport const RAM = { from: ${n}, key: "r${cfg.ramadanStart.slice(0, 4)}" };\n`); }
+write("functions/api/_google.js", `/* Written by tools/build.mjs from googleId. It is public: every site with a Google button shows its own. */\nexport const GOOGLE_ID = ${JSON.stringify(cfg.googleId || "")};\n`);
 { const i = html.indexOf("function nrm(x)"), j = html.indexOf("const shMatch="); if (i < 0 || j < i) throw new Error("answer check not found"); write("live/grade.js", "/* Copied from index.html by tools/build.mjs. Don't edit here. */\n" + html.slice(i, j).trimEnd() + "\nexport { shGrade };\n"); }
 /* How many questions there are in both languages. A page only loads one language, so it can't count them itself. */
 const files = Object.assign({}, JSON.parse(html.match(/window\.FZFILES=(\{.*?\});/)[1].replace(/(en|ar):/g, '"$1":')));

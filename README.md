@@ -67,7 +67,7 @@ Optional, and off unless `site.config.json` has `"accounts": true`. The code is 
 `"signin"` in `site.config.json` says which ways are offered: `"e"` an email with a 6-digit code, `"g"` Google, `"eg"` both, `""` only a name with a password. Secrets go in Cloudflare (Workers & Pages, fawazeer, Settings, Variables and secrets), never in this repo:
 
 - Email: `RESEND_KEY` (or `BREVO_KEY`) and `MAIL_FROM`, such as `Fawazeer <login@your-domain>`. `MAIL_MAX` is the most codes sent in a day (95 if not set).
-- Google: `GOOGLE_ID` and `GOOGLE_SECRET` from an OAuth web client whose redirect address is `https://fawazeer.pages.dev/api/google-done`.
+- Google: `googleId` in `site.config.json`, the public ID of an OAuth web client whose redirect address is `https://fawazeer.pages.dev/api/google-done`. No secret is needed: Google signs the answer and `functions/api` checks the signature. A new domain has to be added to that client first.
 
 ## Live rooms
 
