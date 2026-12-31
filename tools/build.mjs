@@ -59,7 +59,7 @@ for (const p of all) for (const l of ["en", "ar"]) {
 <meta property="og:title" content="${esc(t.title)}">
 <meta property="og:description" content="${esc(t.desc)}">
 <meta property="og:url" content="${cfg.url}${me}">
-<meta property="og:image" content="${cfg.url}og.png">
+<meta property="og:image" content="${cfg.url}og.png?2">
 <meta name="twitter:card" content="summary_large_image">
 ${adsMeta}<link rel="icon" type="image/png" sizes="32x32" href="${up}icon-32.png">
 ${FONTS}

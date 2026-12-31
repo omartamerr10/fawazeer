@@ -25,13 +25,13 @@
 <meta property="og:site_name" content="Fawazeer · فوازير">
 <meta property="og:title" content="Fawazeer · فوازير: game night, but make it a TV show">
 <meta property="og:description" content="Almost 10,000 questions and puzzles in Egyptian Arabic and English. Party modes, solo play and a Daily 5.">
-<meta property="og:image" content="https://fawazeer.pages.dev/og.png">
+<meta property="og:image" content="https://fawazeer.pages.dev/og.png?2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://fawazeer.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Fawazeer","alternateName":"فوازير","url":"https://fawazeer.pages.dev/","image":"https://fawazeer.pages.dev/og.png","description":"Free party trivia and word puzzle game for friends sharing one screen, in Egyptian Arabic and English.","inLanguage":["ar-EG","en"],"applicationCategory":"GameApplication","operatingSystem":"Any","gamePlatform":"Web browser","genre":["Trivia","Puzzle","Party"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"author":{"@type":"Person","name":"Omar Tamer","url":"https://omartamerr10.github.io/"}}</script>
-<meta name="twitter:image" content="https://fawazeer.pages.dev/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Fawazeer","alternateName":"فوازير","url":"https://fawazeer.pages.dev/","image":"https://fawazeer.pages.dev/og.png?2","description":"Free party trivia and word puzzle game for friends sharing one screen, in Egyptian Arabic and English.","inLanguage":["ar-EG","en"],"applicationCategory":"GameApplication","operatingSystem":"Any","gamePlatform":"Web browser","genre":["Trivia","Puzzle","Party"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"author":{"@type":"Person","name":"Omar Tamer","url":"https://omartamerr10.github.io/"}}</script>
+<meta name="twitter:image" content="https://fawazeer.pages.dev/og.png?2">
 <meta name="claude:search" content="Fawazeer is a party trivia and puzzle game for friends sharing one screen, in English and Egyptian Arabic. Modes: Shout It Out (big puzzle clues: No Vowels, Gibberish, dotless Arabic, shout the answer), Solo (pick any category or mix several; type, flip cards or tap), Quick Quiz, Board Battle (Jeopardy-style with lifelines), Rapid Fire and Hot Potato, plus a Daily 5 with a shareable result and streak. Almost 10,000 questions and puzzles.">
 <!-- The language is chosen here, before anything loads: a challenge link, then ?lang=, then the last choice, then the phone's language. -->
 <script>window.FZLANG=(()=>{const q=new URLSearchParams(location.search),h=location.hash.match(/^#(ch|g|r)=(.+)/)||["","",""],c=h[2].split(".")[h[1]==="ch"?2:1],ok=x=>x==="ar"||x==="en";let s=null;try{s=JSON.parse(localStorage.getItem("fz2-lang"))}catch(e){}return ok(c)?c:ok(q.get("lang"))?q.get("lang"):ok(s)?s:/^ar/i.test(navigator.language||"")?"ar":"en"})();
@@ -53,7 +53,7 @@ document.documentElement.lang=FZLANG;document.documentElement.dir=FZLANG==="ar"?
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{background:var(--deep)}
 body{margin:0;color:var(--ink);font:16px/1.5 var(--fb);overflow-x:clip;min-height:100vh;
-  background:radial-gradient(900px 520px at 50% -120px,rgba(255,200,61,.22),transparent 70%),radial-gradient(700px 600px at 100% 100%,rgba(255,90,95,.14),transparent 70%),var(--bg);
+  background:radial-gradient(900px 520px at 50% -120px,rgba(255,200,61,.22),transparent 70%),var(--bg);
   padding:env(safe-area-inset-top,0) max(14px,env(safe-area-inset-right,0)) 48px max(14px,env(safe-area-inset-left,0))}
 button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
@@ -66,11 +66,11 @@ button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:p
 .bulbs{height:8px;background:radial-gradient(circle,var(--gold) 0 2.5px,transparent 3.2px) 0 0/18px 8px repeat-x;animation:blink 1.2s steps(2) infinite}
 @keyframes blink{50%{background-position:9px 0}}
 html.xmas{--bg:#8c0d1b;--bg2:#ab1729;--deep:#4a0610;--gold:#ffd166;--coral:#ff6b6b;--line:#d9485a;--dim:#ffd3d8;--ok:#3ddc84}html.xmas button.bad,html.xmas .no,html.xmas .btn.coral{box-shadow:0 0 0 3px #fff inset}html.xmas .hat{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff)}
-html.xmas body{background:radial-gradient(900px 520px at 50% -120px,rgba(255,209,102,.22),transparent 70%),radial-gradient(700px 600px at 100% 100%,rgba(30,140,75,.30),transparent 70%),radial-gradient(600px 500px at 0 100%,rgba(30,140,75,.24),transparent 70%),var(--bg)}
+html.xmas body{background:radial-gradient(900px 520px at 50% -120px,rgba(255,209,102,.22),transparent 70%),var(--bg)}
 html.xmas .bulbs{height:12px;background:radial-gradient(circle,#ffffff 0 3.5px,transparent 4px) 0 0/48px 12px repeat-x,radial-gradient(circle,#ffd166 0 3.5px,transparent 4px) 16px 0/48px 12px repeat-x,radial-gradient(circle,#7ee8a8 0 3.5px,transparent 4px) 32px 0/48px 12px repeat-x;animation:xblink 1.8s steps(3) infinite}
 @keyframes xblink{33%{filter:hue-rotate(110deg)}66%{filter:hue-rotate(230deg)}}
 html.ram{--bg:#231152;--bg2:#38217a;--deep:#130832;--gold:#ffcf5c;--line:#5a3fb0;--dim:#d3c6f5}
-html.ram body{background:radial-gradient(760px 460px at 50% -120px,rgba(255,207,92,.24),transparent 70%),radial-gradient(700px 600px at 100% 100%,rgba(41,182,168,.20),transparent 70%),var(--bg)}
+html.ram body{background:radial-gradient(760px 460px at 50% -120px,rgba(255,207,92,.24),transparent 70%),var(--bg)}
 html.ram .bulbs{height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='26'%3E%3Cpath d='M0 2H120' stroke='%23ffe3a3' stroke-width='2'/%3E%3Cpath d='M2 3h26L15 24z' fill='%23e5484d'/%3E%3Cpath d='M32 3h26L45 24z' fill='%23ffc83d'/%3E%3Cpath d='M62 3h26L75 24z' fill='%2329b6a8'/%3E%3Cpath d='M92 3h26L105 24z' fill='%23f7f0df'/%3E%3C/svg%3E") 0 0/120px 26px repeat-x;animation:none}
 .fanous{display:none;width:24px;height:42px;flex:none;align-self:center;transform-origin:50% 0;animation:swing 3.2s ease-in-out infinite}html.ram .fanous{display:block}
 @keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
@@ -150,7 +150,7 @@ body>.bulbs{max-width:none;margin-inline:calc(50% - 50vw)}
 .toggle{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--dim);cursor:pointer}
 .toggle input{width:22px;height:22px;accent-color:var(--gold)}
 .seg.wide{display:flex;width:100%}.seg.wide button{flex:1;min-height:48px;font-size:16px}
-.more summary{cursor:pointer;color:var(--dim);font-weight:600;padding:6px 0;list-style:none}.more summary::before{content:"⚙  "}.more[open] summary{margin-bottom:12px}
+.more summary{cursor:pointer;color:var(--dim);font-weight:600;padding:6px 0;list-style:none}.more summary::after{content:"";display:inline-block;width:9px;height:9px;margin-inline-start:10px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}.more[open] summary::after{transform:translateY(2px) rotate(225deg)}.more[open] summary{margin-bottom:12px}
 .minis{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 10px}.minis span{padding:3px 12px;border-radius:999px;background:var(--deep);border:1px solid var(--line);font-weight:700;font-size:14px;color:var(--tc)}.minis span.on{border-color:var(--tc);box-shadow:0 0 0 2px var(--tc)}
 .howl{list-style:none;padding:0;margin:18px auto;display:grid;gap:12px;max-width:560px;counter-reset:h}
 .howl li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;font-size:18px}
@@ -195,9 +195,10 @@ body>.bulbs{max-width:none;margin-inline:calc(50% - 50vw)}
     <div id="accBox"></div>
     <div id="lvBox"></div>
     <div id="modes"></div>
-    <div class="stats" id="stats"></div>
+    <p class="stats" id="stats"></p>
   </section>
   <section class="panel">
+    <div class="mbar" id="modeBar"></div>
     <div id="resumeBox" hidden><button class="btn coral" id="resumeBtn" style="width:100%"></button></div>
     <div id="shoutBox" hidden style="display:grid;gap:18px">
       <div><h2 id="shGH" style="margin-bottom:10px"></h2><div class="sgames" id="shGames"></div></div>
@@ -509,6 +510,47 @@ input[type=range]{width:min(420px,100%);accent-color:var(--gold);height:30px}
   .choices button{min-height:68px;font-size:21px}
 }
 @media(max-width:720px){.tile{min-height:72px;font-size:30px}.ch{min-height:72px;font-size:16px}}
+
+/* Each game has one colour everywhere: its tile, its setup, its rules. Dark text on all of them. */
+.g-shout{--g:#ffc83d}.g-gib{--g:#ab90ff}.g-quiz{--g:#62bcff}.g-board{--g:#35cdc6}.g-rapid{--g:#ff9d42}.g-potato{--g:#ff86b6}.g-solo{--g:#3fe0a0}.g-days{--g:#ffe3a8}
+.art{display:block;overflow:visible}
+.modes.m2{gap:12px}.m2 .mode{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:6px;min-height:178px;padding:14px 14px 12px;border:0;border-radius:22px;background:var(--g);color:#1d1033;box-shadow:inset 0 -6px 0 rgba(29,16,51,.16);transition:transform .16s cubic-bezier(.2,.8,.3,1),box-shadow .16s}
+.m2 .mode>span{order:-1}.m2 .mode b{color:#1d1033;font-size:25px;line-height:1.05}.m2 .mode span span{color:#1d1033;opacity:.82;font-size:14px;font-weight:500;line-height:1.35;margin-top:4px}
+.m2 .mode svg{width:82px;height:82px;align-self:flex-end;transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
+.m2 .mode:hover{transform:translateY(-3px)}.m2 .mode:hover svg{transform:rotate(-6deg) scale(1.08)}.m2 .mode:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 rgba(29,16,51,.16)}
+.m2 .mode:focus-visible{outline-color:#fff;outline-offset:3px;border-radius:22px}
+.mbar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:18px;background:var(--g);color:#1d1033;text-align:start}.mbar svg{width:68px;height:68px;flex:none}.mbar b{display:block;font-family:var(--fd);font-weight:400;font-size:28px;line-height:1.05}.mbar span span{display:block;font-size:15px;font-weight:500;opacity:.82;line-height:1.35;margin-top:3px}
+@media(min-width:901px){.m2 .mode[aria-pressed=true]{background:var(--g);box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--ink)}#homeBtn.pk0{display:none}}
+@media(max-width:900px){#setup:not(.insetup)>.panel,#setup.insetup>.hero,#setup.insetup>.links{display:none}.m2 .mode[aria-pressed=true]{background:var(--g)}
+  #setup.insetup>.panel{background:none;border:0;padding:0;min-height:calc(100svh - 150px);align-content:start;grid-template-rows:auto}#setup.insetup #startBtn{align-self:end}}
+@media(max-width:350px){.m2 .mode{padding:12px 12px 10px}.m2 .mode b{font-size:22px}.m2 .mode svg{width:70px;height:70px}}
+.hero .stats{display:block;margin:24px 0 0;color:var(--dim);font-size:15px;font-variant-numeric:tabular-nums}
+/* today's puzzle: one surface, not a box in a box in a box */
+.dq{padding:16px;border:0;box-shadow:none;background:linear-gradient(170deg,var(--bg2),color-mix(in srgb,var(--deep) 70%,var(--bg)))}.dq .dh{margin-bottom:6px}.dq .dh b{color:var(--gold);font-size:28px}.dq #dailyBtn{padding:0;border:0;background:none}.dq .dh .tag{color:#2a1a00;background:var(--gold);border-color:transparent}
+.fake{border-color:transparent}.dq p{text-align:center;margin:12px auto 0}
+.dt{display:inline-flex;gap:5px;vertical-align:-3px}.dt u{text-decoration:none;width:20px;height:20px;border-radius:6px;background:color-mix(in srgb,var(--ink) 16%,var(--deep))}.dt .p1{background:#ff8a3d}.dt .p2{background:var(--gold)}.dt .p3{background:var(--ok)}.dq .dt u{width:24px;height:24px}
+.dgrid{letter-spacing:0;font-size:0}.dgrid .dt{gap:9px}.dgrid .dt u{width:clamp(40px,11vw,54px);height:clamp(40px,11vw,54px);border-radius:13px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18)}.dgrid.pop u{animation:dpop .42s calc(var(--i)*110ms + .15s) cubic-bezier(.2,1.5,.4,1) both}@keyframes dpop{from{transform:rotateX(90deg) scale(.7)}}
+/* live: a solid colour with dark text, like the games */
+.lvcard{border:0;background:#ff6a6e;color:#1d1033;padding:16px;box-shadow:inset 0 -6px 0 rgba(29,16,51,.16)}.lvh{display:flex;align-items:center;gap:10px;margin-bottom:14px}.lvh>div{flex:1}.lvh svg{width:84px;height:84px;flex:none;margin:-6px 0}.lvcard b{font-size:29px}.lvcard p{color:#1d1033!important;margin:4px 0 0!important;font-weight:500}
+.lvcard .btn{background:#1d1033;color:#fff7e6;box-shadow:none}.lvcard .btn.ghost{background:none;color:#1d1033;border:2px solid #1d1033}.lvcard .btn:active{transform:translateY(2px)}
+.two button{border:0}.two{margin-top:0}
+.xi{width:18px!important;height:18px!important;stroke-width:3!important;stroke:currentColor;fill:none;stroke-linecap:round;display:block}.bds svg,.bdnew svg,.champ svg{width:62%;height:62%;display:block}
+.pl button .xi,.del .xi{width:11px!important;height:11px!important}
+.lb svg{width:19px;height:19px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+/* the four answers have the same four colours as in live rooms */
+#chs button:nth-child(1){--a:#ff6a6e}#chs button:nth-child(2){--a:#62bcff}#chs button:nth-child(3){--a:#ffc83d}#chs button:nth-child(4){--a:#3fe0a0}
+#chs button{border-color:transparent;padding-inline-start:10px}#chs button i{background:var(--a);color:#1d1033;width:36px;height:36px;border-radius:10px;font-size:19px}#chs button:hover:not(:disabled){border-color:var(--a)}#chs button.right{border-color:var(--ok)}#chs button.bad{border-color:var(--coral)}
+@media(max-width:720px){#grid .tile{padding:0;font-size:clamp(22px,7.4vw,30px)}#grid .col:has(.tile:nth-child(5)) .ch{grid-row:span 2}}
+/* medals */
+.bds i,.bdnew i,.champ i{font-style:normal;display:grid;place-items:center;border-radius:50%;flex:none}.bds i{width:66px;height:66px;background:color-mix(in srgb,var(--ink) 12%,var(--deep));border:0;filter:none;opacity:1}.bds i svg{opacity:.45;filter:brightness(0) invert(1) opacity(.45)}
+.bds .on i,.bdnew i,.champ i{background:var(--m);border:0;box-shadow:inset 0 0 0 4px rgba(255,255,255,.38),inset 0 -5px 0 rgba(29,16,51,.2)}.bds .on i svg{opacity:1;filter:none}.bdnew i{width:54px;height:54px}.champ i{width:38px;height:38px}.champ{border:0;background:var(--deep)}
+.bds button{font-weight:600}
+/* the answer is out: the typing box steps aside. It keeps the focus, so Enter still goes on and the keyboard stays open. */
+.card.rev #shF{position:absolute;inset-inline:0;bottom:0;height:1px;margin:0;opacity:0;overflow:hidden;pointer-events:none}.card.rev .qmid,.card.rev #shMsg{display:none}
+/* whole lights only: the strip is as wide as fits an exact number of them */
+.card>.bulbs{--bp:18px;inset-inline:0;width:calc(100% - 48px);width:round(down,100% - 48px,var(--bp));margin-inline:auto}html.xmas .card>.bulbs{--bp:48px}html.ram .card>.bulbs{--bp:30px}
+.mode .fuse,.mbar .fuse{animation:none}
+@media(prefers-reduced-motion:reduce){.dgrid.pop u,.m2 .mode svg{animation:none;transition:none}}
 </style>
 <canvas id="snow" aria-hidden="true"></canvas>
 <canvas id="fx"></canvas>
@@ -559,7 +601,7 @@ en:{h1:"Game night, but make it a TV show.",lead:"Almost 10,000 questions on eve
  pGuess:"Can you get this one?",pWin:"The winner",sendRes:"Send the result",
  dailyT:"Daily 5",dailyD:"5 puzzles, the same for everyone today. Keep your streak going.",dailyGo:"Play",dailyCont:"Continue",dailyDone:s=>`Done: ${s}/15`,nextIn:x=>"Next in "+x,dailyN:n=>"Daily #"+n,streakN:n=>`🔥 ${n}-day streak`,share:"Share",copied:"Copied. Paste it anywhere",seeRes:"See",
 
- soPick:"Pick a category",oneT:"One topic",mixT:"Mix topics",mixAll:"Mix of everything",playN:n=>`Play ${n} topic${n===1?"":"s"}`,pickSome:"Tap the topics you want, then press play.",nSel:n=>n+" picked",oneHint:"Tap a topic to play it.",mixName:"Your mix",tabT:"Trivia",surprise:"🎲 Surprise me",bestB:n=>"★ Best "+n,flipIt:"Flip",tapFlip:"Tap to flip",itIs:"It’s",gotIt2:"✓ Got it",missed:"✗ Missed",cardOf:(a,b)=>`Card ${a} of ${b}`,
+ soPick:"Pick a category",oneT:"One topic",mixT:"Mix topics",mixAll:"Mix of everything",playN:n=>`Play ${n} topic${n===1?"":"s"}`,pickSome:"Tap the topics you want, then press play.",nSel:n=>n+" picked",oneHint:"Tap a topic to play it.",mixName:"Your mix",tabT:"Trivia",surprise:"Surprise me",bestB:n=>"★ Best "+n,flipIt:"Flip",tapFlip:"Tap to flip",itIs:"It’s",gotIt2:"✓ Got it",missed:"✗ Missed",cardOf:(a,b)=>`Card ${a} of ${b}`,
  yourScore:"Your score",solved:(a,b)=>`${a} of ${b} solved`,best:n=>"Best: "+n,newBest:"New best!",playAgain:"Play again",next:"Next",plusTo:(p,n)=>`+${p} to ${n}`,
  qn:"Questions per team",qtime:"Seconds per question",turnOf:n=>n+"’s turn",qOf:(a,b)=>`Question ${a} of ${b}`,tapAnswer:"Tap the answer",streak:n=>`${n} in a row! +1 bonus`,
 qs:n=>n+" questions",ai:"✦ fresh",
@@ -618,7 +660,7 @@ ar:{h1:"سهرة الصحاب، بس على طريقة برامج المسابق
  pGuess:"تعرف دي؟",pWin:"والكسبان",sendRes:"ابعت النتيجة",
  dailyT:"فزورة اليوم",dailyD:"5 ألغاز، هي هي لكل الناس النهارده. حافظ على السلسلة.",dailyGo:"العب",dailyCont:"كمّل",dailyDone:s=>`خلصت: ${s}/15`,nextIn:x=>"الجاية بعد "+x,dailyN:n=>"فزورة رقم "+n,streakN:n=>`🔥 ${n} يوم ورا بعض`,share:"شارك",copied:"اتنسخت. الزقها في أي حتة",seeRes:"شوف",
 
- soPick:"اختار فئة",oneT:"موضوع واحد",mixT:"اخلط مواضيع",mixAll:"خليط من كل حاجة",playN:n=>`العب ${n} ${n===1?"موضوع":n<=10?"مواضيع":"موضوع"}`,pickSome:"اختار المواضيع اللي عايزها وبعدين دوس العب.",nSel:n=>"اخترت "+n,oneHint:"دوس على أي موضوع وابدأ.",mixName:"خليطك",tabT:"أسئلة",surprise:"🎲 فاجئني",bestB:n=>"★ أحسن "+n,flipIt:"اقلب",tapFlip:"دوس عشان تقلب",itIs:"دي",gotIt2:"✓ عرفتها",missed:"✗ معرفتهاش",cardOf:(a,b)=>`كارت ${a} من ${b}`,
+ soPick:"اختار فئة",oneT:"موضوع واحد",mixT:"اخلط مواضيع",mixAll:"خليط من كل حاجة",playN:n=>`العب ${n} ${n===1?"موضوع":n<=10?"مواضيع":"موضوع"}`,pickSome:"اختار المواضيع اللي عايزها وبعدين دوس العب.",nSel:n=>"اخترت "+n,oneHint:"دوس على أي موضوع وابدأ.",mixName:"خليطك",tabT:"أسئلة",surprise:"فاجئني",bestB:n=>"★ أحسن "+n,flipIt:"اقلب",tapFlip:"دوس عشان تقلب",itIs:"دي",gotIt2:"✓ عرفتها",missed:"✗ معرفتهاش",cardOf:(a,b)=>`كارت ${a} من ${b}`,
  yourScore:"نتيجتك",solved:(a,b)=>`حليت ${a} من ${b}`,best:n=>"أحسن نتيجة: "+n,newBest:"رقم قياسي جديد!",playAgain:"العب تاني",next:"اللي بعده",plusTo:(p,n)=>`+${p} لـ ${n}`,
  qn:"أسئلة لكل فريق",qtime:"ثواني لكل سؤال",turnOf:n=>"دور "+n,qOf:(a,b)=>`سؤال ${a} من ${b}`,tapAnswer:"دوس على الإجابة",streak:n=>`${n} صح ورا بعض! +1 زيادة`,
 qs:n=>n+" سؤال",ai:"✦ جديد",
@@ -763,7 +805,7 @@ function step(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l--
   raf=parts.length?requestAnimationFrame(step):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
 function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
 const ov=$("#ov"),card=$("#card");
-function openOv(html,danger){card.className="card"+(danger?" danger":"");card.innerHTML='<div class="bulbs"></div>'+html;ov.hidden=false;ov.scrollTop=0;card.onclick=null;card.style.animation="none";card.offsetWidth;card.style.animation=""}
+function openOv(html,danger){goAway();card.className="card"+(danger?" danger":"");card.innerHTML='<div class="bulbs"></div>'+html;ov.hidden=false;ov.scrollTop=0;card.onclick=null;card.style.animation="none";card.offsetWidth;card.style.animation=""}
 /* iPhones slide the keyboard over the page instead of shrinking it, so the card area is cut to what is still visible. */
 if(window.visualViewport){const vv=visualViewport,fitKb=()=>{const kb=Math.round(innerHeight-vv.height-vv.offsetTop),up=kb>120&&vv.scale<1.05;ov.style.bottom=up?kb+"px":"";const a=document.activeElement;if((up||innerHeight<520)&&a&&ov.contains(a)&&a.tagName==="INPUT"){const d=a.getBoundingClientRect().bottom+14-(vv.offsetTop+vv.height);if(d>0)ov.scrollTop+=d}};vv.addEventListener("resize",fitKb);vv.addEventListener("scroll",fitKb)}
 function closeOv(){ov.hidden=true;card.innerHTML="";hush()}
@@ -790,15 +832,20 @@ function resetForLang(){
   roster={board:teamDefaults(),rapid:null,potato:(()=>{const sv=load("fz2-players-"+LANG);return sv&&sv.length&&!sv.every(x=>OLDN.includes(x)||T().pA.includes(x))?sv:T().pA.slice()})()};roster.rapid=roster.board;roster.quiz=roster.board;roster.shout=roster.board;roster.solo=roster.board;shLoad();SOL=null;
   const ids=shuf(allPacks().map(p=>p.id));picked={board:ids.slice(0,opt.cols),rapid:ids.slice(0,8),potato:ids.slice(0,8),quiz:ids.slice(0,8),shout:[],solo:[]};
 }
-function gibSVG(){const ar=LANG==="ar";return `<svg viewBox="0 0 76 76" aria-hidden="true"><path d="M8 12h60a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H40l-12 11-3-11H8a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" style="fill:var(--deep)" stroke="#ffc83d" stroke-width="2"/><text x="38" y="31" text-anchor="middle" font-size="11" font-weight="800" fill="#ffc83d" font-family="sans-serif">${ar?"Yell Lab":"Hairy Pot"}</text><text x="38" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#ffc83d" font-family="sans-serif">${ar?"Bee Nah":"Purr"}</text></svg>`}
+/* One icon family: cream, red and gold shapes with a thick dark outline, each on its game's own colour (--g in the styles). */
+const art=x=>`<svg viewBox="0 0 96 96" class="art" aria-hidden="true"><g stroke="#1d1033" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${x}</g></svg>`;
 const SVG={
- board:`<svg viewBox="0 0 76 76"><rect x="4" y="4" width="68" height="68" rx="12" style="fill:var(--deep)" stroke="#ffc83d" stroke-width="2"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${12+c*19}" y="${12+r*19}" width="15" height="15" rx="3" fill="${r===1&&c===2?"#ff5a5f":"#12308a"}" stroke="#2a4bb0"/>`).join("")).join("")}<text x="56" y="44" font-size="10" fill="#fff" text-anchor="middle" font-family="sans-serif" font-weight="700">?</text></svg>`,
- rapid:`<svg viewBox="0 0 76 76"><circle cx="38" cy="42" r="28" style="fill:var(--deep)" stroke="#ffc83d" stroke-width="3"/><rect x="32" y="6" width="12" height="7" rx="2" fill="#ffc83d"/><path d="M38 42 V22" stroke="#fff7e6" stroke-width="4" stroke-linecap="round"/><path d="M38 42 L52 50" stroke="#ff5a5f" stroke-width="4" stroke-linecap="round"/><path d="M38 14 A28 28 0 0 1 66 42 L38 42Z" fill="rgba(255,200,61,.3)"/></svg>`,
- quiz:`<svg viewBox="0 0 76 76"><rect x="6" y="8" width="64" height="60" rx="12" style="fill:var(--deep)" stroke="#ffc83d" stroke-width="2"/><rect x="14" y="18" width="48" height="10" rx="5" fill="#12308a"/><rect x="14" y="33" width="48" height="10" rx="5" fill="#2ee6a0"/><rect x="14" y="48" width="48" height="10" rx="5" fill="#12308a"/><path d="M52 36l3 3 6-6" stroke="#06261b" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
- solo:`<svg viewBox="0 0 76 76"><g transform="rotate(-8 38 40)"><rect x="12" y="12" width="40" height="52" rx="8" fill="#12308a" stroke="#2a4bb0" stroke-width="2"/></g><rect x="24" y="10" width="40" height="54" rx="8" style="fill:var(--deep)" stroke="#ffc83d" stroke-width="2.5"/><text x="44" y="47" font-size="28" fill="#ffc83d" text-anchor="middle" font-family="Lilita One,sans-serif">?</text><circle cx="58" cy="58" r="10" fill="#2ee6a0"/><path d="M53 58l3.5 3.5 6.5-7" stroke="#06261b" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
- potato:`<svg viewBox="0 0 76 76"><circle cx="34" cy="46" r="24" style="fill:var(--deep)" stroke="#ffc83d" stroke-width="3"/><circle cx="26" cy="38" r="6" fill="rgba(255,255,255,.18)"/><rect x="42" y="16" width="12" height="10" rx="2" transform="rotate(35 48 21)" fill="#2a4bb0"/><path d="M52 16 q8 -8 14 -2" stroke="#fff7e6" stroke-width="2.5" fill="none"/><g class="fuse"><circle cx="67" cy="13" r="5" fill="#ff5a5f"/><circle cx="67" cy="13" r="2.5" fill="#ffc83d"/></g></svg>`};
-const daysSVG=`<svg viewBox="0 0 76 76" aria-hidden="true"><rect x="6" y="12" width="64" height="58" rx="12" style="fill:var(--deep)" stroke="#ffc83d" stroke-width="2.5"/><path d="M22 6v12M54 6v12" stroke="#ffc83d" stroke-width="4" stroke-linecap="round"/><rect x="15" y="28" width="12" height="12" rx="3" fill="#2ee6a0"/><rect x="32" y="28" width="12" height="12" rx="3" fill="#2ee6a0"/><rect x="49" y="28" width="12" height="12" rx="3" fill="none" stroke="#b8c4ef" stroke-width="2" stroke-dasharray="3 3"/><rect x="15" y="47" width="12" height="12" rx="3" fill="#ffc83d"/><rect x="32" y="47" width="12" height="12" rx="3" fill="#ff5a5f"/></svg>`;
-const bombSVG=`<svg class="bomb" viewBox="0 0 76 76" aria-hidden="true"><circle cx="34" cy="46" r="24" style="fill:var(--deep)" stroke="#ffc83d" stroke-width="3"/><circle cx="26" cy="38" r="6" fill="rgba(255,255,255,.18)"/><rect x="42" y="16" width="12" height="10" rx="2" transform="rotate(35 48 21)" fill="#2a4bb0"/><path d="M52 16 q8 -8 14 -2" stroke="#fff7e6" stroke-width="2.5" fill="none"/><g class="fuse"><circle cx="67" cy="13" r="6" fill="#ff5a5f"/><circle cx="67" cy="13" r="3" fill="#ffc83d"/></g></svg>`;
+ shout:art(`<path d="M27 58l7 23h12l-7-20z" fill="#ff5a5f"/><path d="M12 41h13l33-19v52L25 59H12z" fill="#fff7e6"/><path d="M25 41v18" fill="none"/><path d="M69 37a15 15 0 0 1 0 22M79 27a29 29 0 0 1 0 42" fill="none"/>`),
+ gib:art(`<path d="M9 42C22 23 38 25 48 32c10-7 26-9 39 10-6 26-22 38-39 38S15 68 9 42z" fill="#ff5a5f"/><path d="M21 44h54c-4 17-14 24-27 24S25 61 21 44z" fill="#1d1033"/><path d="M25 44h46l-2 8H27z" fill="#fff7e6" stroke="none"/><path d="M35 63c5-8 21-8 26 0-4 4-8 5-13 5s-9-1-13-5z" fill="#ffa3b5" stroke="none"/>`),
+ quiz:art(`<path d="M48 8v10M20 17l7 9M76 17l-7 9" fill="none"/><path d="M21 62a27 27 0 0 1 54 0z" fill="#ff5a5f"/><path d="M34 51c2-6 6-9 11-10" stroke="#fff7e6" fill="none"/><rect x="11" y="61" width="74" height="22" rx="8" fill="#fff7e6"/>`),
+ board:art([0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${11+c*26}" y="${11+r*26}" width="22" height="22" rx="6" fill="${r===1&&c===1?"#ff5a5f":r===0&&c===2||r===2&&c===0?"#ffc83d":"#fff7e6"}"/>`).join("")).join("")+`<path d="M44.500 45.500a3.700 3.700 0 1 1 5.200 3.300c-1.200.6-1.700 1.300-1.700 2.400" fill="none" stroke="#fff7e6" stroke-width="3.500"/><circle cx="48" cy="55" r="2" fill="#fff7e6" stroke="none"/>`),
+ rapid:art(`<path d="M75 27l5-5" fill="none"/><rect x="40" y="8" width="16" height="10" rx="3" fill="#ff5a5f"/><circle cx="48" cy="54" r="32" fill="#fff7e6"/><path d="M53 32L36 57h11l-4 19 18-26H49z" fill="#ff5a5f"/>`),
+ potato:art(`<path d="M60 27c5-13 14-14 21-9" fill="none"/><circle cx="42" cy="57" r="29" fill="#33204f"/><path d="M53 26l12 10-5 8-14-11z" fill="#fff7e6"/><g class="fuse"><path d="M83 7l2.600 6.400L92 16l-6.400 2.600L83 25l-2.600-6.400L74 16l6.400-2.600z" fill="#ffc83d" stroke-width="3.500"/></g><circle cx="32" cy="55" r="5" fill="#fff7e6" stroke="none"/><circle cx="51" cy="55" r="5" fill="#fff7e6" stroke="none"/><path d="M34 71c4-4 11-4 15 0" fill="none" stroke="#fff7e6" stroke-width="4"/>`),
+ solo:art(`<rect x="14" y="20" width="42" height="58" rx="8" fill="#ff5a5f" transform="rotate(-14 35 49)"/><rect x="36" y="16" width="44" height="62" rx="8" fill="#fff7e6"/><path d="M50 39a8 8 0 1 1 11.500 7.200c-2.600 1.300-3.500 2.800-3.500 5.800" fill="none" stroke-width="6"/><circle cx="58" cy="63" r="3.600" fill="#1d1033" stroke="none"/>`),
+ days:art(`<rect x="13" y="19" width="70" height="65" rx="10" fill="#fff7e6"/><path d="M13 38V29a10 10 0 0 1 10-10h50a10 10 0 0 1 10 10v9z" fill="#ff5a5f"/><path d="M31 11v14M65 11v14" fill="none"/><path d="M49 44c2 7 11 9 11 19a12 12 0 0 1-24 0c0-5 3-7 5-11 2 2 3 3 4 5 3-4 5-8 4-13z" fill="#ffc83d" stroke-width="4"/>`),
+ live:art(`<rect x="13" y="24" width="32" height="54" rx="7" fill="#fff7e6" transform="rotate(-10 29 51)"/><path d="M21 38l14-2.500M22.500 47l14-2.500M24 56l14-2.500" fill="none" stroke-width="4"/><rect x="51" y="24" width="32" height="54" rx="7" fill="#ffc83d" transform="rotate(10 67 51)"/><path d="M59 53l6 7 12-14" fill="none"/><path d="M38 14a16 16 0 0 1 20 0" fill="none"/>`)};
+const daysSVG=SVG.days,XI='<svg class="xi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const bombSVG=SVG.potato.replace('class="art"','class="art bomb"');
 /* On by default from 1 December to 7 January only. */
 /* Seasons: Christmas (1 Dec to 7 Jan) and Ramadan (from ramadanStart in site.config.json, 3 days early, for 30 days). Preview one with ?season=ramadan or ?season=xmas. */
 const metaOf=n=>(document.querySelector(`meta[name="${n}"]`)||{}).content||"";
@@ -823,13 +870,13 @@ function applyLang(){document.documentElement.lang=LANG;document.documentElement
 function renderSetup(){
   paintDaily();const t=T(),list=allPacks(),total=list.reduce((s,p)=>s+pool(p.id).length,0);
   $("#h1").textContent=XMAS?t.hX:RAM?t.hR:t.h1;$("#lead").textContent=t.lead;
-  const tile=m=>`<button class="mode" data-m="${m}" aria-pressed="${m==="gib"?MODE==="shout"&&SHO.game==="gb":m==="shout"?MODE==="shout"&&SHO.game!=="gb":m===MODE}">${m==="shout"?shoutSVG():m==="gib"?gibSVG():SVG[m]}<span><b>${esc(t.modes[m][0])}</b><span>${esc(t.short[m])}</span></span></button>`;
-  $("#modes").innerHTML=`<h2 class="grp">${esc(t.grpParty)}</h2><div class="modes m2">${["shout","gib","quiz","board","rapid","potato"].map(tile).join("")}</div><h2 class="grp">${esc(t.grpSolo)}</h2><div class="modes m2 solo">${tile("solo")}<button class="mode" id="daysBtn">${daysSVG}<span><b>${esc(t.daysT)}</b><span>${esc(t.daysD)}</span></span></button></div>`;
+  const tile=m=>`<button class="mode g-${m}" data-m="${m}" aria-pressed="${m==="gib"?MODE==="shout"&&SHO.game==="gb":m==="shout"?MODE==="shout"&&SHO.game!=="gb":m===MODE}">${SVG[m]}<span><b>${esc(t.modes[m][0])}</b><span>${esc(t.short[m])}</span></span></button>`;
+  $("#modes").innerHTML=`<h2 class="grp">${esc(t.grpParty)}</h2><div class="modes m2">${["shout","gib","quiz","board","rapid","potato"].map(tile).join("")}</div><h2 class="grp">${esc(t.grpSolo)}</h2><div class="modes m2 solo">${tile("solo")}<button class="mode g-days" id="daysBtn">${daysSVG}<span><b>${esc(t.daysT)}</b><span>${esc(t.daysD)}</span></span></button></div>`;
   const both=+metaOf("fz-total")||list.reduce((a,p)=>a+p.q.length,0);
-  $("#stats").innerHTML=`<div><b>${both.toLocaleString("en")}</b>${esc(t.stQ)}</div><div><b>${list.length}</b>${esc(t.stP)}</div>${sample?`<div><b>∞</b>${esc(t.stE)}</div>`:""}`;
+  $("#stats").textContent=both.toLocaleString("en")+" "+t.stQ;const gm=MODE==="shout"&&SHO.game==="gb"?"gib":MODE;$("#modeBar").className="mbar g-"+gm;$("#modeBar").innerHTML=`${SVG[gm]}<span><b>${esc(t.modes[gm][0])}</b><span>${esc(t.short[gm])}</span></span>`;
   const isP=MODE==="potato",R=roster[MODE],max=isP?12:4;
   $("#whoH").textContent=isP?t.players:t.teams;$("#whoCount").textContent=isP?t.nP(R.length):t.of4(R.length);
-  $("#who").innerHTML=R.map((n,i)=>`<div class="prow"><span class="dot" style="background:${isP?PC[i%PC.length]:TC[i]}"></span><input id="nm${i}" value="${esc(n)}" maxlength="18" aria-label="${esc((isP?t.players:t.teams)+" "+(i+1))}"><button class="icon" data-rm="${i}" aria-label="Remove" ${R.length<=(isP?3:2)?"disabled style='opacity:.3'":""}>×</button></div>`).join("");
+  $("#who").innerHTML=R.map((n,i)=>`<div class="prow"><span class="dot" style="background:${isP?PC[i%PC.length]:TC[i]}"></span><input id="nm${i}" value="${esc(n)}" maxlength="18" aria-label="${esc((isP?t.players:t.teams)+" "+(i+1))}"><button class="icon" data-rm="${i}" aria-label="Remove" ${R.length<=(isP?3:2)?"disabled style='opacity:.3'":""}>${XI}</button></div>`).join("");
   $("#addWho").textContent=isP?t.addPlayer:t.addTeam;$("#addWho").hidden=R.length>=max;
   $("#packsH").textContent=t.packs;$("#shufBtn").textContent=t.shuffle;$("#allBtn").textContent=t.all;$("#allBtn").hidden=MODE==="board";
   const tm=topicMode[MODE];$("#topicSeg").innerHTML=`<button data-tm="all" aria-pressed="${tm==="all"}">${esc(t.topicsAll)}</button><button data-tm="pick" aria-pressed="${tm==="pick"}">${esc(t.topicsPick)}</button>`;$("#pickBox").hidden=tm!=="pick";$("#moreSum").textContent=t.more;
@@ -850,7 +897,7 @@ function renderSetup(){
   $("#skipFinal").textContent=t.skipFinal;
   const g=load("fz2-board-"+LANG);$("#resumeBox").hidden=!(MODE==="board"&&g);$("#resumeBtn").textContent=t.resume;
 }
-$("#modes").addEventListener("click",e=>{if(e.target.closest("#daysBtn"))return openDays();const b=e.target.closest("[data-m]");if(!b)return;MODE=b.dataset.m;if(MODE==="gib"){MODE="shout";shLoad();SHO.game="gb";SHO.cat="all";save("fz4-shout-"+LANG,SHO)}else if(MODE==="shout"&&SHO.game==="gb"){shLoad();SHO.game=(shGames()[0]||{}).id||"mix";SHO.cat="all";save("fz4-shout-"+LANG,SHO)}save("fz2-mode",MODE);SFX.open();renderSetup();if(innerWidth<900)document.querySelector(".panel").scrollIntoView({behavior:"smooth",block:"start"})});
+$("#modes").addEventListener("click",e=>{if(e.target.closest("#daysBtn"))return openDays();const b=e.target.closest("[data-m]");if(!b)return;MODE=b.dataset.m;if(MODE==="gib"){MODE="shout";shLoad();SHO.game="gb";SHO.cat="all";save("fz4-shout-"+LANG,SHO)}else if(MODE==="shout"&&SHO.game==="gb"){shLoad();SHO.game=(shGames()[0]||{}).id||"mix";SHO.cat="all";save("fz4-shout-"+LANG,SHO)}save("fz2-mode",MODE);SFX.open();renderSetup();pick(true)});
 $("#topicSeg").addEventListener("click",e=>{const b=e.target.closest("[data-tm]");if(!b)return;topicMode[MODE]=b.dataset.tm;save("fz3-topics",topicMode);SFX.tick();renderSetup()});
 $("#who").addEventListener("input",e=>{const i=+e.target.id.slice(2);roster[MODE][i]=e.target.value});
 $("#who").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b||b.disabled)return;roster[MODE].splice(+b.dataset.rm,1);renderSetup()});
@@ -870,14 +917,20 @@ async function loadLang(l){if(loaded.has(l))return;builtIn();FZX[l]={};
   for(const f of FZFILES[l])await new Promise((ok,no)=>{const x=document.createElement("script");x.src=f;x.onload=ok;x.onerror=no;document.head.append(x)});loaded.add(l)}
 $("#langBtn").onclick=async()=>{const l=LANG==="ar"?"en":"ar",b=$("#langBtn");b.disabled=true;try{await loadLang(l)}catch(e){toast(T().offline);b.disabled=false;return}b.disabled=false;LANG=l;save("fz2-lang",LANG);try{history.replaceState(null,"",location.pathname)}catch(e){}applyLang();resetForLang();renderSetup();SFX.up()};
 $("#homeBtn").onclick=goHome;
-function goHome(){if(LV)liveStop();closeOv();shStop();SH=null;FC=null;SQ=null;stopTimer();potatoStop();rfStop();QZ=null;$("#board").hidden=true;$("#setup").hidden=false;$("#homeBtn").hidden=true;$("#undoBtn").hidden=true;$("#langBtn").hidden=false;renderSetup()}
+/* On a phone, choosing a game opens its setup as a screen of its own. The phone's Back button returns home from there, and from any game, instead of leaving the site. */
+let away=false,quiet=false;
+function pick(on){$("#setup").classList.toggle("insetup",on);if(innerWidth<=900){$("#homeBtn").hidden=!on;if(on){goAway();scrollTo(0,0)}}}
+function goAway(){if(away)return;away=true;try{history.pushState({fz:1},"")}catch(e){away=false}}
+addEventListener("popstate",()=>{if(quiet){quiet=false;return}if(!away)return;away=false;if(LV){goAway();const x=$("#lvX");if(x)x.click();return}goHome()});
+function atHome(){if(!away||!ov.hidden||$("#setup").hidden||$("#setup").classList.contains("insetup"))return;away=false;quiet=true;try{history.back()}catch(e){quiet=false}}
+function goHome(){pick(false);setTimeout(atHome,60);if(LV)liveStop();closeOv();shStop();SH=null;FC=null;SQ=null;stopTimer();potatoStop();rfStop();QZ=null;$("#board").hidden=true;$("#setup").hidden=false;$("#homeBtn").hidden=true;$("#undoBtn").hidden=true;$("#langBtn").hidden=false;renderSetup()}
 /* Counting: each step opens a tiny empty page (c/…) that holds only the visitor counter, so Cloudflare lists starts, finishes, shares and traffic sources as pages. No names, no ids. */
 const CSRC={n:"notification",tt:"tiktok",ig:"instagram",wa:"whatsapp",yt:"youtube",fb:"facebook",s:"shared-result"};
 function count(n){try{if(location.host!=="fawazeer.pages.dev"||!navigator.onLine||window.top!==window.self)return;const f=document.createElement("iframe");f.src="/c/"+n;f.title="";f.tabIndex=-1;f.setAttribute("aria-hidden","true");f.style.cssText="position:fixed;width:1px;height:1px;left:0;top:0;border:0;opacity:0;pointer-events:none";document.body.append(f);setTimeout(()=>f.remove(),20000)}catch(e){}}
 {const f=CSRC[QP.get("f")];if(f)addEventListener("load",()=>count("from-"+f))}
 function inGame(){count("start-"+(SH?(SH.daily?"daily":SH.solo?"solo":SHO.game==="gb"?"gib":"shout"):FC||SQ?"solo":MODE));$("#setup").hidden=true;$("#homeBtn").hidden=false;$("#langBtn").hidden=true}
 function howThen(fn){const t=T();if(load("fz3-how-"+MODE))return fn();
-  openOv(`<div class="big">${esc(t.how)}</div><div class="win" style="--tw:var(--ink);font-size:clamp(26px,4.4vw,40px)">${esc(t.modes[MODE][0])}</div><ol class="howl">${t.HOW[MODE].map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ol><div class="acts"><button class="btn" id="howGo" style="min-height:60px;font-size:22px;padding-inline:40px">${esc(t.gotIt)}</button></div>`);
+  const gm=MODE==="shout"&&SHO.game==="gb"?"gib":MODE;openOv(`<div class="mbar g-${gm}">${SVG[gm]}<span><b>${esc(t.modes[gm][0])}</b><span>${esc(t.how)}</span></span></div><ol class="howl">${t.HOW[MODE].map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ol><div class="acts"><button class="btn" id="howGo" style="min-height:60px;font-size:22px;padding-inline:40px">${esc(t.gotIt)}</button></div>`);
   $("#howGo").onclick=()=>{save("fz3-how-"+MODE,1);closeOv();fn()}}
 $("#startBtn").onclick=()=>{
   const t=T(),R=roster[MODE].map((n,i)=>(n||"").trim()||((MODE==="potato"?t.players:t.teams)+" "+(i+1))),all=allPacks().map(p=>p.id);
@@ -893,7 +946,7 @@ $("#startBtn").onclick=()=>{
 /* ================= MAKE A PACK ================= */
 function makePack(){
   const t=T();
-  openOv(`<div class="qhead"><span class="tag g">✦ Claude</span><button class="icon xbtn" id="mkX" aria-label="${esc(t.cancel)}">×</button></div><div class="big" style="text-align:start;margin-top:0">${esc(t.makeT)}</div><p class="small" style="font-size:16px">${esc(t.makeD)}</p>
+  openOv(`<div class="qhead"><span class="tag g">✦ Claude</span><button class="icon xbtn" id="mkX" aria-label="${esc(t.cancel)}">${XI}</button></div><div class="big" style="text-align:start;margin-top:0">${esc(t.makeT)}</div><p class="small" style="font-size:16px">${esc(t.makeD)}</p>
   <form id="mkF"><input class="field" id="mkI" placeholder="${esc(t.topicPh)}" maxlength="80" autocomplete="off"><div class="ideas">${t.ideas.map(x=>`<button type="button" class="chip" data-idea="${esc(x)}">${esc(x)}</button>`).join("")}</div><div class="acts"><button class="btn" id="mkGo">${esc(t.gen)}</button></div></form><p class="evd" id="mkS" style="margin-top:12px"></p>`);
   $("#mkX").onclick=closeOv;
   card.querySelector(".ideas").onclick=e=>{const b=e.target.closest("[data-idea]");if(b){$("#mkI").value=b.dataset.idea;$("#mkI").focus()}};
@@ -947,7 +1000,7 @@ function openTile(k){
 }
 function head(){const t=S.teams[S.turn],T_=T();
   const sp=cur.sp==="wager"?`<span class="tag c">${esc(T_.wager)}: ${cur.wager}</span>`:cur.sp==="open"?`<span class="tag c">${esc(T_.ffa)}</span>`:"";
-  return `<div class="qhead"><span class="tag" style="background:${PC[cur.ci%PC.length]};color:#08143a;border-color:transparent">${esc(S.names[cur.ci])}</span><span class="tag g" id="ptsTag">${cur.pts}${cur.x2?" ×2":""}</span>${sp}${cur.sp==="open"?"":`<span class="tag" style="color:${t.c}">${esc(t.n)}</span>`}<button class="icon xbtn" id="cancelQ" aria-label="${esc(T_.cancel)}">×</button></div>`}
+  return `<div class="qhead"><span class="tag" style="background:${PC[cur.ci%PC.length]};color:#08143a;border-color:transparent">${esc(S.names[cur.ci])}</span><span class="tag g" id="ptsTag">${cur.pts}${cur.x2?" ×2":""}</span>${sp}${cur.sp==="open"?"":`<span class="tag" style="color:${t.c}">${esc(t.n)}</span>`}<button class="icon xbtn" id="cancelQ" aria-label="${esc(T_.cancel)}">${XI}</button></div>`}
 function wagerScreen(){const t=S.teams[S.turn],max=Math.max(t.s,600),T_=T();cur.wager=Math.min(300,max);
   openOv(`<div class="big">${esc(T_.wager)}</div><p class="evd">${esc(T_.wagerD(t.n,max))}</p><div class="wag"><div class="v" id="wv">${cur.wager}</div><input type="range" id="wr" min="0" max="${max}" step="50" value="${cur.wager}" aria-label="${esc(T_.wager)}"><button class="btn" id="wgo">${esc(T_.lock)}</button></div>`);
   SFX.boom();shakeCard();$("#wr").oninput=e=>{cur.wager=+e.target.value;$("#wv").textContent=cur.wager};$("#wgo").onclick=()=>{SFX.up();qScreen()}}
@@ -1072,7 +1125,7 @@ let RF=null,rfT=null;
 function rfStop(){clearInterval(rfT);rfT=null}
 function rfStart(names,packs){RF={teams:names.map((n,i)=>({n,c:TC[i],s:0})),packs,i:0,round:1,rounds:opt.rounds,sec:opt.turn};inGame();rfReady()}
 function rfReady(){const t=RF.teams[RF.i],T_=T();
-  openOv(`<div class="qhead"><span class="tag g">${esc(T_.modes.rapid[0])}</span>${RF.rounds>1?`<span class="tag">${esc(T_.roundOf(RF.round,RF.rounds))}</span>`:""}<button class="icon xbtn" id="rfX" aria-label="${esc(T_.cancel)}">×</button></div>
+  openOv(`<div class="qhead"><span class="tag g">${esc(T_.modes.rapid[0])}</span>${RF.rounds>1?`<span class="tag">${esc(T_.roundOf(RF.round,RF.rounds))}</span>`:""}<button class="icon xbtn" id="rfX" aria-label="${esc(T_.cancel)}">${XI}</button></div>
   <div class="win" style="--tw:${t.c};margin-top:24px">${esc(T_.ready(t.n))}</div><p class="evd">${esc(T_.readyD(RF.sec))}</p>
   <div class="pod" style="max-width:520px;margin-inline:auto">${RF.teams.map(x=>`<div style="--tc:${x.c}"><i>·</i><span>${esc(x.n)}</span><b>${x.s}</b></div>`).join("")}</div>
   <div class="acts"><button class="btn" id="rfGo" style="min-height:64px;font-size:24px;padding-inline:40px">${esc(T_.go)}</button></div>`);
@@ -1102,7 +1155,7 @@ function rfAfter(got){const t=RF.teams[RF.i],T_=T();RF.i++;let done=false;if(RF.
 let QZ=null;
 function qzStart(names,packs){QZ={teams:names.map((n,i)=>({n,c:TC[i],s:0,st:0})),packs,i:0,k:0,n:opt.qn,sec:opt.qtime};inGame();qzQ()}
 function qzQ(){if(!QZ)return;const t=QZ.teams[QZ.i],T_=T(),q=drawAny(QZ.packs);QZ.cur=q;QZ.done=false;
-  openOv(`<div class="qhead"><span class="tag" style="background:${t.c};color:#08143a;border-color:transparent">${esc(T_.turnOf(t.n))}</span><span class="tag g">${esc(T_.qOf(QZ.k+1,QZ.n))}</span><span class="tag">${esc(packOf(q.pack)?packOf(q.pack).n:"")}</span><button class="icon xbtn" id="qzX" aria-label="${esc(T_.cancel)}">×</button></div>
+  openOv(`<div class="qhead"><span class="tag" style="background:${t.c};color:#08143a;border-color:transparent">${esc(T_.turnOf(t.n))}</span><span class="tag g">${esc(T_.qOf(QZ.k+1,QZ.n))}</span><span class="tag">${esc(packOf(q.pack)?packOf(q.pack).n:"")}</span><button class="icon xbtn" id="qzX" aria-label="${esc(T_.cancel)}">${XI}</button></div>
   <div class="minis">${QZ.teams.map((x,j)=>`<span class="${j===QZ.i?"on":""}" style="--tc:${x.c}">${esc(x.n)} · ${x.s}</span>`).join("")}</div>
   <h2 class="qtext">${qHTML(q.q)}</h2><div class="qmid"><div class="ring" id="ring"><b></b></div><span class="small">${esc(T_.tapAnswer)}</span></div>${choiceHTML(q)}<p class="evd" id="qzMsg" style="margin-top:14px;min-height:1.5em"></p>`);
   $("#qzX").onclick=goHome;
@@ -1190,8 +1243,6 @@ function shPool(o){o=o||SHO;const out=[];
   for(const g of shGames())if(o.game==="mix"||g.id===o.game)for(const id of g.packs)for(const line of pool(id)){const q=parse(line,id);if(q.w.length!==3||!/\{\{.+?\}\}/.test(q.q))continue;q.g=g.id;q.cat=catOf(q);
     if(o.game!=="mix"&&o.cat!=="all"&&q.cat!==o.cat)continue;if(o.cats&&o.cats.length&&!o.cats.includes(q.cat))continue;if(o.lvl&&q.lvl!==o.lvl)continue;out.push(q)}
   return out}
-function shoutSVG(){const g=(SHG[LANG]||[])[0]||{ex:"?"},ar=LANG==="ar";
-  return `<svg viewBox="0 0 76 76"><path d="M10 12h56a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H44l-10 11-3-11H10a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" style="fill:var(--deep)" stroke="#ffc83d" stroke-width="2.5"/><text x="38" y="${ar?42:40}" font-size="${ar?18:16}" fill="#ffc83d" text-anchor="middle" font-family="${ar?"Lalezar":"Lilita One"},sans-serif" ${ar?'direction="rtl"':'letter-spacing="1"'}>${esc(g.ex)}</text></svg>`}
 function renderShoutSetup(){const t=T(),G=shGames();
   $("#shGH").textContent=t.shGame;$("#shCH").textContent=t.shCat;$("#shLH").textContent=t.shLvl;
   const card_=(id,ex,n)=>`<button class="sg" data-sg="${id}" aria-pressed="${SHO.game===id}"><b>${esc(t.gn[id]||id)}</b>${ex?`<code class="${/[؀-ۿ]/.test(ex)?"ar":""}" dir="auto">${esc(ex)}</code>`:""}<small>${esc(t.gd[id]||"")} · ${esc(t.nClues(n))}</small></button>`;
@@ -1231,14 +1282,14 @@ function shPaint(){if(!SH)return;const q=SH.q,st=SH.st,c=$("#shClue");if(!c)retu
 function shAdvance(){if(!SH||SH.done||SH.st>=2)return;SH.st++;SFX.reveal();shPaint()}
 function shQ(){shStop();const T_=T(),q=SH.list[SH.k];SH.q=q;SH.st=0;SH.done=false;SH.had=false;SH.t0=performance.now();shUsed.add(h32(q.q));save("fz4-shused-"+LANG,[...shUsed].slice(-6000));
   const ar=q.g==="nk"||/[؀-ۿ]/.test(clueOfQ(q));
-  const headIn=`<span class="tag g">${esc(T_.clueOf(SH.k+1,SH.list.length))}</span><span class="tag">${esc(catName(q.cat))}</span>${SH.ds?`<span class="tag" style="color:var(--ok)">${esc(dayTitle(SH.ds))}</span>`:SH.solo?`<span class="tag" style="color:var(--ok)">${esc(T_.score)} ${SH.score}</span>`:""}<button class="icon xbtn" id="shX" aria-label="${esc(T_.cancel)}">×</button>`,prompt=q.q.replace(/\{\{.+?\}\}/,"").trim();
+  const headIn=`<span class="tag g">${esc(T_.clueOf(SH.k+1,SH.list.length))}</span><span class="tag">${esc(catName(q.cat))}</span>${SH.ds?`<span class="tag" style="color:var(--ok)">${esc(dayTitle(SH.ds))}</span>`:SH.solo?`<span class="tag" style="color:var(--ok)">${esc(T_.score)} ${SH.score}</span>`:""}<button class="icon xbtn" id="shX" aria-label="${esc(T_.cancel)}">${XI}</button>`,prompt=q.q.replace(/\{\{.+?\}\}/,"").trim();
   /* Solo keeps the same answer box between clues, so a phone keyboard stays open (iOS will not reopen it without a tap). */
   const reuse=SH.solo&&!ov.hidden&&$("#shF")&&$("#shClue");
-  if(reuse){card.querySelector(".qhead").innerHTML=headIn;card.querySelector(".shp").textContent=prompt;$("#shClue").className="clue big2"+(ar?" ar":"")+(q.g==="rid"?" rid":"");$("#shAns").innerHTML="";$("#shSkip").hidden=false;$("#shMsg").textContent="";const I0=$("#shI");I0.value="";I0.classList.remove("bad");$("#shMore").disabled=false}
+  if(reuse){card.classList.remove("rev");card.querySelector(".qhead").innerHTML=headIn;card.querySelector(".shp").textContent=prompt;$("#shClue").className="clue big2"+(ar?" ar":"")+(q.g==="rid"?" rid":"");$("#shAns").innerHTML="";$("#shSkip").hidden=false;$("#shMsg").textContent="";const I0=$("#shI");I0.value="";I0.classList.remove("bad");$("#shMore").disabled=false}
   else openOv(`<div class="qhead">${headIn}</div>
   ${SH.solo?"":`<div class="minis">${SH.teams.map(x=>`<span style="--tc:${x.c}">${esc(x.n)} · ${x.s}</span>`).join("")}</div>`}
   <p class="shp">${esc(prompt)}</p><div class="clue big2${ar?" ar":""}${q.g==="rid"?" rid":""}" id="shClue" dir="auto"></div><div class="hint" id="shHint" dir="auto"></div>
-  <div class="qmid" style="justify-content:center"><div class="ring" id="ring"><b></b></div><span class="shpts" id="shPts"></span><button class="lb" id="shMore">💡 ${esc(T_.showMore)}</button></div>
+  <div class="qmid" style="justify-content:center"><div class="ring" id="ring"><b></b></div><span class="shpts" id="shPts"></span><button class="lb" id="shMore">${ICON("bulb")} ${esc(T_.showMore)}</button></div>
   <div id="shAct">${SH.solo?`<div id="shAns"></div><form class="shf" id="shF"><input class="field" id="shI" placeholder="${esc(T_.typePh)}" autocomplete="off" autocapitalize="off" spellcheck="false" dir="auto" enterkeyhint="go"><button class="btn" id="shGo">${esc(T_.go)}</button></form><div class="acts" style="margin-top:12px"><button class="btn ghost" id="shSkip">${esc(T_.skip)}</button></div><p class="evd" id="shMsg" style="min-height:1.4em"></p>`
    :`<p class="small" id="shWhoT" style="text-align:center;margin:16px 0 0;font-weight:700">${esc(T_.whoFirst2)}</p><div class="who" id="shWhoB">${SH.teams.map((x,i)=>`<button data-w="${i}" style="--tc:${x.c}">${esc(x.n)}</button>`).join("")}<button class="none" data-w="-1">${esc(T_.showAns)}</button></div>
    <form class="shf" id="shTF" hidden><input class="field" id="shTI" placeholder="${esc(T_.typeAns)}" autocomplete="off" autocapitalize="off" spellcheck="false" dir="auto" enterkeyhint="go"><button class="btn" id="shTGo">${esc(T_.check)}</button></form><p class="evd" id="shTM" style="min-height:1.4em;margin-top:10px"></p>`}</div>`);
@@ -1265,7 +1316,7 @@ function shEnd(w){if(!SH||SH.done)return;SH.done=true;shStop();const q=SH.q,T_=T
   if(SH.solo){if(w===true){SH.score+=pts;SH.got++;SFX.ok();confetti(60);line=`+${pts}`}else SFX.no();if(SH.daily)dailyRecord(w===true?pts:0);else if(SH.ds)SH.res.push(w===true?pts:0)}
   else if(w!=null&&w>=0){const t=SH.teams[w];t.s+=pts;SFX.ok();confetti(70,[t.c,"#ffc83d"]);line=T_.plusTo(pts,t.n)}else SFX.no();
   if(!line)shakeCard();
-  $("#shMore").disabled=true;if(SH.solo)$("#shSkip").hidden=true;$(SH.solo?"#shAns":"#shAct").innerHTML=`<div class="ans"><small>${esc(T_.answerIs)}</small><div class="a" dir="auto">${esc(q.a)}</div>${line?`<div class="plus">${esc(line)}</div>`:SH.solo&&SH.had?`<div class="plus" style="color:var(--coral)">${esc(T_.hadIt)}</div>`:""}</div><div class="acts"><button class="btn" id="shNext">${esc(last?T_.results:T_.next)}</button></div>`;
+  $("#shMore").disabled=true;if(SH.solo){$("#shSkip").hidden=true;card.classList.add("rev")}$(SH.solo?"#shAns":"#shAct").innerHTML=`<div class="ans"><small>${esc(T_.answerIs)}</small><div class="a" dir="auto">${esc(q.a)}</div>${line?`<div class="plus">${esc(line)}</div>`:SH.solo&&SH.had?`<div class="plus" style="color:var(--coral)">${esc(T_.hadIt)}</div>`:""}</div><div class="acts"><button class="btn" id="shNext">${esc(last?T_.results:T_.next)}</button></div>`;
   $("#shNext").onclick=shNext;speak(q.a);
   if(SH.solo&&w===true)shTO.push(setTimeout(()=>{if(SH&&SH.done&&$("#shNext"))shNext()},1600))}
 function shNext(){if(!SH)return;shStop();SH.k++;if(SH.k<SH.list.length)return shQ();if(SH.daily)return dailyFinish();if(SH.ds)return pastFinish();
@@ -1316,7 +1367,7 @@ function fcStart(x){const P=shPool({game:x.game,cat:x.cat,cats:x.cats,lvl:0});le
   if(fresh.length<n){P.forEach(q=>shUsed.delete(h32(q.q)));fresh=P}if(!fresh.length)return toast(T().needClues);
   FC={x,list:shuf(fresh).slice(0,n).sort((a,b)=>a.lvl-b.lvl),k:0,got:0};inGame();fcQ()}
 function fcQ(){const T_=T(),q=FC.list[FC.k];FC.q=q;FC.flipped=false;shUsed.add(h32(q.q));save("fz4-shused-"+LANG,[...shUsed].slice(-6000));
-  openOv(`<div class="qhead"><span class="tag g">${esc(T_.cardOf(FC.k+1,FC.list.length))}</span><span class="tag">${esc(catName(q.cat))}</span><span class="tag" style="color:var(--ok)">${esc(T_.score)} ${FC.got}</span><button class="icon xbtn" id="fcX" aria-label="${esc(T_.cancel)}">×</button></div>
+  openOv(`<div class="qhead"><span class="tag g">${esc(T_.cardOf(FC.k+1,FC.list.length))}</span><span class="tag">${esc(catName(q.cat))}</span><span class="tag" style="color:var(--ok)">${esc(T_.score)} ${FC.got}</span><button class="icon xbtn" id="fcX" aria-label="${esc(T_.cancel)}">${XI}</button></div>
   <p class="shp">${esc(q.q.replace(/\{\{.+?\}\}/,"").trim())}</p>
   <div class="flip" id="fc" role="button" tabindex="0"><div class="fi"><div class="ff front"><b dir="auto">${esc(clueOfQ(q))}</b><small>${esc(T_.tapFlip)}</small></div><div class="ff back"><small>${esc(T_.itIs)}</small><b dir="auto">${esc(q.a)}</b></div></div></div>
   <div class="acts" id="fcAct"><button class="btn" id="fcFlip" style="min-width:160px">${esc(T_.flipIt)}</button></div>`);
@@ -1328,7 +1379,7 @@ function fcFlip(){if(!FC||FC.flipped)return;FC.flipped=true;const T_=T();$("#fc"
 /* Solo trivia: tap the answer, streaks earn a bonus. */
 function sqStart(x){SQ={x,n:opt.shn,k:0,score:0,got:0,st:0,list:[]};inGame();sqQ()}
 function sqQ(){const T_=T(),q=SQ.qs?SQ.qs[SQ.k]:SQ.x.ids&&SQ.x.ids.length>1?drawAny(SQ.x.ids):draw(SQ.x.id);if(!q){SQ=null;return goHome()}SQ.q=q;SQ.list.push(q);SQ.done=false;
-  openOv(`<div class="qhead"><span class="tag g">${esc(T_.qOf(SQ.k+1,SQ.n))}</span><span class="tag">${esc(SQ.x.ids&&SQ.x.ids.length>1&&packOf(q.pack)?packOf(q.pack).n:SQ.x.n)}</span><span class="tag" style="color:var(--ok)">${esc(T_.score)} ${SQ.score}</span><button class="icon xbtn" id="sqX" aria-label="${esc(T_.cancel)}">×</button></div>
+  openOv(`<div class="qhead"><span class="tag g">${esc(T_.qOf(SQ.k+1,SQ.n))}</span><span class="tag">${esc(SQ.x.ids&&SQ.x.ids.length>1&&packOf(q.pack)?packOf(q.pack).n:SQ.x.n)}</span><span class="tag" style="color:var(--ok)">${esc(T_.score)} ${SQ.score}</span><button class="icon xbtn" id="sqX" aria-label="${esc(T_.cancel)}">${XI}</button></div>
   <h2 class="qtext">${qHTML(q.q)}</h2><div class="qmid"><div class="ring" id="ring"><b></b></div><span class="small">${esc(T_.tapAnswer)}</span></div>${choiceHTML(q)}<p class="evd" id="sqMsg" style="margin-top:14px;min-height:1.5em"></p>`);
   $("#sqX").onclick=goHome;$("#chs").onclick=e=>{const c=e.target.closest("[data-c]");if(c&&!c.disabled)sqAns(c.dataset.c)};startTimer(opt.qtime,()=>sqAns(null));speak(say(q.q))}
 function sqAns(p){if(!SQ||SQ.done)return;SQ.done=true;stopTimer();const T_=T(),q=SQ.q,ok=markChoices(p,q.a);
@@ -1350,6 +1401,7 @@ function dailyList(ds){const rng=mulberry(parseInt(h32(LANG+"|"+ds),36)),G=(SHG[
 const dState=()=>{const ds=today(),D=load("fz4-daily-"+LANG);return D&&D.date===ds?D:{date:ds,res:[],done:false}};
 const dStats=()=>Object.assign({streak:0,max:0,last:"",played:0},load("fz4-dstats-"+LANG)||{});
 const dGrid=res=>res.map(p=>["⬛","🟧","🟨","🟩"][p]||"⬛").join("");
+const dTiles=res=>`<span class="dt" aria-hidden="true">${res.map((p,i)=>`<u class="p${p}" style="--i:${i}"></u>`).join("")}</span>`;
 const sum=a=>a.reduce((x,y)=>x+y,0);
 /* Day numbers and dates. Every day played is kept as five digits, so "Your days" can show it and a friend's link can be compared with it. */
 const dsOf=n=>new Date(DAY0+(n-1)*864e5).toISOString().slice(0,10);
@@ -1369,7 +1421,7 @@ let homeDay="";
 function paintDaily(){const b=$("#dailyBox");if(!b)return;$("#accBox").innerHTML=accRow();$("#lvBox").innerHTML=liveRow();const t=T(),D=dState(),list=dailyList(D.date),st=liveStreak();homeDay=D.date;if(!list.length){b.hidden=true;return}b.hidden=false;
   const q=list[Math.min(D.res.length,list.length-1)];
   b.innerHTML=`<div class="dh"><b>${esc(ramDay()?t.ramT(ramDay()):t.dailyT)}</b>${st>1?`<span class="tag">${esc(t.streakN(st))}</span>`:""}</div>
-  <button id="dailyBtn">${D.done?`<span class="dres"><strong>${sum(D.res)}/15</strong><i>${dGrid(D.res)}</i><small id="dlNext">${esc(t.nextIn(untilMidnight()))}</small></span><span class="fake" style="margin-top:12px">${esc(t.chT)}<em>${esc(t.seeRes)}</em></span>`
+  <button id="dailyBtn">${D.done?`<span class="dres"><strong>${sum(D.res)}/15</strong>${dTiles(D.res)}<small id="dlNext">${esc(t.nextIn(untilMidnight()))}</small></span><span class="fake" style="margin-top:12px">${esc(t.chT)}<em>${esc(t.seeRes)}</em></span>`
    :`<span class="shp">${esc(q.q.replace(/\{\{.+?\}\}/,"").trim())}</span><span class="${clueCls(q)}" dir="auto">${esc(shText(q,0))}</span><span class="fake">${esc(t.typePh)}<em>${esc(D.res.length?t.dailyCont:t.dailyGo)}</em></span>`}</button>
   ${D.done?"":`<p>${esc(ramDay()?t.ramD:t.dailyD)}</p>`}${SPON&&ramDay()?`<p class="spon">${esc(t.by(SPON.name))}</p>`:""}`}
 setInterval(()=>{if($("#setup").hidden)return;if(homeDay&&homeDay!==today())return paintDaily();const e=$("#dlNext");if(e)e.textContent=T().nextIn(untilMidnight())},1000);
@@ -1387,11 +1439,11 @@ function pastStart(ds,vs){shStop();const list=dailyList(ds);if(!list.length)retu
 function pastFinish(){const {ds,res,vs}=SH;dKeep(dayNoRaw(ds),res);SH=null;sync().catch(()=>{});dayResult({ds,res,vs,fresh:true})}
 let dTick=0;
 function dayResult({ds,res,vs,fresh}){const t=T(),won=fresh&&vs&&sum(res)>sum(vs.res)&&chWon(),now=ds===today(),sc=sum(res),g=dGrid(res),n=dayNoRaw(ds),list=dailyList(ds),ram=ramDayOn(ds),st=liveStreak(),v=vs&&sum(vs.res);
-  openOv(`<div class="qhead"><span class="tag g">${esc(dayTitle(ds))}</span>${SPON&&ram?`<a class="tag spon" href="${esc(SPON.url)}" target="_blank" rel="sponsored noopener">${esc(t.by(SPON.name))}</a>`:""}<button class="icon xbtn" id="drX" aria-label="${esc(t.cancel)}">×</button></div>
-  ${vs?`<div class="big" style="margin-top:0">${esc(vsLine(vs,sc,v))}</div>${vsHTML(vs,sc,v,res)}`:`<div class="win" style="--tw:var(--ok)">${sc}/15</div><div class="dgrid">${g}</div>`}
+  openOv(`<div class="qhead"><span class="tag g">${esc(dayTitle(ds))}</span>${SPON&&ram?`<a class="tag spon" href="${esc(SPON.url)}" target="_blank" rel="sponsored noopener">${esc(t.by(SPON.name))}</a>`:""}<button class="icon xbtn" id="drX" aria-label="${esc(t.cancel)}">${XI}</button></div>
+  ${vs?`<div class="big" style="margin-top:0">${esc(vsLine(vs,sc,v))}</div>${vsHTML(vs,sc,v,res)}`:`<div class="win" style="--tw:var(--ok)">${sc}/15</div><div class="dgrid${fresh?" pop":""}">${dTiles(res)}</div>`}
   <div class="dmeta">${now?`${st>1?`<span class="tag" style="color:var(--gold)">${esc(t.streakN(st))}</span>`:""}<span class="tag" id="dNext">${esc(t.nextIn(untilMidnight()))}</span>`:`<span class="small">${esc(t.dNote)}</span>`}</div>
   ${fresh?badgeNewHTML(badgesNew()):""}${now&&ACC?`<div id="rankBox"></div>`:""}${shareBox(vs)}${now?keepHTML():""}
-  <div class="rows" style="margin-top:18px">${list.map((q,i)=>`<div class="row" style="--tc:var(--line)"><span>${["⬛","🟧","🟨","🟩"][res[i]||0]} <b dir="auto">${esc(q.a)}</b><br><span class="small" dir="auto" style="white-space:pre-line">${esc(clueOfQ(q))}</span></span></div>`).join("")}</div>
+  <div class="rows" style="margin-top:18px">${list.map((q,i)=>`<div class="row" style="--tc:var(--line)"><span><span class="dt"><u class="p${res[i]||0}"></u></span> <b dir="auto">${esc(q.a)}</b><br><span class="small" dir="auto" style="white-space:pre-line">${esc(clueOfQ(q))}</span></span></div>`).join("")}</div>
   <div class="acts"><button class="btn" id="dDays">${esc(t.dList)}</button><button class="btn ghost" id="dHome">${esc(t.newSetup)}</button></div>`);
   if(fresh){count("finish-daily");SFX.fan();if(sc)confetti(sc>=12?260:sc>=7?140:60)}
   clearInterval(dTick);dTick=setInterval(()=>{const e=$("#dNext");if(!e)return clearInterval(dTick);e.textContent=t.nextIn(untilMidnight())},1000);
@@ -1403,11 +1455,11 @@ const chWon=()=>{const B=load("fz4-best-"+LANG)||{};if(!B["!win"]){B["!win"]=1;s
 /* Your days: streak, scores, and every day you can still catch up on. */
 function openDays(){goHome();const t=T(),H=dHist(),S_=dStats(),n0=dayNo(today()),all=Object.values(H).map(x=>sum([...x].map(Number))),L=LANG==="ar"?"ar-EG-u-nu-latn":"en-GB";
   const day=n=>new Date(dsOf(n)+"T12:00:00").toLocaleDateString(L,{weekday:"long",day:"numeric",month:"long"}),past=Array.from({length:Math.min(n0-1,90)},(_,i)=>n0-1-i);
-  openOv(`<div class="qhead"><span class="tag g">${esc(t.daysT)}</span><button class="icon xbtn" id="dyX" aria-label="${esc(t.cancel)}">×</button></div>
+  openOv(`<div class="qhead"><span class="tag g">${esc(t.daysT)}</span><button class="icon xbtn" id="dyX" aria-label="${esc(t.cancel)}">${XI}</button></div>
   <div class="dst">${[[Math.max(S_.played,all.length),t.dPlayed],[liveStreak(),t.dStreak],[S_.max,t.dBest],[all.length?(sum(all)/all.length).toFixed(1).replace(".0",""):"0",t.dAvg]].map(([a,b])=>`<div><b>${a}</b>${esc(b)}</div>`).join("")}</div>
   <h3 class="sech">${esc(t.dWeek)}</h3><div class="wk">${Array.from({length:7},(_,i)=>n0-6+i).map(n=>{const x=H[n]&&sum([...H[n]].map(Number));return n<1?`<span style="opacity:.35"></span>`:`<span class="${H[n]?"p":""}${n===n0?" t":""}"${H[n]?` style="--k:${Math.round(x/15*100)}%"`:""}>${H[n]?x:n===n0?(LANG==="ar"?"؟":"?"):""}</span>`}).join("")}</div>
   ${keepHTML()}${badgesHTML()}
-  <h3 class="sech" style="margin-top:18px">${esc(t.dList)}</h3>${past.length?`<p class="small" style="margin:0 0 10px">${esc(t.dNote)}</p><div class="dl">${past.map(n=>`<button data-day="${n}"><span><b>${esc(dayTitle(dsOf(n)))}</b><small>${esc(day(n))}</small></span>${H[n]?`<i>${dGrid([...H[n]].map(Number))}</i>`:`<em>${esc(t.dNone)}</em>`}</button>`).join("")}</div>`:`<p class="evd">${esc(t.dEmpty)}</p>`}`);
+  <h3 class="sech" style="margin-top:18px">${esc(t.dList)}</h3>${past.length?`<p class="small" style="margin:0 0 10px">${esc(t.dNote)}</p><div class="dl">${past.map(n=>`<button data-day="${n}"><span><b>${esc(dayTitle(dsOf(n)))}</b><small>${esc(day(n))}</small></span>${H[n]?`${dTiles([...H[n]].map(Number))}`:`<em>${esc(t.dNone)}</em>`}</button>`).join("")}</div>`:`<p class="evd">${esc(t.dEmpty)}</p>`}`);
   keepWire();badgesWire();$("#dyX").onclick=goHome;
   card.onclick=e=>{const b=e.target.closest("[data-day]");if(!b)return;card.onclick=null;const n=+b.dataset.day,ds=dsOf(n);SFX.open();H[n]?dayResult({ds,res:[...H[n]].map(Number)}):pastStart(ds)}}
 {const D=load("fz4-daily-"+LANG);if(D&&D.done&&D.res)dKeep(dayNo(D.date),D.res)}
@@ -1415,15 +1467,23 @@ function openDays(){goHome();const t=T(),H=dHist(),S_=dStats(),n0=dayNo(today())
 /* ================= BADGES ================= */
 /* Worked out from what is already kept (days, streak, bests), so an account brings them along. The ones that need a moment to remember are flags inside the bests: "!win", "!live", "!top". */
 const both=k=>["ar","en"].map(l=>load(k+l)||{});
-const BADGES=[["first","🌱"],["s3","🔥"],["s7","📅"],["s30","🚀"],["d10","☕"],["d50","🏠"],["perf","💯"],["perf5","😎"],["win","⚔️"],["live","🎤"],["top","👑"],["ram","🌙"]];
+const mdl=x=>`<svg viewBox="0 0 48 48" aria-hidden="true">${x}</svg>`,K1='fill="#1d1033"',FL='<path d="M25 6c2 8 12 11 12 23a13 13 0 0 1-26 0c0-6 3-9 6-13 2 2 4 4 5 6 3-5 4-10 3-16z" ',num=(n,y,c,z=17)=>`<text x="24" y="${y}" text-anchor="middle" font-family="Lilita One" font-size="${z}" fill="${c}">${n}</text>`,CAL=n=>mdl(`<rect x="8" y="11" width="32" height="29" rx="6" ${K1}/><path d="M16 7v7M32 7v7" stroke="#1d1033" stroke-width="4" stroke-linecap="round"/>${num(n,35,"#fff7e6",18)}`),ST='M24 6l5.300 11.200 12.200 1.600-9 8.500 2.300 12.200L24 33.500l-10.800 6 2.300-12.200-9-8.500 12.200-1.600z';
+/* [id, medal colour, drawing] */
+const BADGES=[["first","#37dd9a",mdl(`<path d="M24 41V25" stroke="#1d1033" stroke-width="5" stroke-linecap="round"/><path d="M24 27C24 17 15 12 7 13c0 10 7 15 17 14zM24 23c0-8 7-14 17-13 0 9-7 14-17 13z" ${K1}/>`)],
+ ["s3","#ff8a5c",mdl(FL+K1+"/>"+num(3,36,"#fff7e6"))],["s7","#ff6b6f",mdl(FL+K1+"/>"+num(7,36,"#fff7e6"))],["s30","#ff5a9d",mdl(FL+K1+"/>"+num(30,35,"#fff7e6",14))],["d10","#5bb8ff",CAL(10)],["d50","#2fc6c6",CAL(50)],
+ ["perf","#ffc83d",mdl(`<path d="${ST}" ${K1} stroke="#1d1033" stroke-width="3" stroke-linejoin="round"/>`)],["perf5","#ffa72e",mdl(`<path d="${ST}" ${K1} stroke="#1d1033" stroke-width="3" stroke-linejoin="round"/>`+num("×5",30,"#fff7e6",13))],
+ ["win","#a78bfa",mdl(`<path d="M10 8l22 22M38 8L16 30" stroke="#1d1033" stroke-width="6" stroke-linecap="round"/><path d="M8 28l12 12M12 38l-4 4M40 28L28 40M36 38l4 4" stroke="#1d1033" stroke-width="5" stroke-linecap="round"/>`)],
+ ["live","#ff7fb2",mdl(`<rect x="17" y="6" width="14" height="23" rx="7" ${K1}/><path d="M11 22a13 13 0 0 0 26 0M24 35v7M17 42h14" stroke="#1d1033" stroke-width="4" fill="none" stroke-linecap="round"/>`)],
+ ["top","#ffd85c",mdl(`<path d="M7 14l9 8 8-13 8 13 9-8-4 22H11z" ${K1} stroke="#1d1033" stroke-width="3" stroke-linejoin="round"/><path d="M12 41h24" stroke="#1d1033" stroke-width="4" stroke-linecap="round"/>`)],
+ ["ram","#c9b6ff",mdl(`<path d="M31 37A17 17 0 1 1 27 8a14 14 0 1 0 4 29z" ${K1}/><path d="M35 13l1.800 4.200L41 19l-4.200 1.800L35 25l-1.800-4.200L29 19l4.200-1.800z" ${K1}/>`)]];
 function badgesOn(){const H=both("fz6-days-"),S=both("fz4-dstats-"),B=both("fz4-best-"),most=f=>Math.max(...f),streak=most(S.map(x=>x.max||0)),n=most(H.map((h,i)=>Math.max(Object.keys(h).length,S[i].played||0))),perf=H.reduce((a,h)=>a+Object.values(h).filter(x=>x==="33333").length,0),f=k=>B.some(b=>b[k]),r0=dayNoRaw(new Date(RAM0).toISOString().slice(0,10)),ram=most(H.map(h=>Object.keys(h).filter(d=>d>=r0&&d<r0+30).length));
   const ok={first:n>=1,s3:streak>=3,s7:streak>=7,s30:streak>=30,d10:n>=10,d50:n>=50,perf:perf>=1,perf5:perf>=5,win:f("!win"),live:f("!live"),top:f("!top"),ram:ram>=20};return new Set(BADGES.map(b=>b[0]).filter(k=>ok[k]))}
 function badgeFlag(k){const B=load("fz4-best-"+LANG)||{};if(B[k])return;B[k]=1;save("fz4-best-"+LANG,B);sync().catch(()=>{});const N=badgesNew();if(N.length)setTimeout(()=>{SFX.up();toast(T().bdNew+": "+T().bd[N[0]][0])},1300)}
 /* Badges earned since the last look. Each is announced once per phone. */
 function badgesNew(){const seen=load("fz9-bdg")||[],N=[...badgesOn()].filter(k=>!seen.includes(k));if(N.length)save("fz9-bdg",[...seen,...N]);return N}
-const badgeIcon=k=>BADGES.find(b=>b[0]===k)[1];
-const badgeNewHTML=N=>{const t=T();return !N.length?"":N.length>3?`<div class="bdnew"><span>${N.slice(0,5).map(k=>`<i>${badgeIcon(k)}</i>`).join("")}</span><span>${esc(t.bdNews(N.length))}</span></div>`:`<div class="bdnew">${N.map(k=>`<span><i>${badgeIcon(k)}</i><span style="display:block"><small>${esc(t.bdNew)}</small>${esc(t.bd[k][0])}</span></span>`).join("")}</div>`};
-const badgesHTML=()=>{const t=T(),on=badgesOn();return `<h3 class="sech" style="margin-top:18px">${esc(t.bdT)} <span class="small">${esc(t.bdN(on.size,BADGES.length))}</span></h3><div class="bds" id="bds">${BADGES.map(([k,e])=>`<button data-b="${k}" class="${on.has(k)?"on":""}" aria-pressed="false"><i aria-hidden="true">${e}</i>${esc(t.bd[k][0])}</button>`).join("")}</div><p class="small bdhow" id="bdHow" role="status">${esc(t.bdTap)}</p>`};
+const badgeIcon=k=>{const b=BADGES.find(b=>b[0]===k);return `<i style="--m:${b[1]}">${b[2]}</i>`};
+const badgeNewHTML=N=>{const t=T();return !N.length?"":N.length>3?`<div class="bdnew"><span>${N.slice(0,5).map(k=>`${badgeIcon(k)}`).join("")}</span><span>${esc(t.bdNews(N.length))}</span></div>`:`<div class="bdnew">${N.map(k=>`<span>${badgeIcon(k)}<span style="display:block"><small>${esc(t.bdNew)}</small>${esc(t.bd[k][0])}</span></span>`).join("")}</div>`};
+const badgesHTML=()=>{const t=T(),on=badgesOn();return `<h3 class="sech" style="margin-top:18px">${esc(t.bdT)} <span class="small">${esc(t.bdN(on.size,BADGES.length))}</span></h3><div class="bds" id="bds">${BADGES.map(([k])=>`<button data-b="${k}" class="${on.has(k)?"on":""}" aria-pressed="false">${badgeIcon(k)}${esc(t.bd[k][0])}</button>`).join("")}</div><p class="small bdhow" id="bdHow" role="status">${esc(t.bdTap)}</p>`};
 const badgesWire=()=>{$("#bds").onclick=e=>{const b=e.target.closest("[data-b]");if(!b)return;e.stopPropagation();for(const x of $("#bds").children)x.setAttribute("aria-pressed",x===b);$("#bdHow").textContent=(b.classList.contains("on")?"✓ ":"")+T().bd[b.dataset.b][1];SFX.tick()}};
 
 /* ================= DAILY NOTIFICATION ================= */
@@ -1490,7 +1550,7 @@ function chParse(x){const p=String(x||"").split("."),k=p[1];if(p[0]!=="1"||p[2]!
 function chTitle(C){const t=T(),L=C.list,q=L[0];if(q.g)return L.every(x=>x.cat===q.cat)?catName(q.cat):t.gn[q.g]||t.modes.solo[0];const p=packOf(q.pack);return L.every(x=>x.pack===q.pack)&&p?p.n:t.mixAll}
 const vsLine=(V,a,b)=>a>b?T().vsWin(V.name):a<b?T().vsLose(V.name):T().vsTie;
 const vsText=(V,a,b)=>a>b?T().sWin(V.name,a,b):a<b?T().sLose(V.name,a,b):T().sTie(V.name,a);
-const vsHTML=(V,a,b,res)=>`<div class="vs"><div class="${a>=b?"w":""}"><small>${esc(T().you)}</small><b>${a}</b>${res?`<i>${dGrid(res)}</i>`:""}</div><div class="${b>=a?"w":""}"><small>${esc(V.name)}</small><b>${b}</b>${V.res?`<i>${dGrid(V.res)}</i>`:""}</div></div>`;
+const vsHTML=(V,a,b,res)=>`<div class="vs"><div class="${a>=b?"w":""}"><small>${esc(T().you)}</small><b>${a}</b>${res?`${dTiles(res)}`:""}</div><div class="${b>=a?"w":""}"><small>${esc(V.name)}</small><b>${b}</b>${V.res?`${dTiles(V.res)}`:""}</div></div>`;
 function chOpen(){if(liveBoot())return;addEventListener("hashchange",()=>{if(/^#(ch|g|r|auth)=/.test(location.hash))location.reload()});const au=(location.hash.match(/^#auth=(in|new|used|no)$/)||[])[1];if(au&&ACC){try{history.replaceState(null,"",location.pathname+"?lang="+LANG)}catch(e){}return authBack(au)}const gi=(location.hash.match(/^#g=([A-Za-z0-9]{8})(?:\.|$)/)||[])[1];if(gi&&ACC){try{history.replaceState(null,"",location.pathname+"?lang="+LANG)}catch(e){}return openInvite(gi.toUpperCase())}const x=(location.hash.match(/^#ch=(.+)/)||[])[1];if(!x)return;try{history.replaceState(null,"",location.pathname+"?lang="+LANG)}catch(e){}
   const C=chParse(x),t=T();if(!C)return toast(t.chOld);count("challenge-open");
   if(C.kind==="d"){const ds=dsOf(C.n),h=dHist()[C.n];if(h)return dayResult({ds,res:[...h].map(Number),vs:C})}
@@ -1540,7 +1600,7 @@ async function sync(l=LANG){if(!ACC||!ME)return null;while(syncing)await syncing
 async function signedIn(j){setMe(j);for(const l of ["ar","en"])save("fz7-sent-"+l,null);if(j.ar)takeRemote(j);for(const l of ["ar","en"])if(l===LANG||load("fz6-days-"+l)||load("fz4-best-"+l))try{await sync(l)}catch(e){}renderSetup()}
 function forgetLocal(){ME=null;for(const k of ["fz7-me","fz6-name","fz7-next","fz9-bdg"])save(k,null);for(const l of ["ar","en"])for(const k of ["fz4-daily-","fz4-dstats-","fz6-days-","fz4-best-","fz6-mine-","fz7-sent-","fz7-pend-"])try{localStorage.removeItem(k+l)}catch(e){}}
 if(ME)addEventListener("load",()=>{for(const l of ["ar","en"])if(load("fz7-pend-"+l))sync(l).catch(()=>{})});
-const xhead=t=>`<div class="qhead"><span class="tag g">${esc(t)}</span><button class="icon xbtn" id="aX" aria-label="${esc(T().cancel)}">×</button></div>`;
+const xhead=t=>`<div class="qhead"><span class="tag g">${esc(t)}</span><button class="icon xbtn" id="aX" aria-label="${esc(T().cancel)}">${XI}</button></div>`;
 const accRow=()=>{const t=T();return ACC?`<div class="two"><button id="lbBtn">${ICON("cup")}${esc(t.lbT)}</button><button id="meBtn">${ICON("user")}<span dir="auto">${esc(ME?ME.name:t.aShort)}</span></button></div>`:""};
 const GSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.2c0-.7-.1-1.400-.2-2H12v3.900h5.600a4.800 4.800 0 0 1-2.100 3.100v2.600h3.400c2-1.800 3.100-4.500 3.100-7.600z" fill="#4285F4"/><path d="M12 22.500c2.800 0 5.200-.9 6.900-2.500l-3.400-2.600a6.400 6.400 0 0 1-9.500-3.300H2.500v2.700A10.500 10.500 0 0 0 12 22.500z" fill="#34A853"/><path d="M6 14.100a6.300 6.300 0 0 1 0-4V7.400H2.500a10.500 10.500 0 0 0 0 9.400z" fill="#FBBC05"/><path d="M12 5.900c1.500 0 2.900.5 4 1.600l3-3A10.500 10.500 0 0 0 2.500 7.400L6 10.100a6.300 6.300 0 0 1 6-4.200z" fill="#EA4335"/></svg>';
 /* The first screen: one box for new and returning players alike. add=true puts an email on the account that is already signed in. */
@@ -1619,7 +1679,7 @@ async function openBoard(p,g){goHome();if(p)LB.p=p;if(g!=null)LB.g=g;if(LB.g&&!(
     if(my!==lbSeq||$("#lbBody")!==box)return;/* the account was deleted or the password changed on another phone */if(ME&&!r.me){ME=null;save("fz7-me",null);$("#lbTop").innerHTML=seg();paintDaily()}const inTop=r.rows.some(x=>x.me);
     const row=(x,i)=>`<div class="lr${x.me?" me":""}${i<=3&&x.days?" t"+i:""}"><i>${x.days?i:"–"}</i><span><b><bdi>${esc(x.name)}</bdi></b>${x.days?`<small>${esc(per==="d"?mss(x.ms):t.nDays(x.days))}</small>`:`<small>${esc(t.lbNot)}</small>`}</span><strong>${x.pts}</strong></div>`;
     const G=r.group,done=dState().done;
-    box.innerHTML=`${G?`<div class="ginv"><b dir="auto">${esc(G.name)}</b><button class="btn ok" id="gInv">${esc(t.gInv)}</button></div>`:""}${r.champ?`<div class="champ"><span>👑</span><span><small>${esc(per==="d"?t.chD1:t.chW1)}</small><bdi>${esc(r.champ.name)}</bdi></span><strong>${r.champ.pts}</strong></div>`:""}${r.rows.length?`<div class="lbd">${r.rows.map((x,i)=>row(x,i+1)).join("")}${r.mine&&!inTop?`<div class="gap">⋯</div>${row({...r.mine,me:true},r.mine.rank)}`:""}</div>`:`<p class="evd" style="padding:26px 0">${esc(t.lbNone)}</p>`}
+    box.innerHTML=`${G?`<div class="ginv"><b dir="auto">${esc(G.name)}</b><button class="btn ok" id="gInv">${esc(t.gInv)}</button></div>`:""}${r.champ?`<div class="champ">${badgeIcon("top")}<span><small>${esc(per==="d"?t.chD1:t.chW1)}</small><bdi>${esc(r.champ.name)}</bdi></span><strong>${r.champ.pts}</strong></div>`:""}${r.rows.length?`<div class="lbd">${r.rows.map((x,i)=>row(x,i+1)).join("")}${r.mine&&!inTop?`<div class="gap">⋯</div>${row({...r.mine,me:true},r.mine.rank)}`:""}</div>`:`<p class="evd" style="padding:26px 0">${esc(t.lbNone)}</p>`}
       <p class="evd" style="font-size:14px;margin-top:12px">${esc(per==="d"?t.lbHowD:per==="r"?t.lbHowR:t.lbHowW)}</p>
       <div class="acts">${!ME?`<button class="btn ok" id="lbUp">${esc(t.lbJoin)}</button>`:""}${!done?`<button class="btn" id="lbPlay">${esc(t.lbPlay)}</button>`:""}${G?`<button class="lnk" id="gOut">${esc(t.gLeave)}</button>`:""}</div>`;
     const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};on("#lbUp",()=>openAuth("up",()=>openBoard()));on("#lbPlay",()=>{closeOv();dailyStart()});on("#gInv",()=>invite(G));
@@ -1659,7 +1719,7 @@ function qrSVG(text){const S=29,D=55,E=15,M=Array.from({length:S},()=>Array(S).f
   let k=0,up=true;for(let c=S-1;c>0;c-=2){if(c===6)c--;for(let i=0;i<S;i++){const R=up?S-1-i:i;for(const C of [c,c-1])if(M[R][C]===null)M[R][C]=+all[k++]^((R+C)%2===0?1:0)}up=!up}
   let p="";M.forEach((row,y)=>row.forEach((v,x)=>{if(v)p+=`M${x+3} ${y+3}h1v1h-1z`}));return `<svg class="qr" viewBox="0 0 35 35" role="img" aria-label="QR" shape-rendering="crispEdges"><path d="M0 0h35v35H0z" fill="#fff"/><path d="${p}" fill="#000"/></svg>`}
 const liveURL=c=>homeURL()+"#r="+c+"."+LANG;
-const liveRow=()=>{const t=T();return liveOn?`<div class="lvcard"><div><b><i></i>${esc(t.lvT)}</b><p>${esc(t.lvD)}</p></div><div class="lvb"><button class="btn coral" id="lvNew">${esc(t.lvNew)}</button><button class="btn ghost" id="lvJoin">${esc(t.lvJoin)}</button></div></div>`:""};
+const liveRow=()=>{const t=T();return liveOn?`<div class="lvcard"><div class="lvh"><div><b>${esc(t.lvT)}</b><p>${esc(t.lvD)}</p></div>${SVG.live}</div><div class="lvb"><button class="btn" id="lvNew">${esc(t.lvNew)}</button><button class="btn ghost" id="lvJoin">${esc(t.lvJoin)}</button></div></div>`:""};
 const liveName=()=>cleanName(ME?ME.name:load("fz6-name")).slice(0,14);
 /* One form for both: opening a room needs a name, joining needs a code too. */
 function liveForm(join,code){const t=T();openOv(`${xhead(t.lvT)}<div class="big" style="font-size:32px;margin:0 0 6px">${esc(join?t.lvJoinH:t.lvNewH)}</div><p class="evd" style="font-size:16px">${esc(join?t.lvJoinD:t.lvNewD)}</p>
@@ -1688,13 +1748,13 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden||!LV)return
 function liveNet(off){let n=$("#lvNet");if(off&&!n&&!ov.hidden){n=document.createElement("div");n.id="lvNet";n.textContent=T().lvBack;card.prepend(n)}else if(!off&&n)n.remove()}
 function liveStop(){const L=LV;LV=null;document.documentElement.classList.remove("tv");if(!L)return;clearInterval(L.pg);clearInterval(L.tk);clearTimeout(L.rt);ssSet("fz8-room",null);try{if(L.ws&&L.ws.readyState===1)L.ws.send('{"t":"bye"}');if(L.ws)L.ws.close()}catch(e){}}
 const liveSend=m=>{if(LV&&LV.ws&&LV.ws.readyState===1)LV.ws.send(JSON.stringify(m));else toast(T().lvBack)};
-const liveHead=(tags="")=>`<div class="qhead"><span class="tag c">${esc(T().lvT)}</span><span class="tag g" dir="ltr">${esc(LV.code)}</span>${tags}<button class="icon xbtn" id="lvX" aria-label="${esc(T().cancel)}">×</button></div>`;
+const liveHead=(tags="")=>`<div class="qhead"><span class="tag c">${esc(T().lvT)}</span><span class="tag g" dir="ltr">${esc(LV.code)}</span>${tags}<button class="icon xbtn" id="lvX" aria-label="${esc(T().cancel)}">${XI}</button></div>`;
 /* Leaving in the middle needs a second tap. */
-function liveX(){const b=$("#lvX");if(!b)return;let sure=false;b.onclick=()=>{if(!sure&&LV&&LV.s&&LV.s.phase!=="end"){sure=true;b.textContent="؟";toast(T().lvLeave);return setTimeout(()=>{sure=false;if(b.isConnected)b.textContent="×"},3000)}liveStop();goHome()}}
+function liveX(){const b=$("#lvX");if(!b)return;let sure=false;b.onclick=()=>{if(!sure&&LV&&LV.s&&LV.s.phase!=="end"){sure=true;b.textContent="؟";toast(T().lvLeave);return setTimeout(()=>{sure=false;if(b.isConnected)b.innerHTML=XI},3000)}liveStop();goHome()}}
 function liveWait(){openOv(`${liveHead()}<p class="evd dots" style="padding:60px 0">${esc(T().lbLoad)}</p>`);liveX()}
 const mePl=()=>LV.s.players.find(p=>p.n===LV.s.me);
 const byScore=L=>L.slice().sort((a,b)=>b.score-a.score||a.n-b.n);
-const plChip=p=>`<span class="pl${p.on?"":" off"}${p.n===LV.s.me?" me":""}" style="--tc:${PC[(p.n-1)%PC.length]}"><bdi>${esc(p.name)}</bdi>${p.host?" 👑":""}${LV.s.host&&p.n!==LV.s.me&&LV.s.phase==="lobby"?`<button data-kick="${p.n}" aria-label="${esc(T().lvKick)}">×</button>`:""}</span>`;
+const plChip=p=>`<span class="pl${p.on?"":" off"}${p.n===LV.s.me?" me":""}" style="--tc:${PC[(p.n-1)%PC.length]}"><bdi>${esc(p.name)}</bdi>${p.host?" 👑":""}${LV.s.host&&p.n!==LV.s.me&&LV.s.phase==="lobby"?`<button data-kick="${p.n}" aria-label="${esc(T().lvKick)}">${XI}</button>`:""}</span>`;
 function liveDraw(){const s=LV.s,t=T();liveNet(false);clearInterval(LV.tk);if(s.lang!==LANG&&!LV.sw){LV.sw=1;const L=LV;loadLang(s.lang).then(()=>{if(LV!==L)return;LANG=s.lang;applyLang();resetForLang();liveDraw()}).catch(()=>{});return}
   const key=s.phase+":"+s.k,fresh=LV.seen!==key;LV.seen=key;s.mineOK=s.mineOK||s.mine!=null;({lobby:liveLobby,ready:liveReady,q:liveQ,show:liveShow,end:liveEnd})[s.phase](s,t,fresh)}
 function liveLobby(s,t,fresh){const o=LV.opt,url=liveURL(LV.code),seg=(k,L)=>`<div class="seg wide" data-lo="${k}">${L.map(([v,n])=>`<button data-v="${v}" aria-pressed="${o[k]===v}">${esc(n)}</button>`).join("")}</div>`,ks=[["mix",t.gn.mix],...shGames().map(g=>[g.id,t.gn[g.id]]),["c",t.tabT]];
@@ -1798,7 +1858,7 @@ const alive=()=>HP.pl.filter(p=>p.l>0);
 function nextAlive(i){for(let k=1;k<=HP.pl.length;k++){const j=(i+k)%HP.pl.length;if(HP.pl[j].l>0)return j}return i}
 function livesHTML(){return `<div class="lives">${HP.pl.map((p,i)=>`<span class="${p.l<=0?"dead":i===HP.cur?"on":""}" style="--tc:${p.c}">${esc(p.n)} ${"♥".repeat(Math.max(p.l,0))}</span>`).join("")}</div>`}
 function hpIntro(){const T_=T(),p=HP.pl[HP.cur];
-  openOv(`<div class="qhead"><span class="tag c">${esc(T_.modes.potato[0])}</span><button class="icon xbtn" id="hpX" aria-label="${esc(T_.cancel)}">×</button></div>${bombSVG}<div class="holder" style="--tc:${p.c}"><b>${esc(p.n)}</b><span class="small">${esc(T_.holding)}</span></div><p class="evd">${esc(T_.potatoD)}</p>${livesHTML()}<div class="acts"><button class="btn coral" id="hpGo" style="min-height:60px;font-size:22px">${esc(T_.potatoGo)}</button></div>`,true);
+  openOv(`<div class="qhead"><span class="tag c">${esc(T_.modes.potato[0])}</span><button class="icon xbtn" id="hpX" aria-label="${esc(T_.cancel)}">${XI}</button></div>${bombSVG}<div class="holder" style="--tc:${p.c}"><b>${esc(p.n)}</b><span class="small">${esc(T_.holding)}</span></div><p class="evd">${esc(T_.potatoD)}</p>${livesHTML()}<div class="acts"><button class="btn coral" id="hpGo" style="min-height:60px;font-size:22px">${esc(T_.potatoGo)}</button></div>`,true);
   $("#hpX").onclick=goHome;$("#hpGo").onclick=hpRound;
 }
 function hpRound(){const T_=T();let q=null;const fuse=(20+Math.random()*40)*1000,start=performance.now();
@@ -1826,7 +1886,7 @@ function hpBoom(q){potatoStop();hush();const T_=T(),p=HP.pl[HP.cur];p.l--;
 }
 
 document.addEventListener("keydown",e=>{if(ov.hidden||e.target.tagName==="INPUT")return;if(e.key===" "||e.key==="Enter"){const r=$("#revBtn")||$("#fRevBtn")||$("#shNext")||$("#fcFlip");if(r&&r.offsetParent){e.preventDefault();r.click()}}});
-{const m=QP.get("mode");if(m==="gib"||m==="shout"){MODE="shout";shLoad();SHO.game=m==="gib"?"gb":(shGames()[0]||{}).id||"mix";SHO.cat="all";save("fz4-shout-"+LANG,SHO)}else if(m&&T().modes[m])MODE=m}
+{const m=QP.get("mode");if(m==="gib"||m==="shout"){MODE="shout";shLoad();SHO.game=m==="gib"?"gb":(shGames()[0]||{}).id||"mix";SHO.cat="all";save("fz4-shout-"+LANG,SHO)}else if(m&&T().modes[m])MODE=m;if(m)setTimeout(()=>{if(ov.hidden&&!$("#setup").hidden)pick(true)},0)}
 applyLang();paintMute();applyTheme();resetForLang();renderSetup();chOpen();
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude|anthropic/.test(location.host))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}catch(e){}
 }
