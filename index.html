@@ -99,13 +99,13 @@ body>.bulbs{max-width:none;margin-inline:calc(50% - 50vw)}
 @media(max-width:420px){.logo span{display:none}}
 </style>
 <header class="wrap top">
-  <div class="logo"><svg class="hat" viewBox="0 0 34 30" aria-hidden="true"><path d="M4 24 C8 10 16 3 27 6 L22 14 C20 18 18 21 17 24Z" fill="#e63946"/><rect x="1" y="22" width="22" height="7" rx="3.5" fill="#fff"/><circle cx="28" cy="7" r="4" fill="#fff"/></svg><svg class="fanous" viewBox="0 0 24 42" aria-hidden="true"><path d="M12 0v6" stroke="#ffcf5c" stroke-width="2"/><path d="M6 12 12 5l6 7z" fill="#e5484d"/><path d="M4 12h16l-2 20H6z" fill="#ffcf5c"/><path d="M7 14h4v16H8zM13 14h4l-1 16h-3z" fill="#29b6a8"/><path d="M5 32h14l2 5H3z" fill="#e5484d"/></svg><b>فوازير</b><span>Fawazeer</span></div>
+  <button class="icon" id="backBtn" hidden><svg viewBox="0 0 24 24"><path d="M19 12H5M11 5l-7 7 7 7"/></svg></button>
+  <button class="logo" id="logoBtn"><svg class="hat" viewBox="0 0 34 30" aria-hidden="true"><path d="M4 24 C8 10 16 3 27 6 L22 14 C20 18 18 21 17 24Z" fill="#e63946"/><rect x="1" y="22" width="22" height="7" rx="3.5" fill="#fff"/><circle cx="28" cy="7" r="4" fill="#fff"/></svg><svg class="fanous" viewBox="0 0 24 42" aria-hidden="true"><path d="M12 0v6" stroke="#ffcf5c" stroke-width="2"/><path d="M6 12 12 5l6 7z" fill="#e5484d"/><path d="M4 12h16l-2 20H6z" fill="#ffcf5c"/><path d="M7 14h4v16H8zM13 14h4l-1 16h-3z" fill="#29b6a8"/><path d="M5 32h14l2 5H3z" fill="#e5484d"/></svg><b>فوازير</b><span>Fawazeer</span></button>
   <button class="icon lang" id="langBtn">عربي</button>
   <button class="icon" id="xmasBtn" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg></button>
   <button class="icon" id="undoBtn" hidden><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
   <button class="icon" id="readBtn" hidden aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h4"/><path d="M20 8a6 6 0 0 1 0 8"/></svg></button>
   <button class="icon" id="muteBtn"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path id="wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
-  <button class="icon" id="homeBtn" hidden><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg></button>
 </header>
 <div class="wrap bulbs"></div>
 
@@ -290,11 +290,10 @@ body>.bulbs{max-width:none;margin-inline:calc(50% - 50vw)}
 .card.danger{border-color:var(--coral)}
 @keyframes zoom{from{transform:scale(.6);opacity:0}}
 .card>.bulbs{position:absolute;inset:8px 24px auto}
-.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;position:relative;min-height:44px}.qhead:has(.xbtn){padding-inline-end:54px}
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;position:relative}
 .tag{padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px;background:var(--deep);border:1px solid var(--line)}
 .tag.g{background:var(--gold);color:#2a1a00;border-color:var(--gold)}
 .tag.c{background:var(--coral);color:#fff;border-color:var(--coral)}
-.xbtn{position:absolute;inset-inline-end:0;top:0}
 .qtext{font-family:var(--fd);font-weight:400;font-size:clamp(26px,4.6vw,46px);line-height:1.15;margin:6px 0 18px;text-wrap:balance}
 .clue{display:block;width:fit-content;max-width:100%;margin:14px auto 0;padding:12px 22px;border-radius:18px;background:var(--deep);border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(255,200,61,.12),0 0 28px rgba(255,200,61,.25);color:var(--gold);font-family:"Lilita One","Lalezar",sans-serif;font-size:clamp(30px,6.4vw,64px);line-height:1.2;letter-spacing:.08em;word-spacing:.25em;text-align:center;overflow-wrap:anywhere;animation:zoom .4s}
 .clue.ar{font-family:"Lalezar",sans-serif;letter-spacing:0;word-spacing:.15em;font-size:clamp(36px,7.4vw,74px)}
@@ -519,7 +518,7 @@ input[type=range]{width:min(420px,100%);accent-color:var(--gold);height:30px}
 .m2 .mode:hover{transform:translateY(-3px)}.m2 .mode:hover svg{transform:rotate(-6deg) scale(1.08)}.m2 .mode:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 rgba(29,16,51,.16)}
 .m2 .mode:focus-visible{outline-color:#fff;outline-offset:3px;border-radius:22px}
 .mbar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:18px;background:var(--g);color:#1d1033;text-align:start}.mbar svg{width:68px;height:68px;flex:none}.mbar b{display:block;font-family:var(--fd);font-weight:400;font-size:28px;line-height:1.05}.mbar span span{display:block;font-size:15px;font-weight:500;opacity:.82;line-height:1.35;margin-top:3px}
-@media(min-width:901px){.m2 .mode[aria-pressed=true]{background:var(--g);box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--ink)}#homeBtn.pk0{display:none}}
+@media(min-width:901px){.m2 .mode[aria-pressed=true]{background:var(--g);box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--ink)}}
 @media(max-width:900px){#setup:not(.insetup)>.side,#setup.insetup>.hero,#setup.insetup>.links{display:none}.m2 .mode[aria-pressed=true]{background:var(--g)}
   #setup.insetup .panel{background:none;border:0;padding:0;min-height:calc(100svh - 150px);align-content:start;grid-template-rows:auto}#setup.insetup #startBtn{align-self:end}}
 @media(max-width:350px){.m2 .mode{padding:12px 12px 10px}.m2 .mode b{font-size:22px}.m2 .mode svg{width:70px;height:70px}}
@@ -580,6 +579,7 @@ input[type=range]{width:min(420px,100%);accent-color:var(--gold);height:30px}
 .lvch button{border-color:transparent}.lvch button i{background:color-mix(in srgb,var(--ink) 13%,transparent)!important;color:var(--ink)!important}.lvch button.on{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 18%,var(--bg2))}
 .big{color:var(--ink)}.big.sm{font-size:30px;margin:0 0 6px}.ans{border:0}.ans .a{color:var(--ink)}.pod div:first-child{background:var(--bg2);border-color:var(--tc)}.pod i,.hint,.dst b,.champ strong,.lvtop b,.keep svg,.two svg,.rk svg{color:var(--ink);stroke:var(--dim)}.who button,.pick button{box-shadow:none}.flash{background:radial-gradient(circle,#f6f0e4 0,#eccb78 25%,#ee8d8a 55%,transparent 75%)}.lb.on{background:var(--ink);color:var(--deep);border-color:var(--ink)}
 .shbox{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0 0}.shbox>b{color:var(--ink);font-size:22px}.keep>*{background:none;border-color:transparent;color:var(--dim)}.rk,.champ{border:0;background:var(--bg2)}.dl em{background:color-mix(in srgb,var(--ink) 16%,var(--bg2));color:var(--ink)}.lr.me{outline-color:var(--ink);background:var(--bg2)}.code{border-color:var(--line);color:var(--ink)}.wk span.t{border-color:var(--ink)}.tile{background:var(--bg2);border-color:transparent;box-shadow:none;text-shadow:none;color:var(--ink)}.tile:hover:not(:disabled){border-color:var(--dim)}.ch{box-shadow:none}.team.on{box-shadow:none}
+#backBtn{background:var(--bg2);border-color:transparent}#backBtn svg{width:22px;height:22px;stroke-width:2.6}[dir=rtl] #backBtn svg{transform:scaleX(-1)}.logo{text-align:start;min-height:44px}.ov.sure{z-index:48;background:color-mix(in srgb,var(--deep) 82%,transparent);place-items:center}.ov.sure .card{width:min(420px,100%)}.ov.pic{padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
 .by{text-align:center;color:var(--dim);font-size:14px;margin:12px 0 -6px}.af textarea.field{resize:vertical;line-height:1.45}.af fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}.af legend{font-weight:600;font-size:15px;padding:0 0 6px;text-align:start}.field.good{border-color:var(--ok)}
 html.xmas .aerr{color:var(--coral)}
 .field:focus,.prow input:focus{border-color:var(--dim)}.bds .on i,.bdnew i{filter:saturate(.7)}
@@ -624,7 +624,7 @@ en:{h1:"Game night, but make it a TV show.",lead:"Almost 10,000 questions on eve
  autoTip:"No need to press Go. A right answer counts when you stop typing.",
  daysT:"Your days",daysD:"Your streak, badges and days you missed",dPlayed:"Played",dStreak:"Streak",dBest:"Longest",dAvg:"Average",dNone:"Play",dWeek:"Last 7 days",dList:"Catch up",dEmpty:"The first daily was yesterday's. Come back tomorrow for one to catch up on.",dNote:"Catching up doesn't change your streak.",
  saved:"We forgave one missed day. Your streak lives.",
- sOn:"Sound on",sOff:"Sound off",homeL:"Home",undoL:"Undo",rmL:"Remove",qrL:"Code to scan",
+ sOn:"Sound on",sOff:"Sound off",homeL:"Home",backL:"Back",leaveQ:"Leave the game?",leaveD:"This game's score will be lost.",stay:"Keep playing",lvLeaveQ:"Leave the room?",codeQ:"Did you save the code?",yes:"Yes",notYet:"Not yet",undoL:"Undo",rmL:"Remove",qrL:"Code to scan",
  bdT:"Badges",bdNew:"New badge",bdNews:n=>n+" new badges",bdN:(a,b)=>`${a} of ${b}`,bdTap:"Tap one to see how to get it.",
  bd:{first:["First day","Finish one daily"],s3:["On a roll","Play 3 days in a row"],s7:["Full week","Play 7 days in a row"],s30:["Unstoppable","Play 30 days in a row"],d10:["Regular","Finish 10 dailies"],d50:["Part of the family","Finish 50 dailies"],perf:["Perfect","Score 15/15 in a daily"],perf5:["Show-off","Score 15/15 five times"],win:["Friendly fire","Beat a friend's challenge"],live:["Life of the party","Win a live room"],top:["Number one","Be first on the leaderboard after your daily"],ram:["Ramadan regular","Finish 20 Ramadan dailies"]},
  beOn:"Notify me daily",beIs:h=>"Notifications: "+h,beT:"Daily notification",beH:"Pick your hour",beD:"One a day, only if you haven't played yet. It stops by itself if you ignore it 10 days in a row.",beGo:"Turn on",beSave:"Save",beOff:"Turn off",beOk:h=>"Done. See you at "+h,beOffOk:"Notifications are off",beNo:"Your browser is blocking notifications. Allow them for this site in its settings, then try again.",beErr:"Couldn't turn it on. Try again in a minute.",beIOS:"On iPhone, add the game to your home screen first, then open it from there.",
@@ -684,7 +684,7 @@ ar:{h1:"سهرة الصحاب، بس على طريقة برامج المسابق
  autoTip:"مش لازم تدوس يلا. الإجابة الصح بتتحسب لما تبطّل كتابة.",
  daysT:"أيامك",daysD:"السلسلة والأوسمة، وأيام فاتتك",dPlayed:"لعبت",dStreak:"السلسلة",dBest:"أطول سلسلة",dAvg:"المتوسط",dNone:"العب",dWeek:"آخر 7 أيام",dList:"الحق اللي فاتك",dEmpty:"لسه مفيش أيام فاتت. تعالى بكرة.",dNote:"اللي فات مش بيغيّر السلسلة.",
  saved:"سامحناك في يوم واحد. السلسلة لسه شغالة.",
- sOn:"الصوت شغال",sOff:"الصوت مقفول",homeL:"الرئيسية",undoL:"رجّع خطوة",rmL:"امسح",qrL:"كود للمسح بالكاميرا",
+ sOn:"الصوت شغال",sOff:"الصوت مقفول",homeL:"الرئيسية",backL:"رجوع",leaveQ:"تخرج من اللعبة؟",leaveD:"نتيجة اللعبة دي هتروح.",stay:"كمّل لعب",lvLeaveQ:"تخرج من الأوضة؟",codeQ:"حفظت الكود؟",yes:"أيوه",notYet:"لسه",undoL:"رجّع خطوة",rmL:"امسح",qrL:"كود للمسح بالكاميرا",
  bdT:"الأوسمة",bdNew:"وسام جديد",bdNews:n=>n===2?"وسامين جداد":n<=10?n+" أوسمة جديدة":n+" وسام جديد",bdN:(a,b)=>`${a} من ${b}`,bdTap:"دوس على أي وسام تعرف بيتاخد إزاي.",
  bd:{first:["أول يوم","خلّص فزورة يوم واحد"],s3:["ماشي حلو","العب 3 أيام ورا بعض"],s7:["أسبوع كامل","العب 7 أيام ورا بعض"],s30:["محدش يوقفك","العب 30 يوم ورا بعض"],d10:["زبون دايم","خلّص 10 أيام"],d50:["من أهل البيت","خلّص 50 يوم"],perf:["العلامة الكاملة","هات 15/15 في يوم"],perf5:["ده عادي عنده","هات 15/15 خمس مرات"],win:["كسبت صاحبك","اكسب تحدي من واحد صاحبك"],live:["نجم القعدة","اكسب أوضة لايف"],top:["الأول","تبقى الأول في الترتيب بعد فزورة اليوم"],ram:["مسحراتي","خلّص 20 يوم من رمضان"]},
  beOn:"ابعتلي إشعار كل يوم",beIs:h=>"الإشعار: "+h,beT:"إشعار كل يوم",beH:"الساعة كام؟",beD:"إشعار واحد في اليوم، وبس لو لسه ملعبتش. ولو سبته 10 أيام ورا بعض بيقف لوحده.",beGo:"شغّله",beSave:"احفظ",beOff:"اقفله",beOk:h=>"تمام. نشوفك "+h,beOffOk:"الإشعارات اتقفلت",beNo:"المتصفح مانع الإشعارات. اسمح بيها للموقع من الإعدادات وجرّب تاني.",beErr:"معرفناش نشغّله. جرّب كمان دقيقة.",beIOS:"على الأيفون، حط اللعبة على الشاشة الرئيسية الأول، وافتحها من هناك.",
@@ -849,7 +849,7 @@ function step(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l--
   raf=parts.length?requestAnimationFrame(step):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
 function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
 const ov=$("#ov"),card=$("#card");
-function openOv(html,danger){goAway();RE=null;card.className="card"+(danger?" danger":"");card.innerHTML='<div class="bulbs"></div>'+html;ov.hidden=false;langVis();ov.scrollTop=0;card.onclick=null;card.style.animation="none";card.offsetWidth;card.style.animation=""}
+function openOv(html,danger){RE=null;HERE=false;card.className="card"+(danger?" danger":"");card.innerHTML='<div class="bulbs"></div>'+html;ov.hidden=false;langVis();ov.scrollTop=0;card.onclick=null;card.style.animation="none";card.offsetWidth;card.style.animation=""}
 /* iPhones slide the keyboard over the page instead of shrinking it, so the card area is cut to what is still visible. */
 if(window.visualViewport){const vv=visualViewport,fitKb=()=>{const kb=Math.round(innerHeight-vv.height-vv.offsetTop),up=kb>120&&vv.scale<1.05;ov.style.bottom=up?kb+"px":"";const a=document.activeElement;if((up||innerHeight<520)&&a&&ov.contains(a)&&a.tagName==="INPUT"){const d=a.getBoundingClientRect().bottom+14-(vv.offsetTop+vv.height);if(d>0)ov.scrollTop+=d}};vv.addEventListener("resize",fitKb);vv.addEventListener("scroll",fitKb)}
 function closeOv(){ov.hidden=true;RE=null;langVis();card.innerHTML="";hush()}
@@ -924,7 +924,7 @@ function applyTheme(){document.documentElement.classList.toggle("xmas",XMAS);doc
   const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(XMAS&&!snowRaf&&!calm){flakes=Array.from({length:Math.min(110,Math.round(innerWidth/12))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.4+.8,v:Math.random()*.8+.35,p:Math.random()*300}));snowRaf=requestAnimationFrame(snowStep)}}
 $("#xmasBtn").onclick=()=>{if(SEASON==="ramadan"){RAM=!RAM;save("fz5-ram",RAM);applyTheme();toast(RAM?T().ramOn:T().ramOff)}else{XMAS=!XMAS;save("fz3-xmas",XMAS);applyTheme();toast(XMAS?T().xmasOn:T().xmasOff)}if(!$("#setup").hidden){relang();renderSetup()}SFX.up()};
-function applyLang(first){document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr";const b=$("#langBtn"),t=T();b.textContent=LANG==="ar"?"English":"عربي";b.lang=LANG==="ar"?"en":"ar";$("#homeBtn").setAttribute("aria-label",t.homeL);$("#undoBtn").setAttribute("aria-label",t.undoL);paintRead();paintMute();applyTheme();
+function applyLang(first){document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr";const b=$("#langBtn"),t=T();b.textContent=LANG==="ar"?"English":"عربي";b.lang=LANG==="ar"?"en":"ar";$("#backBtn").setAttribute("aria-label",t.backL);$("#logoBtn").setAttribute("aria-label",(LANG==="ar"?"فوازير، ":"Fawazeer, ")+t.homeL);$("#undoBtn").setAttribute("aria-label",t.undoL);paintRead();paintMute();applyTheme();
   /* The page arrives with both names in its title, for search engines. */if(!first||!window.FZNEW)document.title=FZTITLE[LANG];urlLang()}
 function renderSetup(){
   paintDaily();const t=T(),list=allPacks(),total=list.reduce((s,p)=>s+pool(p.id).length,0);
@@ -977,7 +977,29 @@ function loadLang(l){if(loaded.has(l))return Promise.resolve();return loading[l]
   for(const f of FZFILES[l])await new Promise((ok,no)=>{const x=document.createElement("script");x.src=f;x.onload=ok;x.onerror=no;document.head.append(x)});loaded.add(l)})().finally(()=>{delete loading[l]})}
 /* One language at a time, everywhere. Every change goes through setLang. A screen that can be shown again says how with re(); the language button is there on the home page and on those screens, and nowhere else (a game under way keeps its language). */
 let RE=null,langTry=0;
-const langVis=()=>{$("#langBtn").hidden=$("#setup").hidden||!ov.hidden&&!RE},re=f=>{RE=f;langVis()};
+const langVis=()=>{$("#langBtn").hidden=$("#setup").hidden||!ov.hidden&&!RE;$("#backBtn").hidden=isHome();deeper()};
+/* ---- Back. One arrow, always in the same corner, one step at a time; the phone's own Back button does the same.
+   TRAIL holds the screens behind the one on show, each as the call that draws it again. HERE: the screen on show is the last of them. PLAY: a game is on, and where it was started. ---- */
+let TRAIL=[],HERE=false,PLAY=null;
+const isHome=()=>ov.hidden&&!$("#setup").hidden&&!($("#setup").classList.contains("insetup")&&innerWidth<=900);
+function step(f){const k=String(f),i=TRAIL.findIndex(x=>x.k===k);if(i>=0)TRAIL.length=i;TRAIL.push({k,f});HERE=true}
+const re=f=>{RE=f;step(f);langVis()};
+/* A question on top of everything. The safe answer is the gold one, and Back means that too. */
+function sure(title,text,go,yes,no){const t=T(),d=document.createElement("div");d.className="ov sure";d.innerHTML=`<div class="card" role="alertdialog" aria-label="${esc(title)}"><div class="big sm">${esc(title)}</div>${text?`<p class="evd">${esc(text)}</p>`:""}<div class="acts col2"><button class="btn" data-a="x">${esc(no||t.stay)}</button><button class="btn ghost" data-a="go">${esc(yes||t.lvExit)}</button></div></div>`;
+  d.onclick=e=>{const a=e.target===d?"x":(e.target.closest("[data-a]")||{dataset:{}}).dataset.a;if(a){d.remove();if(a==="go")go()}};document.body.append(d);d.querySelector(".btn").focus({preventScroll:true})}
+/* Out of a game: to its setup, to the screen it was started from, or home. The board and the daily save themselves; the rest ask, unless the game is over or has only just begun. */
+function leaveGame(home){const P=PLAY,go=()=>{goHome();if(home)TRAIL=[];else if(P.from==="setup")pick(true);else if(TRAIL.length)TRAIL.at(-1).f()};
+  if($("#again")||P.safe||Date.now()-P.t<6000)return go();sure(T().leaveQ,T().leaveD,go)}
+function goBack(){const top=document.querySelector(".ov.pic,.ov.sure");if(top)return top.querySelector('[data-a="x"]').click();
+  if(LV)return leaveLive();
+  if(PLAY){if(S&&!$("#board").hidden&&!ov.hidden&&!$("#again")){if(cur&&cur.done)return;if(!F)return cancelTile();if($("#fBack"))return $("#fBack").click()}return leaveGame()}
+  if(ov.hidden)return goHome();
+  if($("#cOk"))return sure(T().codeQ,"",()=>$("#cOk").click(),T().yes,T().notYet);
+  if(HERE)TRAIL.pop();const p=TRAIL.at(-1);if(p)return p.f();$("#setup").classList.contains("insetup")?closeOv():goHome()}
+$("#backBtn").onclick=()=>{SFX.tick();goBack()};
+$("#logoBtn").onclick=()=>{if(isHome())return scrollTo({top:0,behavior:"smooth"});const top=document.querySelector(".ov.pic,.ov.sure");if(top)top.remove();LV?leaveLive():PLAY?leaveGame(true):goHome(true)};
+/* Every trip starts from the home page, so what came before is forgotten. */
+$("#setup").addEventListener("click",()=>{TRAIL=[]},true);
 /* Names somebody typed stay. "Team 1" and the like change language. */
 function relang(){const own=n=>{n=String(n||"").trim();return n&&!OLDN.includes(n)&&!["ar","en"].some(l=>TX[l].tA.includes(n)||TX[l].tX.includes(n)||TX[l].pA.includes(n))},was=roster,gib=MODE==="shout"&&SHO.game==="gb",sh=MODE==="shout";resetForLang();const t=T(),mix=(old,def)=>old.map((n,i)=>own(n)?n:def[i]||n);
   if(was.board.some(own))roster.board=roster.rapid=roster.quiz=roster.shout=roster.solo=mix(was.board,XMAS?t.tX:t.tA);if(was.potato.some(own))roster.potato=mix(was.potato,t.pA);
@@ -992,19 +1014,21 @@ async function setLang(l){const my=++langTry,b=$("#langBtn");if(l===LANG)return 
 /* Back from somebody else's link or room, to the player's own language. */
 function homeLang(){if(LV||!ov.hidden||$("#setup").hidden)return;const s=load("fz2-lang");if((s==="ar"||s==="en")&&s!==LANG)setLang(s)}
 $("#langBtn").onclick=async()=>{const was=load("fz2-lang"),l=LANG==="ar"?"en":"ar";save("fz2-lang",l);urlSays=true;SFX.up();if(!await setLang(l)&&!loaded.has(l))save("fz2-lang",was)};
-$("#homeBtn").onclick=goHome;
-/* On a phone, choosing a game opens its setup as a screen of its own. The phone's Back button returns home from there, and from any game, instead of leaving the site. */
-let away=false,quiet=false;
-function pick(on){if(on)nearLoad();$("#setup").classList.toggle("insetup",on);if(innerWidth<=900){$("#homeBtn").hidden=!on;if(on){goAway();scrollTo(0,0)}}}
-function goAway(){if(away)return;away=true;try{history.pushState({fz:1},"")}catch(e){away=false}}
-addEventListener("popstate",()=>{urlLang();if(quiet){quiet=false;return}if(!away)return;away=false;if(LV){goAway();const x=$("#lvX");if(x)x.click();return}goHome()});
-function atHome(){if(!away||!ov.hidden||$("#setup").hidden||$("#setup").classList.contains("insetup"))return;away=false;quiet=true;try{history.back()}catch(e){quiet=false}}
-function goHome(){pick(false);setTimeout(()=>{atHome();homeLang()},60);if(LV)liveStop();closeOv();shStop();SH=null;FC=null;SQ=null;stopTimer();potatoStop();rfStop();QZ=null;$("#board").hidden=true;$("#setup").hidden=false;$("#homeBtn").hidden=true;$("#undoBtn").hidden=true;langVis();renderSetup()}
+/* On a phone, choosing a game opens its setup as a screen of its own.
+   Each step in adds an entry to the browser's history, so the phone's Back button has something to take away instead of leaving the site. Entries left over are dropped on the home page. */
+let deep=0,quiet=false;
+function deeper(){if(isHome())return;const want=Math.max(1,TRAIL.length+(PLAY?2:0)+(LV?2:0)+($("#setup").classList.contains("insetup")?1:0)+(!ov.hidden&&!HERE&&!PLAY?1:0));
+  try{while(deep<want){history.pushState({fz:1},"");deep++}}catch(e){}}
+function pick(on){if(on)nearLoad();$("#setup").classList.toggle("insetup",on);if(on&&innerWidth<=900)scrollTo(0,0);langVis()}
+addEventListener("popstate",()=>{urlLang();if(quiet){quiet=false;return}if(!deep)return;deep--;goBack();if(!deep&&!isHome())deeper()});
+function atHome(){if(!deep||!isHome())return;const n=deep;deep=0;quiet=true;try{history.go(-n)}catch(e){quiet=false}}
+/* As a button it starts afresh; called from code it keeps the trail. */
+function goHome(e){if(e)TRAIL=[];PLAY=null;F=null;cur=null;pick(false);setTimeout(()=>{atHome();homeLang()},60);if(LV)liveStop();closeOv();shStop();SH=null;FC=null;SQ=null;stopTimer();potatoStop();rfStop();QZ=null;$("#board").hidden=true;$("#setup").hidden=false;$("#undoBtn").hidden=true;langVis();renderSetup()}
 /* Counting: each step opens a tiny empty page (c/…) that holds only the visitor counter, so Cloudflare lists starts, finishes, shares and traffic sources as pages. No names, no ids. */
 const CSRC={n:"notification",tt:"tiktok",ig:"instagram",wa:"whatsapp",yt:"youtube",fb:"facebook",s:"shared-result"};
 function count(n){try{if(location.host!=="fawazeer.pages.dev"||!navigator.onLine||window.top!==window.self)return;const f=document.createElement("iframe");f.src="/c/"+n;f.title="";f.tabIndex=-1;f.setAttribute("aria-hidden","true");f.style.cssText="position:fixed;width:1px;height:1px;left:0;top:0;border:0;opacity:0;pointer-events:none";document.body.append(f);setTimeout(()=>f.remove(),20000)}catch(e){}}
 {const f=CSRC[QP.get("f")];if(f)addEventListener("load",()=>count("from-"+f))}
-function inGame(){nearLoad();count("start-"+(SH?(SH.daily?"daily":SH.solo?"solo":SHO.game==="gb"?"gib":"shout"):FC||SQ?"solo":MODE));$("#setup").hidden=true;$("#homeBtn").hidden=false;langVis()}
+function inGame(){nearLoad();count("start-"+(SH?(SH.daily?"daily":SH.solo?"solo":SHO.game==="gb"?"gib":"shout"):FC||SQ?"solo":MODE));$("#setup").hidden=true;PLAY={t:Date.now(),from:SH&&(SH.ds||SH.vs)||FC&&FC.vs||SQ&&SQ.vs?"trail":"setup",safe:!!(SH&&SH.ds)||MODE==="board"&&!SH&&!FC&&!SQ};langVis()}
 function howThen(fn){const t=T();if(load("fz3-how-"+MODE))return fn();
   const gm=MODE==="shout"&&SHO.game==="gb"?"gib":MODE;openOv(`<div class="mbar g-${gm}">${SVG[gm]}<span><b>${esc(t.modes[gm][0])}</b><span>${esc(t.how)}</span></span></div><ol class="howl">${t.HOW[MODE].map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ol><div class="acts"><button class="btn" id="howGo" style="min-height:60px;font-size:22px;padding-inline:40px">${esc(t.gotIt)}</button></div>`);
   $("#howGo").onclick=()=>{save("fz3-how-"+MODE,1);closeOv();fn()}}
@@ -1022,9 +1046,9 @@ $("#startBtn").onclick=()=>{
 /* ================= MAKE A PACK ================= */
 function makePack(){
   const t=T();
-  openOv(`<div class="qhead"><span class="tag g">✦ Claude</span><button class="icon xbtn" id="mkX" aria-label="${esc(t.cancel)}">${XI}</button></div><div class="big" style="text-align:start;margin-top:0">${esc(t.makeT)}</div><p class="small" style="font-size:16px">${esc(t.makeD)}</p>
+  openOv(`<div class="qhead"><span class="tag g">✦ Claude</span></div><div class="big" style="text-align:start;margin-top:0">${esc(t.makeT)}</div><p class="small" style="font-size:16px">${esc(t.makeD)}</p>
   <form id="mkF"><input class="field" id="mkI" placeholder="${esc(t.topicPh)}" maxlength="80" autocomplete="off"><div class="ideas">${t.ideas.map(x=>`<button type="button" class="chip" data-idea="${esc(x)}">${esc(x)}</button>`).join("")}</div><div class="acts"><button class="btn" id="mkGo">${esc(t.gen)}</button></div></form><p class="evd" id="mkS" style="margin-top:12px"></p>`);
-  $("#mkX").onclick=closeOv;
+  
   card.querySelector(".ideas").onclick=e=>{const b=e.target.closest("[data-idea]");if(b){$("#mkI").value=b.dataset.idea;$("#mkI").focus()}};
   $("#mkF").onsubmit=async e=>{e.preventDefault();const topic=$("#mkI").value.trim();if(!topic){$("#mkI").focus();return}
     $("#mkGo").disabled=true;$("#mkS").innerHTML=`<span class="dots">${esc(t.writing(topic))}</span>`;const lang=LANG;
@@ -1076,7 +1100,7 @@ function openTile(k){
 }
 function head(){const t=S.teams[S.turn],T_=T();
   const sp=cur.sp==="wager"?`<span class="tag c">${esc(T_.wager)}: ${cur.wager}</span>`:cur.sp==="open"?`<span class="tag c">${esc(T_.ffa)}</span>`:"";
-  return `<div class="qhead"><span class="tag" style="background:${PC[cur.ci%PC.length]};color:#08143a;border-color:transparent">${esc(S.names[cur.ci])}</span><span class="tag g" id="ptsTag">${cur.pts}${cur.x2?" ×2":""}</span>${sp}${cur.sp==="open"?"":`<span class="tag" style="color:${t.c}">${esc(t.n)}</span>`}<button class="icon xbtn" id="cancelQ" aria-label="${esc(T_.cancel)}">${XI}</button></div>`}
+  return `<div class="qhead"><span class="tag" style="background:${PC[cur.ci%PC.length]};color:#08143a;border-color:transparent">${esc(S.names[cur.ci])}</span><span class="tag g" id="ptsTag">${cur.pts}${cur.x2?" ×2":""}</span>${sp}${cur.sp==="open"?"":`<span class="tag" style="color:${t.c}">${esc(t.n)}</span>`}</div>`}
 function wagerScreen(){const t=S.teams[S.turn],max=Math.max(t.s,600),T_=T();cur.wager=Math.min(300,max);
   openOv(`<div class="big">${esc(T_.wager)}</div><p class="evd">${esc(T_.wagerD(t.n,max))}</p><div class="wag"><div class="v" id="wv">${cur.wager}</div><input type="range" id="wr" min="0" max="${max}" step="50" value="${cur.wager}" aria-label="${esc(T_.wager)}"><button class="btn" id="wgo">${esc(T_.lock)}</button></div>`);
   SFX.boom();shakeCard();$("#wr").oninput=e=>{cur.wager=+e.target.value;$("#wv").textContent=cur.wager};$("#wgo").onclick=()=>{SFX.up();qScreen()}}
@@ -1091,7 +1115,7 @@ function qScreen(){
   <p class="evd" id="bMsg" style="margin-top:12px;min-height:1.4em;font-weight:700"></p><div id="pickTeam" class="pick"></div>
   ${choiceHTML(cur.q)}
   <div class="acts" id="passRow"><button class="btn ghost" id="passBtn">${esc(T_.pass)}</button></div>`);
-  $("#cancelQ").onclick=cancelTile;$("#passBtn").onclick=()=>boardAnswer(null);$("#life").addEventListener("click",lifeline);
+  $("#passBtn").onclick=()=>boardAnswer(null);$("#life").addEventListener("click",lifeline);
   $("#sabPick").onclick=e=>{const b=e.target.closest("[data-sab]");if(!b)return;cur.sab=+b.dataset.sab;S.teams[S.turn].l.sab=0;$("#sabPick").hidden=true;SFX.boom();shakeCard();refreshLife()};
   $("#chs").onclick=ev=>{const c=ev.target.closest("[data-c]");if(!c||c.disabled)return;boardAnswer(c.dataset.c)};
   if(open){$("#passRow").hidden=true;buzzPick(S.teams.map((_,i)=>i))}else{$("#bMsg").textContent=T_.tapFor(t.n);$("#bMsg").style.color=t.c}
@@ -1201,11 +1225,11 @@ let RF=null,rfT=null;
 function rfStop(){clearInterval(rfT);rfT=null}
 function rfStart(names,packs){RF={teams:names.map((n,i)=>({n,c:TC[i],s:0})),packs,i:0,round:1,rounds:opt.rounds,sec:opt.turn};inGame();rfReady()}
 function rfReady(){const t=RF.teams[RF.i],T_=T();
-  openOv(`<div class="qhead"><span class="tag g">${esc(T_.modes.rapid[0])}</span>${RF.rounds>1?`<span class="tag">${esc(T_.roundOf(RF.round,RF.rounds))}</span>`:""}<button class="icon xbtn" id="rfX" aria-label="${esc(T_.cancel)}">${XI}</button></div>
+  openOv(`<div class="qhead"><span class="tag g">${esc(T_.modes.rapid[0])}</span>${RF.rounds>1?`<span class="tag">${esc(T_.roundOf(RF.round,RF.rounds))}</span>`:""}</div>
   <div class="win" style="--tw:${t.c};margin-top:24px">${esc(T_.ready(t.n))}</div><p class="evd">${esc(T_.readyD(RF.sec))}</p>
   <div class="pod" style="max-width:520px;margin-inline:auto">${RF.teams.map(x=>`<div style="--tc:${x.c}"><i>·</i><span>${esc(x.n)}</span><b>${x.s}</b></div>`).join("")}</div>
   <div class="acts"><button class="btn" id="rfGo" style="min-height:64px;font-size:24px;padding-inline:40px">${esc(T_.go)}</button></div>`);
-  $("#rfX").onclick=goHome;$("#rfGo").onclick=rfRun;
+  $("#rfGo").onclick=rfRun;
 }
 function rfRun(){const t=RF.teams[RF.i],T_=T();let got=0,q=null,busy=false,end=Date.now()+RF.sec*1000;
   openOv(`<div class="bar" id="rfBar"><i></i></div><div class="rfhead"><span class="tag" style="color:${t.c}">${esc(t.n)}</span><b id="rfN" style="--tc:${t.c}">0</b></div><h2 class="qtext" id="rfQ"></h2><div id="chBox"></div>
@@ -1231,10 +1255,10 @@ function rfAfter(got){const t=RF.teams[RF.i],T_=T();RF.i++;let done=false;if(RF.
 let QZ=null;
 function qzStart(names,packs){QZ={teams:names.map((n,i)=>({n,c:TC[i],s:0,st:0})),packs,i:0,k:0,n:opt.qn,sec:opt.qtime};inGame();qzQ()}
 function qzQ(){if(!QZ)return;const t=QZ.teams[QZ.i],T_=T(),q=drawAny(QZ.packs);QZ.cur=q;QZ.done=false;
-  openOv(`<div class="qhead"><span class="tag" style="background:${t.c};color:#08143a;border-color:transparent">${esc(T_.turnOf(t.n))}</span><span class="tag g">${esc(T_.qOf(QZ.k+1,QZ.n))}</span><button class="icon xbtn" id="qzX" aria-label="${esc(T_.cancel)}">${XI}</button></div>
+  openOv(`<div class="qhead"><span class="tag" style="background:${t.c};color:#08143a;border-color:transparent">${esc(T_.turnOf(t.n))}</span><span class="tag g">${esc(T_.qOf(QZ.k+1,QZ.n))}</span></div>
   <div class="minis">${QZ.teams.map((x,j)=>`<span class="${j===QZ.i?"on":""}" style="--tc:${x.c}">${esc(x.n)} · ${x.s}</span>`).join("")}</div>
   <h2 class="qtext">${qHTML(q.q)}</h2><div class="qmid"><div class="ring" id="ring"><b></b></div><span class="small">${esc(T_.tapAnswer)}</span></div>${choiceHTML(q)}<p class="evd" id="qzMsg" style="margin-top:14px;min-height:1.5em"></p>`);
-  $("#qzX").onclick=goHome;
+  
   $("#chs").onclick=e=>{const c=e.target.closest("[data-c]");if(!c||c.disabled)return;qzAnswer(c.dataset.c)};
   startTimer(QZ.sec,()=>qzAnswer(null));speak(say(q.q))}
 function qzAnswer(p){if(!QZ||QZ.done)return;QZ.done=true;stopTimer();const t=QZ.teams[QZ.i],q=QZ.cur,ok=markChoices(p,q.a),T_=T();
@@ -1358,7 +1382,7 @@ function shPaint(){if(!SH)return;const q=SH.q,st=SH.st,c=$("#shClue");if(!c)retu
 function shAdvance(){if(!SH||SH.done||SH.st>=2)return;SH.st++;SFX.reveal();shPaint()}
 function shQ(){shStop();const T_=T(),q=SH.list[SH.k];SH.q=q;SH.st=0;SH.done=false;SH.had=false;SH.t0=performance.now();shUsed.add(h32(q.q));save("fz4-shused-"+LANG,[...shUsed].slice(-6000));
   const ar=q.g==="nk"||/[؀-ۿ]/.test(clueOfQ(q));
-  const headIn=`<span class="tag g">${esc(T_.clueOf(SH.k+1,SH.list.length))}</span><span class="tag">${esc(catName(q.cat))}</span>${SH.ds?`<span class="tag" style="color:var(--ok)">${esc(dayTitle(SH.ds))}</span>`:SH.solo?`<span class="tag" style="color:var(--ok)">${esc(T_.score)} ${SH.score}</span>`:""}<button class="icon xbtn" id="shX" aria-label="${esc(T_.cancel)}">${XI}</button>`,prompt=q.q.replace(/\{\{.+?\}\}/,"").trim();
+  const headIn=`<span class="tag g">${esc(T_.clueOf(SH.k+1,SH.list.length))}</span><span class="tag">${esc(catName(q.cat))}</span>${SH.ds?`<span class="tag" style="color:var(--ok)">${esc(dayTitle(SH.ds))}</span>`:SH.solo?`<span class="tag" style="color:var(--ok)">${esc(T_.score)} ${SH.score}</span>`:""}`,prompt=q.q.replace(/\{\{.+?\}\}/,"").trim();
   /* Solo keeps the same answer box between clues, so a phone keyboard stays open (iOS will not reopen it without a tap). */
   const reuse=SH.solo&&!ov.hidden&&$("#shF")&&$("#shClue");
   if(reuse){card.classList.remove("rev");card.querySelector(".qhead").innerHTML=headIn;card.querySelector(".shp").textContent=prompt;$("#shClue").className="clue big2"+(ar?" ar":"")+(q.g==="rid"?" rid":"");$("#shAns").innerHTML="";$("#shSkip").hidden=false;$("#shMsg").textContent="";const I0=$("#shI");I0.value="";I0.classList.remove("bad");$("#shMore").disabled=false}
@@ -1369,7 +1393,7 @@ function shQ(){shStop();const T_=T(),q=SH.list[SH.k];SH.q=q;SH.st=0;SH.done=fals
   <div id="shAct">${SH.solo?`<div id="shAns"></div><form class="shf" id="shF"><input class="field" id="shI" placeholder="${esc(T_.typePh)}" autocomplete="off" autocapitalize="off" spellcheck="false" dir="auto" enterkeyhint="go"><button class="btn" id="shGo">${esc(T_.go)}</button></form><div class="acts" style="margin-top:12px"><button class="btn ghost" id="shSkip">${esc(T_.skip)}</button></div><p class="evd" id="shMsg" style="min-height:1.4em"></p>`
    :`<p class="small" id="shWhoT" style="text-align:center;margin:16px 0 0;font-weight:700">${esc(T_.whoFirst2)}</p><div class="who" id="shWhoB">${SH.teams.map((x,i)=>`<button data-w="${i}" style="--tc:${x.c}">${esc(x.n)}</button>`).join("")}<button class="none" data-w="-1">${esc(T_.showAns)}</button></div>
    <form class="shf" id="shTF" hidden><input class="field" id="shTI" placeholder="${esc(T_.typeAns)}" autocomplete="off" autocapitalize="off" spellcheck="false" dir="auto" enterkeyhint="go"><button class="btn" id="shTGo">${esc(T_.check)}</button></form><p class="evd" id="shTM" style="min-height:1.4em;margin-top:10px"></p>`}</div>`);
-  shPaint();$("#shX").onclick=goHome;$("#shMore").onclick=shAdvance;
+  shPaint();$("#shMore").onclick=shAdvance;
   if(SH.solo){const I=$("#shI");let nearT=0;I.oninput=()=>{clearTimeout(nearT);if(SH.done)return;$("#shMsg").textContent="";const now=performance.now();
       /* Lock in once the player goes quiet for ~2.5x their own gap between keys (0.45s to 0.9s), so doubt still costs you. */
       if(SH.lastKey){const gap=now-SH.lastKey;if(gap<1500){SH.gaps=(SH.gaps||[]).concat(gap).slice(-8)}}SH.lastKey=now;
@@ -1443,11 +1467,11 @@ function fcStart(x){const P=shPool({game:x.game,cat:x.cat,cats:x.cats,lvl:0});le
   if(fresh.length<n){P.forEach(q=>shUsed.delete(h32(q.q)));fresh=P}if(!fresh.length)return toast(T().needClues);
   FC={x,list:shuf(fresh).slice(0,n).sort((a,b)=>a.lvl-b.lvl),k:0,got:0};inGame();fcQ()}
 function fcQ(){const T_=T(),q=FC.list[FC.k];FC.q=q;FC.flipped=false;shUsed.add(h32(q.q));save("fz4-shused-"+LANG,[...shUsed].slice(-6000));
-  openOv(`<div class="qhead"><span class="tag g">${esc(T_.cardOf(FC.k+1,FC.list.length))}</span><span class="tag">${esc(catName(q.cat))}</span><span class="tag" style="color:var(--ok)">${esc(T_.score)} ${FC.got}</span><button class="icon xbtn" id="fcX" aria-label="${esc(T_.cancel)}">${XI}</button></div>
+  openOv(`<div class="qhead"><span class="tag g">${esc(T_.cardOf(FC.k+1,FC.list.length))}</span><span class="tag">${esc(catName(q.cat))}</span><span class="tag" style="color:var(--ok)">${esc(T_.score)} ${FC.got}</span></div>
   <p class="shp">${esc(q.q.replace(/\{\{.+?\}\}/,"").trim())}</p>
   <div class="flip" id="fc" role="button" tabindex="0"><div class="fi"><div class="ff front"><b dir="auto">${esc(clueOfQ(q))}</b><small>${esc(T_.tapFlip)}</small></div><div class="ff back"><small>${esc(T_.itIs)}</small><b dir="auto">${esc(q.a)}</b></div></div></div>
   <div class="acts" id="fcAct"><button class="btn" id="fcFlip" style="min-width:160px">${esc(T_.flipIt)}</button></div>`);
-  $("#fcX").onclick=goHome;$("#fc").onclick=fcFlip;$("#fcFlip").onclick=fcFlip}
+  $("#fc").onclick=fcFlip;$("#fcFlip").onclick=fcFlip}
 function fcFlip(){if(!FC||FC.flipped)return;FC.flipped=true;const T_=T();$("#fc").classList.add("on");SFX.reveal();speak(FC.q.a);
   $("#fcAct").innerHTML=`<button class="btn ok" data-r="1">${esc(T_.gotIt2)}</button><button class="btn coral" data-r="0">${esc(T_.missed)}</button>`;
   $("#fcAct").onclick=e=>{const b=e.target.closest("[data-r]");if(!b||!FC)return;if(b.dataset.r==="1"){FC.got++;SFX.ok();confetti(40)}else SFX.no();
@@ -1455,9 +1479,9 @@ function fcFlip(){if(!FC||FC.flipped)return;FC.flipped=true;const T_=T();$("#fc"
 /* Solo trivia: tap the answer, streaks earn a bonus. */
 function sqStart(x){SQ={x,n:opt.shn,k:0,score:0,got:0,st:0,list:[]};inGame();sqQ()}
 function sqQ(){const T_=T(),q=SQ.qs?SQ.qs[SQ.k]:SQ.x.ids&&SQ.x.ids.length>1?drawAny(SQ.x.ids):draw(SQ.x.id);if(!q){SQ=null;return goHome()}SQ.q=q;SQ.list.push(q);SQ.done=false;
-  openOv(`<div class="qhead"><span class="tag g">${esc(T_.qOf(SQ.k+1,SQ.n))}</span><span class="tag">${esc(SQ.x.ids&&SQ.x.ids.length>1&&packOf(q.pack)?packOf(q.pack).n:SQ.x.n)}</span><span class="tag" style="color:var(--ok)">${esc(T_.score)} ${SQ.score}</span><button class="icon xbtn" id="sqX" aria-label="${esc(T_.cancel)}">${XI}</button></div>
+  openOv(`<div class="qhead"><span class="tag g">${esc(T_.qOf(SQ.k+1,SQ.n))}</span><span class="tag">${esc(SQ.x.ids&&SQ.x.ids.length>1&&packOf(q.pack)?packOf(q.pack).n:SQ.x.n)}</span><span class="tag" style="color:var(--ok)">${esc(T_.score)} ${SQ.score}</span></div>
   <h2 class="qtext">${qHTML(q.q)}</h2><div class="qmid"><div class="ring" id="ring"><b></b></div><span class="small">${esc(T_.tapAnswer)}</span></div>${choiceHTML(q)}<p class="evd" id="sqMsg" style="margin-top:14px;min-height:1.5em"></p>`);
-  $("#sqX").onclick=goHome;$("#chs").onclick=e=>{const c=e.target.closest("[data-c]");if(c&&!c.disabled)sqAns(c.dataset.c)};startTimer(opt.qtime,()=>sqAns(null));speak(say(q.q))}
+  $("#chs").onclick=e=>{const c=e.target.closest("[data-c]");if(c&&!c.disabled)sqAns(c.dataset.c)};startTimer(opt.qtime,()=>sqAns(null));speak(say(q.q))}
 function sqAns(p){if(!SQ||SQ.done)return;SQ.done=true;stopTimer();const T_=T(),q=SQ.q,ok=markChoices(p,q.a);
   if(ok){SQ.score++;SQ.got++;SQ.st++;SFX.ok();confetti(40);if(SQ.st%3===0){SQ.score++;$("#sqMsg").textContent=T_.streak(SQ.st)}}else{SQ.st=0;SFX.no();$("#sqMsg").textContent=T_.answerIs+": "+q.a;shakeCard()}
   setTimeout(()=>{if(!SQ)return;SQ.k++;if(SQ.k<SQ.n)return sqQ();const x=SQ.x,r={name:x.n,key:x.key||"q|"+x.id,score:SQ.score,got:SQ.got,n:SQ.n,max:SQ.n+Math.floor(SQ.n/3),kind:"q",list:SQ.list,vs:SQ.vs,again:()=>sqStart(x)};SQ=null;soloEnd(r)},ok?1100:2000)}
@@ -1514,8 +1538,8 @@ function dailyFinish(){const D=dState(),vs=SH.vs;if(!D.done){D.done=true;save("f
 function pastStart(ds,vs){shStop();const list=dailyList(ds);if(!list.length)return toast(T().needClues);SH=daySH(ds,list,{vs,res:[]});count("start-past-day");inGame();shQ()}
 function pastFinish(){const {ds,res,vs}=SH;dKeep(dayNoRaw(ds),res);SH=null;sync().catch(()=>{});dayResult({ds,res,vs,fresh:true})}
 let dTick=0;
-function dayResult({ds,res,vs,fresh}){const t=T(),won=fresh&&vs&&sum(res)>sum(vs.res)&&chWon(),now=ds===today(),sc=sum(res),g=dGrid(res),n=dayNoRaw(ds),list=dailyList(ds),ram=ramDayOn(ds),st=liveStreak(),v=vs&&sum(vs.res);
-  openOv(`<div class="qhead"><span class="tag g">${esc(dayTitle(ds))}</span>${SPON&&ram?`<a class="tag spon" href="${esc(SPON.url)}" target="_blank" rel="sponsored noopener">${esc(t.by(SPON.name))}</a>`:""}<button class="icon xbtn" id="drX" aria-label="${esc(t.cancel)}">${XI}</button></div>
+function dayResult({ds,res,vs,fresh}){PLAY=null;const t=T(),won=fresh&&vs&&sum(res)>sum(vs.res)&&chWon(),now=ds===today(),sc=sum(res),g=dGrid(res),n=dayNoRaw(ds),list=dailyList(ds),ram=ramDayOn(ds),st=liveStreak(),v=vs&&sum(vs.res);
+  openOv(`<div class="qhead"><span class="tag g">${esc(dayTitle(ds))}</span>${SPON&&ram?`<a class="tag spon" href="${esc(SPON.url)}" target="_blank" rel="sponsored noopener">${esc(t.by(SPON.name))}</a>`:""}</div>
   ${vs?`<div class="big" style="margin-top:0">${esc(vsLine(vs,sc,v))}</div>${vsHTML(vs,sc,v,res)}`:`<div class="win" style="--tw:var(--ok)">${sc}/15</div><div class="dgrid${fresh?" pop":""}">${dTiles(res)}</div>`}
   <div class="dmeta">${now?`${st>1?`<span class="tag" style="color:var(--gold)">${esc(t.streakN(st))}</span>`:""}<span class="tag" id="dNext">${esc(t.nextIn(untilMidnight()))}</span>`:`<span class="small">${esc(t.dNote)}</span>`}</div>
   ${fresh?badgeNewHTML(badgesNew()):""}${now&&ACC?`<div id="rankBox"></div>`:""}${shareBox(vs)}${now?keepHTML():""}
@@ -1523,7 +1547,7 @@ function dayResult({ds,res,vs,fresh}){const t=T(),won=fresh&&vs&&sum(res)>sum(vs
   <div class="acts"><button class="btn" id="dDays">${esc(t.dList)}</button><button class="btn ghost" id="dHome">${esc(t.leave)}</button></div>`);
   if(fresh){count("finish-daily");SFX.fan();if(sc)confetti(sc>=12?260:sc>=7?140:60)}
   clearInterval(dTick);dTick=setInterval(()=>{const e=$("#dNext");if(!e)return clearInterval(dTick);e.textContent=t.nextIn(untilMidnight())},1000);
-  $("#drX").onclick=goHome;$("#dHome").onclick=goHome;$("#dDays").onclick=openDays;keepWire();if(now)rankBox();
+  $("#dHome").onclick=goHome;$("#dDays").onclick=()=>openDays();step(()=>dayResult({ds,res,vs}));langVis();keepWire();if(now)rankBox();
   const head=ram?`${LANG==="ar"?"فوازير":"Fawazeer"} · ${t.ramT(ram)}: ${sc}/15`:t.sDaily(n,sc);
   shareWire({text:()=>vs?vsText(vs,sc,v):`${head}\n${g}${now&&st>1?"\n"+t.streakN(st):""}\n${t.sBeat}${SPON&&ram?"\n"+t.by(SPON.name):""}`,ch:me=>["1","d",LANG,n,res.join(""),"",me],
     pic:()=>({title:dayTitle(ds),big:sc+"/15",grid:res,sub:now&&st>1?t.streakN(st):"",puzzle:teaser(list),spon:SPON&&ram?t.by(SPON.name):""})})}
@@ -1531,12 +1555,12 @@ const chWon=()=>{const B=load("fz4-best-"+LANG)||{};if(!B["!win"]){B["!win"]=1;s
 /* Your days: streak, scores, and every day you can still catch up on. */
 function openDays(){goHome();const t=T(),H=dHist(),S_=dStats(),n0=dayNo(today()),all=Object.values(H).map(x=>sum([...x].map(Number))),L=LANG==="ar"?"ar-EG-u-nu-latn":"en-GB";
   const day=n=>new Date(dsOf(n)+"T12:00:00").toLocaleDateString(L,{weekday:"long",day:"numeric",month:"long"}),past=Array.from({length:Math.min(n0-1,90)},(_,i)=>n0-1-i);
-  openOv(`<div class="qhead"><span class="tag g">${esc(t.daysT)}</span><button class="icon xbtn" id="dyX" aria-label="${esc(t.cancel)}">${XI}</button></div>
+  openOv(`<div class="qhead"><span class="tag g">${esc(t.daysT)}</span></div>
   <div class="dst">${[[Math.max(S_.played,all.length),t.dPlayed],[liveStreak(),t.dStreak],[S_.max,t.dBest],[all.length?(sum(all)/all.length).toFixed(1).replace(".0",""):"0",t.dAvg]].map(([a,b])=>`<div><b>${a}</b>${esc(b)}</div>`).join("")}</div>
   <h3 class="sech">${esc(t.dWeek)}</h3><div class="wk">${Array.from({length:7},(_,i)=>n0-6+i).map(n=>{const x=H[n]&&sum([...H[n]].map(Number));return n<1?`<span style="opacity:.35"></span>`:`<span class="${H[n]?"p":""}${n===n0?" t":""}"${H[n]?` style="--k:${Math.round(x/15*100)}%"`:""}>${H[n]?x:n===n0?(LANG==="ar"?"؟":"?"):""}</span>`}).join("")}</div>
   ${keepHTML()}${badgesHTML()}
   <h3 class="sech" style="margin-top:18px">${esc(t.dList)}</h3>${past.length?`<p class="small" style="margin:0 0 10px">${esc(t.dNote)}</p><div class="dl">${past.map(n=>`<button data-day="${n}"><span><b>${esc(dayTitle(dsOf(n)))}</b><small>${esc(day(n))}</small></span>${H[n]?`${dTiles([...H[n]].map(Number))}`:`<em>${esc(t.dNone)}</em>`}</button>`).join("")}</div>`:`<p class="evd">${esc(t.dEmpty)}</p>`}`);
-  re(openDays);keepWire();badgesWire();$("#dyX").onclick=goHome;
+  re(openDays);keepWire();badgesWire();
   card.onclick=e=>{const b=e.target.closest("[data-day]");if(!b)return;card.onclick=null;const n=+b.dataset.day,ds=dsOf(n);SFX.open();H[n]?dayResult({ds,res:[...H[n]].map(Number)}):pastStart(ds)}}
 {const D=load("fz4-daily-"+LANG);if(D&&D.done&&D.res)dKeep(dayNo(D.date),D.res)}
 
@@ -1578,7 +1602,7 @@ const bellTouch=force=>{const b=bell();if(b&&(force||b.day!==today()))bellSend(b
 addEventListener("load",()=>setTimeout(bellTouch,4000));
 function openBell(){const t=T(),on=bell();let h=on?on.hour:21;const seg=()=>HOURS.map(x=>`<button data-h="${x}" aria-pressed="${x===h}">${esc(t.hr(x))}</button>`).join("");
   goHome();openOv(`${xhead(t.beT)}<div class="big" style="font-size:32px;margin-top:0">${esc(t.beH)}</div><div class="seg wide" id="beH">${seg()}</div><p class="evd" style="font-size:16px;margin-top:14px">${esc(t.beD)}</p><p class="aerr" id="beE" role="alert"></p><div class="acts"><button class="btn ok" id="beGo">${esc(on?t.beSave:t.beGo)}</button>${on?`<button class="btn ghost" id="beNo">${esc(t.beOff)}</button>`:""}</div>`);
-  re(openBell);$("#aX").onclick=goHome;$("#beH").onclick=e=>{const b=e.target.closest("[data-h]");if(!b)return;h=+b.dataset.h;SFX.tick();$("#beH").innerHTML=seg()};
+  re(openBell);$("#beH").onclick=e=>{const b=e.target.closest("[data-h]");if(!b)return;h=+b.dataset.h;SFX.tick();$("#beH").innerHTML=seg()};
   if(on)$("#beNo").onclick=async()=>{$("#beNo").disabled=true;await bellStop();goHome();toast(t.beOffOk)};
   $("#beGo").onclick=async()=>{const g=$("#beGo"),er=$("#beE");er.textContent="";g.disabled=true;try{if(await Notification.requestPermission()!=="granted"){er.textContent=t.beNo;return}await bellSend(h);if(!on)count("bell");goHome();toast(t.beOk(t.hr(h)))}catch(e){er.textContent=t.beErr}finally{g.disabled=false}}}
 
@@ -1676,7 +1700,7 @@ async function sync(l=LANG){if(!ACC||!ME)return null;while(syncing)await syncing
 async function signedIn(j){setMe(j);for(const l of ["ar","en"])save("fz7-sent-"+l,null);if(j.ar)takeRemote(j);for(const l of ["ar","en"])if(l===LANG||load("fz6-days-"+l)||load("fz4-best-"+l))try{await sync(l)}catch(e){}renderSetup()}
 function forgetLocal(){ME=null;for(const k of ["fz7-me","fz6-name","fz7-next","fz9-bdg"])save(k,null);for(const l of ["ar","en"])for(const k of ["fz4-daily-","fz4-dstats-","fz6-days-","fz4-best-","fz6-mine-","fz7-sent-","fz7-pend-"])try{localStorage.removeItem(k+l)}catch(e){}}
 if(ME)addEventListener("load",()=>{for(const l of ["ar","en"])if(load("fz7-pend-"+l))sync(l).catch(()=>{})});
-const xhead=t=>`<div class="qhead"><span class="tag g">${esc(t)}</span><button class="icon xbtn" id="aX" aria-label="${esc(T().cancel)}">${XI}</button></div>`;
+const xhead=t=>`<div class="qhead"><span class="tag g">${esc(t)}</span></div>`;
 const accRow=()=>{const t=T();const row=(id,i,n,x)=>`<button id="${id}">${ICON(i)}<span dir="auto">${esc(n)}</span>${x?`<em>${esc(x)}</em>`:""}<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>`;return ACC?`<div class="qrow">${row("lbBtn","cup",t.lbT)}${row("meBtn","user",ME?ME.name:t.aShort)}${row("askBtn","plus",t.askT)}${ME&&ME.mod?row("modBtn","bulb",t.modT,modN||""):""}</div>`:""};
 const GSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.2c0-.7-.1-1.400-.2-2H12v3.900h5.600a4.800 4.800 0 0 1-2.100 3.100v2.600h3.400c2-1.800 3.100-4.500 3.100-7.600z" fill="#4285F4"/><path d="M12 22.500c2.800 0 5.200-.9 6.900-2.500l-3.400-2.600a6.400 6.400 0 0 1-9.500-3.300H2.500v2.700A10.500 10.500 0 0 0 12 22.500z" fill="#34A853"/><path d="M6 14.100a6.300 6.300 0 0 1 0-4V7.400H2.500a10.500 10.500 0 0 0 0 9.400z" fill="#FBBC05"/><path d="M12 5.900c1.500 0 2.900.5 4 1.600l3-3A10.500 10.500 0 0 0 2.500 7.400L6 10.100a6.300 6.300 0 0 1 6-4.200z" fill="#EA4335"/></svg>';
 /* The first screen: one box for new and returning players alike. add=true puts an email on the account that is already signed in. */
@@ -1685,7 +1709,7 @@ function openWays(then,add){const t=T();authThen=then||null;const g=wayG&&!inApp
   ${g?`<div class="af"><button class="btn goog" id="eG">${GSVG}${esc(t.eGoogle)}</button></div>`:""}${g&&wayE?`<p class="or">${esc(t.eOr)}</p>`:""}
   ${wayE?`<form class="af" id="aF" novalidate><label>${esc(t.eMail)}<input class="field" id="eM" type="email" name="email" inputmode="email" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false" dir="ltr" placeholder="name@gmail.com" required></label><p class="aerr" id="aE" role="alert"></p><button class="btn ok" id="aGo">${esc(t.eSend)}</button></form>`:`<p class="aerr" id="aE"></p>`}
   ${add?"":`<div class="acts" style="margin-top:12px"><button class="lnk" id="eName">${esc(t.eNoMail)}</button></div>`}`);
-  $("#aX").onclick=goHome;const keep=authThen;re(()=>openWays(keep,add));if(!add)$("#eName").onclick=()=>openAuth("in",keep,true);
+  const keep=authThen;re(()=>openWays(keep,add));if(!add)$("#eName").onclick=()=>openAuth("in",keep,true);
   if(g)$("#eG").onclick=()=>{location.href="/api/google?lang="+LANG};
   if(wayE)$("#aF").onsubmit=async e=>{e.preventDefault();const m=$("#eM").value.trim(),b=$("#aGo"),er=$("#aE");er.textContent="";if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){er.textContent=t.aErr.email;return $("#eM").focus()}
     b.disabled=true;b.textContent=t.aWait;try{await api("POST","code",{email:m,lang:LANG});askCode(m,keep,add)}catch(x){if(x.id==="wait")return askCode(m,keep,add);if($("#aE")===er){er.textContent=accErr(x);b.disabled=false;b.textContent=t.eSend}}}}
@@ -1694,7 +1718,7 @@ function askCode(m,then,add){const t=T();authThen=then||null;
   <form class="af" id="aF" novalidate><input class="field otp" id="cI" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr" aria-label="${esc(t.cH)}" placeholder="------"><p class="aerr" id="aE" role="alert"></p><button class="btn ok" id="aGo">${esc(t.aIn)}</button></form>
   <div class="acts" style="margin-top:12px"><button class="lnk" id="cAgain" disabled></button><button class="lnk" id="cBack">${esc(t.cOther)}</button></div><p class="evd" style="font-size:14px">${esc(t.cSpam)}</p>`);
   const I=$("#cI"),er=$("#aE"),ag=$("#cAgain"),keep=authThen;let left=30;const tick=()=>{if(!ag.isConnected)return clearInterval(iv);ag.disabled=left>0;ag.textContent=left>0?t.cWait(left):t.cAgain;left--},iv=setInterval(tick,1000);tick();try{I.focus({preventScroll:true})}catch(e){}
-  $("#aX").onclick=goHome;$("#cBack").onclick=()=>openWays(keep,add);ag.onclick=async()=>{ag.disabled=true;try{await api("POST","code",{email:m,lang:LANG});toast(t.cSent);left=30;I.value="";er.textContent=""}catch(x){er.textContent=accErr(x);left=x.id==="wait"?10:3}};
+  $("#cBack").onclick=()=>openWays(keep,add);ag.onclick=async()=>{ag.disabled=true;try{await api("POST","code",{email:m,lang:LANG});toast(t.cSent);left=30;I.value="";er.textContent=""}catch(x){er.textContent=accErr(x);left=x.id==="wait"?10:3}};
   /* Phones with Arabic keyboards type Arabic digits. */
   const digits=v=>v.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/\D/g,"");let busy=false;
   const send=async()=>{const c=digits(I.value);if(c.length!==6){er.textContent=t.aErr.six;return I.focus()}if(busy)return;busy=true;$("#aGo").disabled=true;er.textContent="";
@@ -1702,7 +1726,7 @@ function askCode(m,then,add){const t=T();authThen=then||null;
   I.oninput=()=>{const c=digits(I.value);if(I.value!==c)I.value=c;if(c.length===6)send()};$("#aF").onsubmit=e=>{e.preventDefault();send()}}
 function askName(then){const t=T();authThen=then||null;const keep=authThen;
   openOv(`${xhead(t.aUp)}<div class="big" style="font-size:32px;margin:0 0 6px">${esc(t.nH)}</div><p class="evd" style="font-size:16px">${esc(t.aNameD)}</p><form class="af" id="aF"><label>${esc(t.aName)}<input class="field" id="aN" maxlength="16" autocomplete="nickname" autocapitalize="off" spellcheck="false" dir="auto" required></label><p class="aerr" id="aE" role="alert"></p><button class="btn ok" id="aGo">${esc(t.nGo)}</button></form>`);
-  $("#aX").onclick=goHome;try{$("#aN").focus({preventScroll:true})}catch(e){}
+  try{$("#aN").focus({preventScroll:true})}catch(e){}
   $("#aF").onsubmit=async e=>{e.preventDefault();const n=$("#aN").value.trim(),b=$("#aGo"),er=$("#aE");er.textContent="";if(!nameOK(n)){er.textContent=t.aErr.name;return}b.disabled=true;
     try{const j=await api("POST","finish",{name:n});count("signup");if(!load("fz6-name"))save("fz6-name",n);await signedIn(j);authThen=keep;afterAuth()}catch(x){if(x.id==="late"){openWays(keep);$("#aE").textContent=accErr(x);return}b.disabled=false;er.textContent=accErr(x)}}}
 /* Back from Google: #auth=in, new, used or no. */
@@ -1715,7 +1739,7 @@ function openAuth(mode="up",then,byName){if((wayE||wayG&&!inApp)&&!byName)return
   <label>${esc(rs?t.aNewPw:t.aPw)}<span class="pw"><input class="field" id="aP" name="password" type="password" minlength="8" maxlength="100" autocomplete="${up||rs?"new-password":"current-password"}" dir="ltr" required><button type="button" id="aEye">${esc(t.aShow)}</button></span></label>${up||rs?`<small>${esc(t.aPwD)}</small>`:""}
   <p class="aerr" id="aE" role="alert"></p><button class="btn ok" id="aGo">${esc(rs?t.aSave:up?t.aUp:t.aIn)}</button></form>
   <div class="acts" style="margin-top:14px">${up?`<button class="lnk" data-am="in">${esc(t.aHave)}</button>`:`<button class="lnk" data-am="up">${esc(t.aNone)}</button>${rs?"":`<button class="lnk" data-am="reset">${esc(t.aForgot)}</button>`}`}${wayE||wayG&&!inApp?`<button class="lnk" data-am="mail">${esc(t.eUse)}</button>`:""}</div>`);
-  $("#aX").onclick=goHome;$("#aEye").onclick=()=>{const p=$("#aP"),s=p.type==="password";p.type=s?"text":"password";$("#aEye").textContent=s?t.aHide:t.aShow};
+  $("#aEye").onclick=()=>{const p=$("#aP"),s=p.type==="password";p.type=s?"text":"password";$("#aEye").textContent=s?t.aHide:t.aShow};
   const keep=authThen;re(()=>openAuth(mode,keep,true));card.onclick=e=>{const b=e.target.closest("[data-am]");if(b)b.dataset.am==="mail"?openWays(keep):openAuth(b.dataset.am,keep,true)};
   $("#aF").onsubmit=async e=>{e.preventDefault();const go=$("#aGo"),er=$("#aE"),name=$("#aN").value.trim(),pw=$("#aP").value;er.textContent="";if(go.disabled)return;
     if(!nameOK(name)){er.textContent=t.aErr.name;return $("#aN").focus()}if(pw.length<8){er.textContent=t.aErr.pw;return $("#aP").focus()}
@@ -1724,7 +1748,7 @@ function openAuth(mode="up",then,byName){if((wayE||wayG&&!inApp)&&!byName)return
       /* The code comes first: it is shown once, so nothing that follows may get in its way. */
       if(j.code){setMe(j);showCode(j.code,signedIn(j))}else{await signedIn(j);afterAuth()}}
     catch(x){if($("#aE")===er){er.textContent=accErr(x);go.disabled=false;go.textContent=rs?t.aSave:up?t.aUp:t.aIn}}}}
-function afterAuth(){if(load("fz10-claim"))return claimMod();const f=authThen,g=load("fz7-next");authThen=null;save("fz7-next",null);f?f():g?openInvite(g):openMe()}
+function afterAuth(){TRAIL=TRAIL.filter(x=>!/openWays|openAuth/.test(x.k));if(load("fz10-claim"))return claimMod();const f=authThen,g=load("fz7-next");authThen=null;save("fz7-next",null);f?f():g?openInvite(g):openMe()}
 function showCode(c,wait){const t=T(),x=c.match(/.{4}/g).join("-");openOv(`<div class="big" style="font-size:34px;margin-top:0">${esc(t.aCodeH)}</div><p class="evd">${esc(t.aCodeD)}</p><div class="code" dir="ltr">${x}</div>
   <div class="acts"><button class="btn ghost" id="cCopy">${esc(t.aCopy)}</button><button class="btn ok" id="cOk">${esc(t.aSaved)}</button></div>`);
   $("#cCopy").onclick=async()=>{try{await navigator.clipboard.writeText(`${T().aCodeFor(ME?ME.name:"")}: ${x}`);toast(t.copied)}catch(e){toast(x)}};$("#cOk").onclick=async()=>{$("#cOk").disabled=true;try{await wait}catch(e){}afterAuth()}}
@@ -1736,7 +1760,7 @@ function openMe(){if(!ME)return openAuth("up");const t=T(),S_=dStats(),n=Object.
   <p class="evd" style="font-size:15px;margin-top:16px">${esc(t.aSync)}</p>
   <div class="acts"><button class="btn" id="mLb">${esc(t.lbT)}</button><button class="btn ghost" id="mOut">${esc(t.aOut)}</button></div>
   <details class="more" style="margin-top:18px"><summary>${esc(t.aDel)}</summary><form class="af" id="dF"><p class="small">${esc(t.aDelD)}</p><input hidden name="username" autocomplete="username" value="${esc(ME.name)}"><label id="dL">${esc(t.aPw)}<input class="field" id="dP" type="password" autocomplete="current-password" dir="auto" required></label><p class="aerr" id="dE" role="alert"></p><button class="btn coral" id="dGo">${esc(t.aDelGo)}</button></form></details>`);
-  re(openMe);$("#aX").onclick=goHome;if($("#mE"))$("#mE").onclick=()=>openWays(null,true);let nopass=false;
+  re(openMe);if($("#mE"))$("#mE").onclick=()=>openWays(null,true);let nopass=false;
   api("GET","me").then(j=>{if(!ME)return;const ch=(j.email||"")!==ME.email||j.groups.length!==ME.groups.length;setMe(j);if(ch&&$("#mOut"))return openMe();nopass=j.nopass;if(nopass&&$("#dL")){$("#dL").firstChild.data=t.dName;$("#dP").type="text";$("#dP").autocomplete="off"}}).catch(e=>{if(!ME&&$("#mOut")){goHome();toast(accErr(e))}});
   $("#mLb").onclick=()=>openBoard();card.onclick=e=>{const b=e.target.closest("[data-g]");if(b)b.dataset.g==="+"?newGroup():openBoard("w",b.dataset.g)};
   $("#mOut").onclick=async()=>{const b=$("#mOut");b.disabled=true;try{for(const l of ["ar","en"])if(load("fz6-days-"+l)||load("fz4-best-"+l))await sync(l);await api("POST","logout");forgetLocal();goHome();toast(t.aOutOk)}catch(e){if(!ME)return goHome();b.disabled=false;toast(accErr(e))}};
@@ -1748,8 +1772,8 @@ let modN=0;
 function askForm(x,ids){const t=T();return `<label>${esc(t.askQ)}<textarea class="field" id="${ids}q" rows="2" maxlength="160" dir="auto" placeholder="${esc(x?"":t.askQp)}" required>${esc(x?x.q:"")}</textarea></label><label>${esc(t.askA)}<input class="field good" id="${ids}a" maxlength="60" dir="auto" autocomplete="off" value="${esc(x?x.a:"")}" required></label><fieldset><legend>${esc(t.askW)}</legend>${[0,1,2].map(i=>`<input class="field" id="${ids}w${i}" maxlength="60" dir="auto" autocomplete="off" aria-label="${esc(t.askWn(i+1))}" value="${esc(x?x.w[i]:"")}" required>`).join("")}</fieldset><label>${esc(t.askN)}<input class="field" id="${ids}n" maxlength="16" dir="auto" autocomplete="nickname" value="${esc(x?x.by:myName())}"></label>`}
 const askRead=ids=>({q:$("#"+ids+"q").value,a:$("#"+ids+"a").value,w:[0,1,2].map(i=>$("#"+ids+"w"+i).value),by:$("#"+ids+"n").value});
 function openAsk(){const t=T();openOv(`${xhead(t.askT)}<div class="big sm">${esc(t.askH)}</div><p class="evd">${esc(t.askD)}</p><form class="af" id="kF" novalidate>${askForm(null,"k")}<p class="aerr" id="kE" role="alert"></p><button class="btn" id="kGo">${esc(t.askGo)}</button></form>`);
-  re(openAsk);$("#aX").onclick=goHome;$("#kF").onsubmit=async e=>{e.preventDefault();const b=$("#kGo"),er=$("#kE");er.textContent="";b.disabled=true;
-    try{await api("POST","ask",{lang:LANG,...askRead("k")});count("question");SFX.ok();confetti(60);openOv(`${xhead(t.askT)}<div class="big">${esc(t.askOk)}</div><p class="evd">${esc(t.askOkD)}</p><div class="acts"><button class="btn" id="kMore">${esc(t.askMore)}</button><button class="btn ghost" id="kHome">${esc(t.leave)}</button></div>`);$("#aX").onclick=$("#kHome").onclick=goHome;$("#kMore").onclick=openAsk}
+  re(openAsk);$("#kF").onsubmit=async e=>{e.preventDefault();const b=$("#kGo"),er=$("#kE");er.textContent="";b.disabled=true;
+    try{await api("POST","ask",{lang:LANG,...askRead("k")});count("question");TRAIL.pop();SFX.ok();confetti(60);openOv(`${xhead(t.askT)}<div class="big">${esc(t.askOk)}</div><p class="evd">${esc(t.askOkD)}</p><div class="acts"><button class="btn" id="kMore">${esc(t.askMore)}</button><button class="btn ghost" id="kHome">${esc(t.leave)}</button></div>`);$("#kHome").onclick=goHome;$("#kMore").onclick=openAsk}
     catch(x){b.disabled=false;if($("#kE")===er)er.textContent=accErr(x)}}}
 /* Approved questions, fetched at most every six hours and kept for playing offline. */
 async function askedLoad(){if(!ACC)return;const l=LANG,k="fz10-asked-"+l,c=load(k);if(c&&Date.now()-c.t<216e5&&c.t<=Date.now())return;try{const r=await api("GET","asked?lang="+l);save(k,{t:Date.now(),list:r.list.filter(x=>typeof x==="string"&&x.split("|").length>=6)});if(l===LANG&&!$("#setup").hidden&&ov.hidden&&!$("#setup").classList.contains("insetup"))renderSetup()}catch(e){}}
@@ -1758,7 +1782,7 @@ if(ACC)addEventListener("load",()=>{setTimeout(askedLoad,1500);modCount()});
 /* The reviewer's link works once, for the first account that opens it signed in. */
 async function claimMod(){const c=load("fz10-claim");if(!c)return;if(!ME)return openAuth("up",claimMod);try{await api("POST","claim",{t:c});save("fz10-claim",null);ME.mod=true;save("fz7-me",ME);await openReview();toast(T().modHi)}catch(e){if(!ME)return openAuth("in",claimMod);if(e.id!=="net")save("fz10-claim",null);goHome();toast(accErr(e))}}
 async function openReview(on=0){const t=T();openOv(`${xhead(t.modT)}<div class="seg wide" id="mdT"><button data-s="0" aria-pressed="${!on}">${esc(t.modH)}</button><button data-s="1" aria-pressed="${!!on}">${esc(t.modOn)}</button></div><div id="mdB"><p class="evd dots" style="padding:30px 0">${esc(t.lbLoad)}</p></div>`);
-  re(()=>openReview(on));$("#aX").onclick=goHome;$("#mdT").onclick=e=>{const b=e.target.closest("[data-s]");if(b)openReview(+b.dataset.s)};
+  re(()=>openReview(on));$("#mdT").onclick=e=>{const b=e.target.closest("[data-s]");if(b)openReview(+b.dataset.s)};
   const box=$("#mdB");let L;try{const r=await api("GET","review?st="+on);modN=r.n;L=r.list}catch(e){if($("#mdB")===box)box.innerHTML=`<p class="evd" style="padding:30px 0">${esc(accErr(e))}</p>`;return}
   const next=()=>{if($("#mdB")!==box)return;const x=L[0];if(!x){if(!on&&modN)return openReview(0);box.innerHTML=`<p class="evd" style="padding:40px 0">${esc(t.modNone)}</p>`;return}
     box.innerHTML=`<p class="evd small">${esc(on?t.modOn+" · "+L.length:t.modWait(modN))} · ${x.lang==="ar"?"عربي":"English"}</p><form class="af" id="mF" novalidate>${askForm(x,"m")}<p class="aerr" id="mE" role="alert"></p><div class="acts col2"><button class="btn" id="mY">${esc(on?t.modSave:t.modYes)}</button><button type="button" class="btn ghost" id="mX">${esc(on?t.modOff:t.modNo)}</button></div></form>${L.length>1?`<div class="acts tight"><button class="lnk" id="mS">${esc(t.skip)}</button></div>`:""}`;
@@ -1772,7 +1796,7 @@ let LB={p:"d",g:""},lbSeq=0;
 const ramBoard=()=>{if(PREV==="ramadan")return true;const n=Math.round((utcDay()-RAM0)/864e5)+1;return n>=1&&n<=40};
 async function openBoard(p,g){goHome();if(p)LB.p=p;if(g!=null)LB.g=g;if(LB.g&&!(ME&&ME.groups.some(x=>x.code===LB.g)))LB.g="";count("board");
   const t=T(),seg=()=>`<div class="seg wide${ramBoard()?" f4":""}" id="lbP">${[["d",t.lbDay],["w",t.lbWeek],...(ramBoard()?[["r",t.lbRam]]:[]),["a",t.lbAll]].map(([k,n])=>`<button data-p="${k}" aria-pressed="${LB.p===k}">${esc(n)}</button>`).join("")}</div><div class="gchips" id="lbG"><button class="chip" data-g="" aria-pressed="${!LB.g}">${esc(t.lbEvery)}</button>${(ME?ME.groups:[]).map(x=>`<button class="chip" data-g="${esc(x.code)}" aria-pressed="${LB.g===x.code}" dir="auto">${esc(x.name)}</button>`).join("")}<button class="chip" data-g="+">${esc(t.gNew)}</button></div>`;
-  openOv(`${xhead(t.lbT)}<div id="lbTop">${seg()}</div><div id="lbBody"></div>`);re(()=>openBoard());$("#aX").onclick=goHome;
+  openOv(`${xhead(t.lbT)}<div id="lbTop">${seg()}</div><div id="lbBody"></div>`);re(()=>openBoard());
   const paint=async()=>{const my=++lbSeq,box=$("#lbBody"),gcode=LB.g,per=LB.p;box.innerHTML=`<p class="evd dots" style="padding:40px 0">${esc(t.lbLoad)}</p>`;let r;
     try{const pend=load("fz7-pend-"+LANG);if(ME&&pend)await sync().catch(()=>{});r=await api("GET",`board?lang=${LANG}&p=${per}&day=${dayNo(today())}${gcode?"&g="+gcode:""}`)}catch(e){if(my===lbSeq&&$("#lbBody"))$("#lbBody").innerHTML=`<p class="evd" style="padding:30px 0">${esc(accErr(e))}</p>`;return}
     if(my!==lbSeq||$("#lbBody")!==box)return;/* the account was deleted or the password changed on another phone */if(ME&&!r.me){ME=null;save("fz7-me",null);$("#lbTop").innerHTML=seg();paintDaily()}const inTop=r.rows.some(x=>x.me);
@@ -1787,12 +1811,12 @@ async function openBoard(p,g){goHome();if(p)LB.p=p;if(g!=null)LB.g=g;if(LB.g&&!(
 /* Groups: a private board for people who have the link. */
 const gLink=c=>homeURL()+"?f=s#g="+c+"."+LANG;
 function invite(g){const t=T();openOv(`${xhead(g.name)}<div class="big" style="font-size:32px;margin-top:0">${esc(t.gInvH)}</div><p class="evd">${esc(t.gInvD)}</p><div class="code" style="font-size:16px;letter-spacing:0;overflow-wrap:anywhere" dir="ltr">${esc(gLink(g.code))}</div><div class="acts"><button class="btn ok" id="gWA">${esc(t.chWA)}</button><button class="btn ghost" id="gAny">${esc(t.chMore)}</button></div>`);
-  re(()=>invite(g));const msg=t.gMsg(g.name)+"\n"+gLink(g.code);$("#aX").onclick=()=>openBoard(null,g.code);$("#gWA").onclick=()=>open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener");$("#gAny").onclick=()=>shareText(msg)}
+  re(()=>invite(g));const msg=t.gMsg(g.name)+"\n"+gLink(g.code);$("#gWA").onclick=()=>open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener");$("#gAny").onclick=()=>shareText(msg)}
 function newGroup(){if(!ME)return openAuth("up",newGroup);const t=T();openOv(`${xhead(t.gNew)}<div class="big" style="font-size:32px;margin-top:0">${esc(t.gNewH)}</div><p class="evd" style="font-size:16px">${esc(t.gNewD)}</p><form class="af" id="gF"><label>${esc(t.gName)}<input class="field" id="gN" maxlength="24" autocomplete="off" dir="auto" placeholder="${esc(t.gPh)}" required></label><p class="aerr" id="gE" role="alert"></p><button class="btn ok" id="gGo">${esc(t.gMake)}</button></form>`);
-  re(newGroup);$("#aX").onclick=()=>openBoard();$("#gF").onsubmit=async e=>{e.preventDefault();const b=$("#gGo");b.disabled=true;try{const j=await api("POST","group",{name:$("#gN").value});ME.groups=j.groups;save("fz7-me",ME);count("group-new");invite(j)}catch(x){if(!ME)return openAuth("in",newGroup);b.disabled=false;$("#gE").textContent=accErr(x)}}}
+  re(newGroup);$("#gF").onsubmit=async e=>{e.preventDefault();const b=$("#gGo");b.disabled=true;try{const j=await api("POST","group",{name:$("#gN").value});ME.groups=j.groups;save("fz7-me",ME);count("group-new");TRAIL.pop();invite(j)}catch(x){if(!ME)return openAuth("in",newGroup);b.disabled=false;$("#gE").textContent=accErr(x)}}}
 async function openInvite(c){const t=T();let g;try{g=await api("GET","group?code="+encodeURIComponent(c))}catch(e){return toast(accErr(e))}
   if(ME&&ME.groups.some(x=>x.code===c))return openBoard("w",c);
-  const join=async()=>{try{const j=await api("POST","join",{code:c});ME.groups=j.groups;save("fz7-me",ME);count("group-join");openBoard("w",c);toast(t.gIn(j.name))}catch(e){if(!ME)return openAuth("in",join);toast(accErr(e));openBoard()}};
+  const join=async()=>{try{const j=await api("POST","join",{code:c});ME.groups=j.groups;save("fz7-me",ME);count("group-join");TRAIL=TRAIL.filter(x=>!/openInvite/.test(x.k));openBoard("w",c);toast(t.gIn(j.name))}catch(e){if(!ME)return openAuth("in",join);toast(accErr(e));openBoard()}};
   openOv(`<div class="big" style="font-size:32px">${esc(t.gJoinH)}</div><div class="win" style="--tw:var(--ink)" dir="auto">${esc(g.name)}</div><p class="evd">${esc(t.gJoinD(g.n))}</p><div class="acts"><button class="btn" id="gYes" style="min-height:58px;font-size:21px;padding-inline:32px">${esc(t.gYes)}</button><button class="btn ghost" id="gNo">${esc(t.chNo)}</button></div>`);
   re(()=>openInvite(c));$("#gNo").onclick=()=>{save("fz7-next",null);goHome()};$("#gYes").onclick=()=>{SFX.open();if(ME)return join();save("fz7-next",c);openAuth("up",join)}}
 /* Under a finished daily: the player's place, or an offer to get one. */
@@ -1820,19 +1844,19 @@ function qrSVG(text){const S=29,D=55,E=15,M=Array.from({length:S},()=>Array(S).f
 const liveURL=c=>homeURL()+"#r="+c+"."+LANG;
 /* One question, two answers: start a room or walk into one. */
 function liveAsk(){const t=T();openOv(`${xhead(t.lvT)}<div class="big">${esc(t.lvT)}</div><p class="evd">${esc(t.lvD)}</p><div class="acts col2"><button class="btn" id="lvNew">${esc(t.lvNew)}</button><button class="btn ghost" id="lvJoin">${esc(t.lvJoin)}</button></div>`);
-  re(liveAsk);$("#aX").onclick=goHome;$("#lvNew").onclick=()=>{SFX.open();liveForm(false)};$("#lvJoin").onclick=()=>{SFX.open();liveForm(true)}}
+  re(liveAsk);$("#lvNew").onclick=()=>{SFX.open();liveForm(false)};$("#lvJoin").onclick=()=>{SFX.open();liveForm(true)}}
 const liveName=()=>cleanName(ME?ME.name:load("fz6-name")).slice(0,14);
 /* One form for both: opening a room needs a name, joining needs a code too. */
 function liveForm(join,code){const t=T();openOv(`${xhead(t.lvT)}<div class="big" style="font-size:32px;margin:0 0 6px">${esc(join?t.lvJoinH:t.lvNewH)}</div><p class="evd" style="font-size:16px">${esc(join?t.lvJoinD:t.lvNewD)}</p>
   <form class="af" id="aF" novalidate>${join?`<label>${esc(t.lvCode)}<input class="field otp" id="lC" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" placeholder="ABCD" value="${esc(code||"")}"></label>`:""}<label>${esc(t.yourName)}<input class="field" id="lN" maxlength="14" autocomplete="nickname" dir="auto" value="${esc(liveName())}"></label><p class="aerr" id="aE" role="alert"></p><button class="btn ok" id="aGo">${esc(join?t.lvGo:t.lvOpen)}</button></form>
   ${join?`<div class="acts" style="margin-top:10px"><button class="lnk" id="lTV">${esc(t.lvTV)}</button></div>`:""}`);
-  re(()=>liveForm(join,code));const er=$("#aE");$("#aX").onclick=goHome;try{(join&&!code?$("#lC"):$("#lN")).focus({preventScroll:true})}catch(e){}if(join)$("#lC").oninput=()=>{$("#lC").value=$("#lC").value.toUpperCase().replace(/[^A-Z]/g,"")};
+  re(()=>liveForm(join,code));const er=$("#aE");try{(join&&!code?$("#lC"):$("#lN")).focus({preventScroll:true})}catch(e){}if(join)$("#lC").oninput=()=>{$("#lC").value=$("#lC").value.toUpperCase().replace(/[^A-Z]/g,"")};
   const go=async tv=>{const n=cleanName($("#lN").value).slice(0,14),c=join?$("#lC").value:"";er.textContent="";if(join&&c.length!==4){er.textContent=t.lvE.code;return $("#lC").focus()}if(!n&&!tv){er.textContent=t.lvE.name;return $("#lN").focus()}if(n&&!ME)save("fz6-name",n);
     $("#aGo").disabled=true;if(join){count("live-join");return liveConnect({code:c,name:n,tv})}
     try{const r=await fetch(LIVE+"/new?lang="+LANG,{method:"POST"});if(!r.ok)throw 0;const j=await r.json();count("start-live");liveConnect({code:j.code,key:j.key,name:n})}catch(e){if($("#aE")===er){er.textContent=T().aErr.net;$("#aGo").disabled=false}}};
   $("#aF").onsubmit=e=>{e.preventDefault();go(false)};if(join)$("#lTV").onclick=()=>go(true)}
 function liveConnect(o){liveStop();let pid=ssGet("fz8-pid");if(!pid){pid=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,"0")).join("");ssSet("fz8-pid",pid)}
-  LV={...o,pid,s:null,tries:0,seen:"",opt:Object.assign({kind:"mix",n:10,sec:20},load("fz8-live")||{})};ssSet("fz8-room",{code:o.code,key:o.key,name:o.name,tv:o.tv,lang:LANG});$("#setup").hidden=true;$("#board").hidden=true;$("#homeBtn").hidden=false;$("#langBtn").hidden=true;document.documentElement.classList.toggle("tv",!!o.tv);liveWait();liveOpen()}
+  LV={...o,pid,s:null,tries:0,seen:"",opt:Object.assign({kind:"mix",n:10,sec:20},load("fz8-live")||{})};ssSet("fz8-room",{code:o.code,key:o.key,name:o.name,tv:o.tv,lang:LANG});$("#setup").hidden=true;$("#board").hidden=true;$("#langBtn").hidden=true;document.documentElement.classList.toggle("tv",!!o.tv);liveWait();liveOpen()}
 function liveOpen(){const L=LV;if(!L)return;const ws=L.ws=new WebSocket(LIVE.replace(/^http/,"ws")+"/r/"+L.code);
   ws.onopen=()=>{if(LV!==L||L.ws!==ws)return ws.close();ws.send(JSON.stringify({t:"hi",pid:L.pid,name:L.name,key:L.key,tv:!!L.tv}));clearInterval(L.pg);L.last=Date.now();L.pg=setInterval(()=>{if(ws.readyState!==1)return;if(Date.now()-L.last>25000)return ws.close();ws.send("p")},9000)};
   ws.onmessage=e=>{if(LV!==L||L.ws!==ws)return;L.last=Date.now();if(e.data==="q")return;const m=JSON.parse(e.data);
@@ -1849,10 +1873,10 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden||!LV)return
 function liveNet(off){let n=$("#lvNet");if(off&&!n&&!ov.hidden){n=document.createElement("div");n.id="lvNet";n.textContent=T().lvBack;card.prepend(n)}else if(!off&&n)n.remove()}
 function liveStop(){const L=LV;LV=null;document.documentElement.classList.remove("tv");if(!L)return;clearInterval(L.pg);clearInterval(L.tk);clearTimeout(L.rt);ssSet("fz8-room",null);try{if(L.ws&&L.ws.readyState===1)L.ws.send('{"t":"bye"}');if(L.ws)L.ws.close()}catch(e){}}
 const liveSend=m=>{if(LV&&LV.ws&&LV.ws.readyState===1)LV.ws.send(JSON.stringify(m));else toast(T().lvBack)};
-const liveHead=(tags="")=>`<div class="qhead"><span class="tag c">${esc(T().lvT)}</span><span class="tag g" dir="ltr">${esc(LV.code)}</span>${tags}<button class="icon xbtn" id="lvX" aria-label="${esc(T().cancel)}">${XI}</button></div>`;
-/* Leaving in the middle needs a second tap. */
-function liveX(){const b=$("#lvX");if(!b)return;let sure=false;b.onclick=()=>{if(!sure&&LV&&LV.s&&LV.s.phase!=="end"){sure=true;b.textContent="؟";toast(T().lvLeave);return setTimeout(()=>{sure=false;if(b.isConnected)b.innerHTML=XI},3000)}liveStop();goHome()}}
-function liveWait(){openOv(`${liveHead()}<p class="evd dots" style="padding:60px 0">${esc(T().lbLoad)}</p>`);liveX()}
+const liveHead=(tags="")=>`<div class="qhead"><span class="tag c">${esc(T().lvT)}</span><span class="tag g" dir="ltr">${esc(LV.code)}</span>${tags}</div>`;
+/* In the middle of a game the host and the others are waiting, so leaving asks first. */
+function leaveLive(){const go=()=>{liveStop();goHome()};LV&&LV.s&&LV.s.phase!=="end"?sure(T().lvLeaveQ,"",go):go()}
+function liveWait(){openOv(`${liveHead()}<p class="evd dots" style="padding:60px 0">${esc(T().lbLoad)}</p>`)}
 const mePl=()=>LV.s.players.find(p=>p.n===LV.s.me);
 const byScore=L=>L.slice().sort((a,b)=>b.score-a.score||a.n-b.n);
 const plChip=p=>`<span class="pl${p.on?"":" off"}${p.n===LV.s.me?" me":""}" style="--tc:${PC[(p.n-1)%PC.length]}"><bdi>${esc(p.name)}</bdi>${p.host?" 👑":""}${LV.s.host&&p.n!==LV.s.me&&LV.s.phase==="lobby"?`<button data-kick="${p.n}" aria-label="${esc(T().lvKick)}">${XI}</button>`:""}</span>`;
@@ -1860,7 +1884,7 @@ function liveDraw(){const s=LV.s,t=T();liveNet(false);clearInterval(LV.tk);if(s.
   const key=s.phase+":"+s.k,fresh=LV.seen!==key;LV.seen=key;s.mineOK=s.mineOK||s.mine!=null;({lobby:liveLobby,ready:liveReady,q:liveQ,show:liveShow,end:liveEnd})[s.phase](s,t,fresh)}
 function liveLobby(s,t,fresh){const o=LV.opt,url=liveURL(LV.code),seg=(k,L)=>`<div class="seg wide" data-lo="${k}">${L.map(([v,n])=>`<button data-v="${v}" aria-pressed="${o[k]===v}">${esc(n)}</button>`).join("")}</div>`,ks=[["mix",t.gn.mix],...shGames().map(g=>[g.id,t.gn[g.id]]),["c",t.tabT]];
   if(fresh||!$("#lvPl")){SFX.open();openOv(`${liveHead()}<div class="lvlob"><div>${qrSVG(url)}</div><div><p class="evd">${esc(t.lvAt)} <b dir="ltr">${esc(homeURL().replace(/^https:\/\/|\/$/g,""))}</b></p><div class="lvcode" dir="ltr">${esc(LV.code)}</div>${LV.tv?"":`<div class="acts" style="margin-top:8px"><button class="btn ok" id="lvWA">${esc(t.chWA)}</button><button class="btn ghost" id="lvAny">${esc(t.chMore)}</button></div>`}</div></div>
-    <h3 class="sech" style="margin-top:16px" id="lvNum"></h3><div class="pls" id="lvPl"></div><div id="lvSet"></div>`);liveX();
+    <h3 class="sech" style="margin-top:16px" id="lvNum"></h3><div class="pls" id="lvPl"></div><div id="lvSet"></div>`);
     const msg=t.lvMsg(LV.code)+"\n"+url;if($("#lvWA")){$("#lvWA").onclick=()=>open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener");$("#lvAny").onclick=()=>shareText(msg)}
     $("#lvPl").onclick=e=>{const b=e.target.closest("[data-kick]");if(b)liveSend({t:"kick",n:+b.dataset.kick})}}
   const had=$("#lvPl").childElementCount;$("#lvNum").textContent=t.lvN(s.players.length);$("#lvPl").innerHTML=s.players.map(plChip).join("");if(!fresh&&s.players.length>had)SFX.tick();
@@ -1872,14 +1896,14 @@ function livePick(o){const P=[],c=()=>{for(let i=0;i<30;i++){const q=drawAny(all
   const pools={},y=g=>{if(!pools[g]){const A=shPool({game:g,cat:"all",lvl:0}).filter(q=>q.lvl<3);const f=A.filter(q=>!shUsed.has(h32(q.q)));pools[g]=shuf(f.length>=o.n?f:A)}const q=pools[g].pop();if(!q)return null;shUsed.add(h32(q.q));return {key:q.q,kind:"t",g:q.g,ask:q.q.replace(/\{\{.+?\}\}/,"").trim(),a:q.a,alts:q.alts||[],cat:q.cat,s:[0,1,2].map(i=>shText(q,i)),h:[0,1,2].map(i=>q.g==="gb"?gbHint(q.a,i):"")}};
   const G=shGames().map(g=>g.id),turn=o.kind==="mix"?[...G,"c"]:[o.kind];for(let i=0;P.length<o.n&&i<o.n*3;i++){const k=turn[i%turn.length],q=k==="c"?c():y(k);if(q)P.push(q)}save("fz4-shused-"+LANG,[...shUsed].slice(-6000));return P.map(({key,...q})=>q)}
 function liveBegin(){const qs=livePick(LV.opt);if(!qs.length)return toast(T().needClues);liveSend({t:"start",qs,sec:LV.opt.sec})}
-function liveReady(s,t){openOv(`${liveHead()}<div class="big" style="font-size:36px">${esc(t.lvGet)}</div><div class="lv321" id="lv3"></div>`);liveX();let was=0;const f=()=>{const n=Math.max(1,Math.ceil((LV.end-performance.now())/1000)),e=$("#lv3");if(!e)return;if(n!==was&&n<=3){was=n;e.textContent=n;e.classList.remove("pop");e.offsetWidth;e.classList.add("pop");SFX.tick()}};f();LV.tk=setInterval(f,100)}
+function liveReady(s,t){openOv(`${liveHead()}<div class="big" style="font-size:36px">${esc(t.lvGet)}</div><div class="lv321" id="lv3"></div>`);let was=0;const f=()=>{const n=Math.max(1,Math.ceil((LV.end-performance.now())/1000)),e=$("#lv3");if(!e)return;if(n!==was&&n<=3){was=n;e.textContent=n;e.classList.remove("pop");e.offsetWidth;e.classList.add("pop");SFX.tick()}};f();LV.tk=setInterval(f,100)}
 const liveCount=()=>{const e=$("#lvCnt");if(e){const P=LV.s.players.filter(p=>p.on);e.textContent=T().lvAns(P.filter(p=>p.done).length,P.length)}};
 function liveMine(){const s=LV.s,t=T();if(s.q.kind==="c"){document.querySelectorAll("#lvCh button").forEach((b,i)=>{b.disabled=true;b.classList.toggle("on",i===s.mine)})}else if($("#lvF"))$("#lvF").innerHTML=`<div class="lvin">✓ <bdi>${esc(s.mine)}</bdi></div>`;if($("#lvMsg"))$("#lvMsg").textContent=t.lvIn}
 function liveTick(){const s=LV.s,R=$("#lvBar"),N=$("#lvSec");let beep=-1;const f=()=>{const l=Math.max(0,LV.end-performance.now());if(!R.isConnected)return clearInterval(LV.tk);R.style.transform=`scaleX(${l/(s.sec*1000)})`;const n=Math.ceil(l/1000);N.textContent=n;R.parentNode.classList.toggle("low",n<=5);if(n<=5&&n>0&&n!==beep&&!s.mineOK){beep=n;SFX.tick()}};f();LV.tk=setInterval(f,120)}
 function liveQ(s,t,fresh){const q=s.q,ar=/[؀-ۿ]/.test(q.clue||"");if(fresh||!$("#lvBar")){
     openOv(`${liveHead(`<span class="tag">${esc(t.qOf(s.k+1,s.of))}</span>`)}<div class="bar"><i id="lvBar"></i></div><div class="lvtop"><span id="lvCnt"></span><b id="lvSec"></b></div>
     ${q.kind==="c"?`<h2 class="qtext">${esc(q.ask)}</h2>${q.clue?`<div class="clue${ar?" ar":""}" dir="auto">${esc(q.clue)}</div>`:""}<div class="choices lvch" id="lvCh">${q.opts.map((o,i)=>`<button data-i="${i}" style="--cc:${["#ff5a5f","#2a6df0","#ffc83d","#2ecc71"][i]}"><i>${["▲","◆","●","■"][i]}</i><span dir="auto">${esc(o)}</span></button>`).join("")}</div>`
-      :`<p class="shp">${esc(q.ask)}</p><div class="clue big2${ar?" ar":""}" id="lvClue" dir="auto">${esc(q.clue)}</div><div class="hint" id="lvHint" dir="auto" style="text-align:center">${esc(q.hint)}</div>${LV.tv?"":`<div id="lvF"><form class="shf" novalidate><input class="field" id="lvI" maxlength="80" placeholder="${esc(t.typePh)}" autocomplete="off" autocapitalize="off" spellcheck="false" dir="auto" enterkeyhint="send"><button class="btn">${esc(t.go)}</button></form></div>`}`}<p class="evd" id="lvMsg" style="min-height:1.5em;margin-top:12px"></p>`);liveX();SFX.fan();
+      :`<p class="shp">${esc(q.ask)}</p><div class="clue big2${ar?" ar":""}" id="lvClue" dir="auto">${esc(q.clue)}</div><div class="hint" id="lvHint" dir="auto" style="text-align:center">${esc(q.hint)}</div>${LV.tv?"":`<div id="lvF"><form class="shf" novalidate><input class="field" id="lvI" maxlength="80" placeholder="${esc(t.typePh)}" autocomplete="off" autocapitalize="off" spellcheck="false" dir="auto" enterkeyhint="send"><button class="btn">${esc(t.go)}</button></form></div>`}`}<p class="evd" id="lvMsg" style="min-height:1.5em;margin-top:12px"></p>`);SFX.fan();
     if(q.kind==="c"){if(LV.tv)document.querySelectorAll("#lvCh button").forEach(b=>b.disabled=true);$("#lvCh").onclick=e=>{const b=e.target.closest("[data-i]");if(!b||b.disabled||LV.s.mineOK)return;liveSend({t:"a",k:s.k,v:+b.dataset.i});b.classList.add("on")}}
     else if(!LV.tv){const I=$("#lvI");I.oninput=()=>$("#lvMsg").textContent="";$("#lvF form").onsubmit=e=>{e.preventDefault();const v=I.value.trim();if(v)liveSend({t:"a",k:s.k,v})};try{I.focus({preventScroll:true})}catch(e){}}
     if(!LV.tv)speak(say(q.ask))}
@@ -1893,12 +1917,12 @@ function liveShow(s,t,fresh){const q=s.q,m=mePl(),L=byScore(s.players),i=L.findI
   <div class="ans" style="margin-top:10px;padding:12px"><small>${esc(t.answerIs)}</small><div class="a" dir="auto" style="font-size:clamp(26px,7vw,46px)">${esc(s.a)}</div>${f?`<small>⚡ ${esc(t.lvFast(f.name,(s.fast.ms/1000).toFixed(1)))}</small>`:""}</div>
   ${q.opts&&s.votes?`<div class="votes">${q.opts.map((o,j)=>`<div class="${o===s.a?"r":""}"><span dir="auto">${esc(o)}</span><b>${s.votes[j]}</b></div>`).join("")}</div>`:""}
   <h3 class="sech" style="margin-top:16px">${esc(t.lbT)}</h3>${lvRows(top)}${i>4&&!LV.tv?`<p class="evd" style="margin-top:8px">${esc(t.rkNow(i+1))}</p>`:""}${emoBar()}${s.host?`<div class="acts"><button class="btn" id="lvNx">${esc(s.k+1<s.of?t.next:t.results)}</button></div>`:""}`);
-  liveX();emoWire();if($("#lvNx"))$("#lvNx").onclick=()=>liveSend({t:"next"});if(fresh){if(!m)SFX.reveal();else if(m.ok){SFX.ok();confetti(50)}else SFX.no()}}
+  emoWire();if($("#lvNx"))$("#lvNx").onclick=()=>liveSend({t:"next"});if(fresh){if(!m)SFX.reveal();else if(m.ok){SFX.ok();confetti(50)}else SFX.no()}}
 function liveEnd(s,t,fresh){if(!fresh&&$("#lvPod")){if(s.host&&!$("#lvAgain"))LV.seen="";else return}const L=byScore(s.players),w=L[0],i=L.findIndex(p=>p.n===s.me),P=[L[1],L[0],L[2]];
   openOv(`${liveHead()}<div class="big" style="margin:0">${esc(t.winnerIs)}</div><div class="win" style="--tw:var(--gold)"><bdi>${esc(w?w.name:"")}</bdi></div><div class="podium" id="lvPod">${P.map((p,j)=>p?`<div class="p${[2,1,3][j]}"><b><bdi>${esc(p.name)}</bdi></b><i>${p.score}</i><u>${[2,1,3][j]}</u></div>`:"<div></div>").join("")}</div>
   ${L.length>3?lvRows(L.slice(3).map(p=>({...p,gain:0}))).replace(/<i>(\d+)<\/i>/g,(_,n)=>`<i>${+n+3}</i>`).replace(/lr t\d+/g,"lr"):""}${i>=0?`<p class="evd" style="margin-top:12px;font-weight:700">${esc(t.lvYou(i+1,L.length))}</p>`:""}${emoBar()}
   <div class="acts">${s.host?`<button class="btn" id="lvAgain">${esc(t.lvMore)}</button>`:`<p class="evd dots">${esc(t.lvWait)}</p>`}<button class="btn ghost" id="lvBye">${esc(t.lvExit)}</button></div>${LV.tv?"":`<div class="keep"><button id="shWA">${ICON("share")}${esc(t.sendRes)}</button><button id="shPic">${ICON("cam")}${esc(t.pic)}</button></div>`}`);
-  liveX();emoWire();$("#lvBye").onclick=()=>{liveStop();goHome()};if($("#lvAgain"))$("#lvAgain").onclick=()=>liveSend({t:"lobby"});
+  emoWire();$("#lvBye").onclick=()=>{liveStop();goHome()};if($("#lvAgain"))$("#lvAgain").onclick=()=>liveSend({t:"lobby"});
   if(!LV.tv)shareWire({text:()=>t.sParty(w.name,w.score+" "+t.pts),pic:()=>({title:t.pWin,big:w.name,name:true,rows:L.slice(0,5).map(p=>({n:p.name,s:p.score,c:PC[(p.n-1)%PC.length]})),puzzle:L.length<4?teaser(dailyList(today())):null})});
   if(fresh){count("finish-live");SFX.fan();confetti(i===0||LV.tv?320:160);if(i===0&&L.length>1&&w.score>0)badgeFlag("!live")}}
 $("#setup").addEventListener("click",e=>{if(e.target.closest("#lvTile")){SFX.open();liveAsk()}});
@@ -1959,8 +1983,8 @@ const alive=()=>HP.pl.filter(p=>p.l>0);
 function nextAlive(i){for(let k=1;k<=HP.pl.length;k++){const j=(i+k)%HP.pl.length;if(HP.pl[j].l>0)return j}return i}
 function livesHTML(){return `<div class="lives">${HP.pl.map((p,i)=>`<span class="${p.l<=0?"dead":i===HP.cur?"on":""}" style="--tc:${p.c}">${esc(p.n)} ${"♥".repeat(Math.max(p.l,0))}</span>`).join("")}</div>`}
 function hpIntro(){const T_=T(),p=HP.pl[HP.cur];
-  openOv(`<div class="qhead"><span class="tag c">${esc(T_.modes.potato[0])}</span><button class="icon xbtn" id="hpX" aria-label="${esc(T_.cancel)}">${XI}</button></div>${bombSVG}<div class="holder" style="--tc:${p.c}"><b>${esc(p.n)}</b><span class="small">${esc(T_.holding)}</span></div><p class="evd">${esc(T_.potatoD)}</p>${livesHTML()}<div class="acts"><button class="btn coral" id="hpGo" style="min-height:60px;font-size:22px">${esc(T_.potatoGo)}</button></div>`,true);
-  $("#hpX").onclick=goHome;$("#hpGo").onclick=hpRound;
+  openOv(`<div class="qhead"><span class="tag c">${esc(T_.modes.potato[0])}</span></div>${bombSVG}<div class="holder" style="--tc:${p.c}"><b>${esc(p.n)}</b><span class="small">${esc(T_.holding)}</span></div><p class="evd">${esc(T_.potatoD)}</p>${livesHTML()}<div class="acts"><button class="btn coral" id="hpGo" style="min-height:60px;font-size:22px">${esc(T_.potatoGo)}</button></div>`,true);
+  $("#hpGo").onclick=hpRound;
 }
 function hpRound(){const T_=T();let q=null;const fuse=(20+Math.random()*40)*1000,start=performance.now();
   const paint=()=>{const p=HP.pl[HP.cur];let ok=false;

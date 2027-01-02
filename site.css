@@ -45,3 +45,4 @@ ul,ol{padding-inline-start:24px}
 footer{border-top:1px solid var(--line);padding-block:22px 40px}
 footer nav{display:flex;flex-wrap:wrap;gap:4px 20px}
 footer a{color:var(--dim);padding:8px 0;font-size:15px}
+.back{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:#232a4c;color:var(--ink)}.back svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}[dir=rtl] .back svg{transform:scaleX(-1)}

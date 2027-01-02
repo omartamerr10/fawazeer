@@ -66,7 +66,7 @@ ${FONTS}
 <link rel="stylesheet" href="${up}site.css">
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="${up}?lang=${l}"><b>فوازير</b><span>Fawazeer</span></a><a href="${up}${rel(p, o)}" hreflang="${o}" lang="${o}">${o === "ar" ? "عربي" : "English"}</a></div></header>
+<header><div class="wrap"><a class="back" href="${up}?lang=${l}" aria-label="${l === "ar" ? "رجوع" : "Back"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg></a><a class="logo" href="${up}?lang=${l}"><b>فوازير</b><span>Fawazeer</span></a><a href="${up}${rel(p, o)}" hreflang="${o}" lang="${o}">${o === "ar" ? "عربي" : "English"}</a></div></header>
 <div class="bulbs"></div>
 <main class="wrap">${body}
 </main>
