@@ -93,3 +93,7 @@ Badges are worked out in `index.html` (`BADGES`, `badgesOn`) from days, streaks 
 Every change of language goes through `setLang` in `index.html`. The language button shows on the home page and on screens that can redraw themselves (they call `re(...)` after `openOv`). A new screen that doesn't call `re` simply has no language button. A game under way keeps its language.
 
 The language opened is, in order: the sender's, for challenge, group and room links (that visit only); `?lang=` on a plain link; the player's own last choice; the browser's. Links with `f=` (shared links and `/wa`, `/tt`...) don't override a choice already made.
+
+## Game portals
+
+`node tools/portal.mjs <folder>` builds the copy for CrazyGames and similar sites. They don't allow outside sign-in or links to other sites, so that copy has no accounts, live rooms, notifications, share links or footer. Zip the folder's contents and upload that. Rebuild it after every change to the game.
