@@ -97,3 +97,13 @@ The language opened is, in order: the sender's, for challenge, group and room li
 ## Game portals
 
 `node tools/portal.mjs <folder>` builds the copy for CrazyGames and similar sites. They don't allow outside sign-in or links to other sites, so that copy has no accounts, live rooms, notifications, share links or footer. Zip the folder's contents and upload that. Rebuild it after every change to the game.
+
+## Questions from players
+
+Anyone can send a question from the home page. It waits in the `asks` table until the reviewer approves it on the game's own "Players' questions" screen, and only then reaches other players (`/api/asked`, pack id `players`). Three approved questions in a language switch the pack on. They never enter the daily.
+
+The reviewer is the first signed-in account that opens the one-time link whose SHA-256 is `CLAIM` in `functions/api/_review.js`. To move the job to another account, make a new random token, put its hash there, and open `/#review=<token>`.
+
+## Look-alike answers
+
+Letter and sound puzzles with choices pick the real names closest to the right answer (`nearOf` in `index.html`). `q-near-en.js` and `q-near-ar.js` hold extra real names used only as wrong answers. Every name in them must be real: a made-up one would give the answer away.

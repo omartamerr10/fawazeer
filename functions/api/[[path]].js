@@ -7,9 +7,11 @@ import { SCHEMA, LATER } from "./_schema.js";
 import { canMail, sendCode } from "./_mail.js";
 import { RAM } from "./_season.js";
 import { GOOGLE_ID } from "./_google.js";
+import { CLAIM, cleanAsk, askKey } from "./_review.js";
 import { door } from "../../live/door.js";
 import { nameKey, nameOK, nameBad, groupName } from "./_names.js";
 
+let askedAt = { ar: null, en: null }; /* approved questions, kept a minute */
 const topCache = new Map(); /* the public top 50, kept a few seconds */
 const DAY0 = Date.UTC(2026, 11, 16), H = 36e5, KEEP = 180 * 864e5, LANGS = ["ar", "en"];
 const enc = new TextEncoder();
@@ -104,7 +106,42 @@ async function googleToken(env, t) {
   } catch (e) { return null; }
 }
 
+const isMod = async (db, me) => !!me && !!await db.prepare("SELECT 1 FROM mods WHERE uid = ?").bind(me.id).first();
+const needMod = async (db, me) => { if (!me) throw new Err(401, "out"); if (!await isMod(db, me)) throw new Err(403, "notmod"); };
+const waiting = async db => (await db.prepare("SELECT COUNT(*) AS n FROM asks WHERE st = 0").first()).n;
+
 const API = {
+  /* ---- questions from players ---- */
+  async "POST ask"({ db, b, ip }) {
+    const lang = needLang(b.lang), c = cleanAsk(b); if (typeof c === "string") throw new Err(400, c);
+    await limit(db, "ak:" + ip, 30, 60); if (await waiting(db) >= 2000) throw new Err(503, "askfull");
+    /* The same question twice, or one that was turned down, is thanked for and dropped. */
+    await db.prepare("INSERT INTO asks (lang, k, q, a, w, by, made) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING").bind(lang, askKey(lang, c.q), c.q, c.a, JSON.stringify(c.w), c.by, Date.now()).run();
+    return out({ ok: true });
+  },
+  /* The approved ones, written the way the question files are: level|question|answer|wrong|wrong|wrong|who wrote it */
+  async "GET asked"({ db, q }) {
+    const lang = needLang(q.get("lang")), now = Date.now(); let c = askedAt[lang];
+    if (!c || c.t < now - 6e4) { const r = (await db.prepare("SELECT q, a, w, by FROM asks WHERE st = 1 AND lang = ? ORDER BY id LIMIT 3000").bind(lang).all()).results; c = askedAt[lang] = { t: now, list: r.map(x => ["2", x.q, x.a, ...JSON.parse(x.w), x.by].join("|")) }; }
+    const r = out({ list: c.list }); r.headers.set("cache-control", "public, max-age=300"); return r;
+  },
+  async "POST claim"({ env, db, b, ip, me }) {
+    await limit(db, "cl:" + ip, 20, 60); const h = await sha(String(b.t || "")); if (!same(h, env.CLAIM || CLAIM)) throw new Err(403, "notmod"); if (!me) throw new Err(401, "out");
+    await db.prepare("INSERT INTO mods (uid, claim) VALUES (?, ?) ON CONFLICT DO NOTHING").bind(me.id, h).run(); if (!await isMod(db, me)) throw new Err(403, "claimed");
+    return out({ ok: true });
+  },
+  async "GET review"({ db, q, me }) {
+    await needMod(db, me); const st = q.get("st") === "1" ? 1 : 0, n = await waiting(db); if (q.get("n")) return out({ n });
+    const r = (await db.prepare(`SELECT id, lang, q, a, w, by, made FROM asks WHERE st = ? ORDER BY id ${st ? "DESC" : ""} LIMIT 60`).bind(st).all()).results;
+    return out({ n, list: r.map(x => ({ ...x, w: JSON.parse(x.w) })) });
+  },
+  /* Yes keeps the reviewer's wording. No empties the row and keeps only its key, so the same text can't come back. */
+  async "POST review"({ db, b, me }) {
+    await needMod(db, me); const id = int(b.id, 1e12), row = await db.prepare("SELECT lang, k FROM asks WHERE id = ? AND st < 2").bind(id).first(); if (!row) throw new Err(404, "none");
+    if (b.yes === true) { const c = cleanAsk({ ...b, lang: row.lang }); if (typeof c === "string") throw new Err(400, c); await db.prepare("UPDATE asks SET st = 1, q = ?, a = ?, w = ?, by = ? WHERE id = ?").bind(c.q, c.a, JSON.stringify(c.w), c.by, id).run(); }
+    else await db.prepare("UPDATE asks SET st = 2, q = '', a = '', w = '[]', by = '' WHERE id = ?").bind(id).run();
+    askedAt = { ar: null, en: null }; return out({ n: await waiting(db) });
+  },
   async "POST code"({ env, db, b, ip }) {
     if (!canMail(env)) throw new Err(503, "nomail"); const email = String(b.email || "").trim(); if (!mailOK(email)) throw new Err(400, "email"); const lang = needLang(b.lang), k = mailKey(email), now = Date.now();
     await limit(db, "ci:" + ip, 40, 60); await limit(db, "ce:" + await sha(k), 5, 60);
@@ -179,10 +216,10 @@ const API = {
     if (me.pass ? !same(await sha(me.salt + needKey(b.pk)), me.pass) : nameKey(b.name || "") !== me.key) throw new Err(401, me.pass ? "wrong" : "nomatch");
     const x = q => db.prepare(q).bind(me.id);
     /* A group outlives the person who made it: the next member takes it over, and an empty one goes. */
-    await db.batch([x("DELETE FROM members WHERE uid = ?"), x("UPDATE groups SET owner = COALESCE((SELECT MIN(uid) FROM members WHERE gid = groups.id), 0) WHERE owner = ?"), db.prepare("DELETE FROM groups WHERE owner = 0"), x("DELETE FROM board WHERE uid = ?"), x("DELETE FROM days WHERE uid = ?"), x("DELETE FROM saves WHERE uid = ?"), x("DELETE FROM sessions WHERE uid = ?"), x("DELETE FROM users WHERE id = ?")]);
+    await db.batch([x("DELETE FROM members WHERE uid = ?"), x("UPDATE groups SET owner = COALESCE((SELECT MIN(uid) FROM members WHERE gid = groups.id), 0) WHERE owner = ?"), db.prepare("DELETE FROM groups WHERE owner = 0"), x("DELETE FROM board WHERE uid = ?"), x("DELETE FROM days WHERE uid = ?"), x("DELETE FROM saves WHERE uid = ?"), x("DELETE FROM sessions WHERE uid = ?"), x("DELETE FROM mods WHERE uid = ?"), x("DELETE FROM users WHERE id = ?")]);
     topCache.clear(); return out({ ok: true }, 200, cookie("", 0));
   },
-  async "GET me"({ db, me }) { if (!me) throw new Err(401, "out"); return out({ name: me.name, email: me.email || "", nopass: !me.pass, groups: await groupsOf(db, me.id), ...await pull(db, me.id) }); },
+  async "GET me"({ db, me }) { if (!me) throw new Err(401, "out"); return out({ name: me.name, email: me.email || "", nopass: !me.pass, mod: await isMod(db, me), groups: await groupsOf(db, me.id), ...await pull(db, me.id) }); },
   async "POST sync"({ db, b, me }) {
     if (!me) throw new Err(401, "out"); const lang = needLang(b.lang); await limit(db, "sy:" + me.id, 120, 60);
     const ranked = await push(db, me, lang, b); let rank = 0;

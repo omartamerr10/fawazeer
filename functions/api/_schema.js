@@ -12,6 +12,9 @@ export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS members (gid INTEGER NOT NULL, uid INTEGER NOT NULL, PRIMARY KEY (gid, uid)) WITHOUT ROWID`,
   `CREATE INDEX IF NOT EXISTS members_uid ON members (uid)`,
   `CREATE TABLE IF NOT EXISTS codes (k TEXT PRIMARY KEY, email TEXT NOT NULL, hash TEXT NOT NULL, tries INTEGER NOT NULL, until INTEGER NOT NULL) WITHOUT ROWID`,
+  `CREATE TABLE IF NOT EXISTS asks (id INTEGER PRIMARY KEY, lang TEXT NOT NULL, k TEXT NOT NULL UNIQUE, q TEXT NOT NULL, a TEXT NOT NULL, w TEXT NOT NULL, by TEXT NOT NULL, st INTEGER NOT NULL DEFAULT 0, made INTEGER NOT NULL)`,
+  `CREATE INDEX IF NOT EXISTS asks_st ON asks (st, lang, id)`,
+  `CREATE TABLE IF NOT EXISTS mods (uid INTEGER PRIMARY KEY, claim TEXT NOT NULL UNIQUE)`,
   `CREATE TABLE IF NOT EXISTS hits (k TEXT PRIMARY KEY, n INTEGER NOT NULL, until INTEGER NOT NULL) WITHOUT ROWID`
 ];
 /* Added after the first release. Each one fails harmlessly when it is already there. ekey is the email with the tricks removed (dots and +tags in Gmail), so one inbox is one account. */

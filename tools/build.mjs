@@ -53,7 +53,7 @@ for (const p of all) for (const l of ["en", "ar"]) {
 <link rel="canonical" href="${cfg.url}${me}">
 <link rel="alternate" hreflang="en" href="${cfg.url}${rel(p, "en")}">
 <link rel="alternate" hreflang="ar" href="${cfg.url}${rel(p, "ar")}">
-<meta name="theme-color" content="#0b2266">
+<meta name="theme-color" content="#101429">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fawazeer · فوازير">
 <meta property="og:title" content="${esc(t.title)}">
